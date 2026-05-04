@@ -89,11 +89,10 @@ jobs:
         run: |
           version="${{ steps.version.outputs.version }}"
           prev_tag="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -v "^${version}$" | head -n 1)"
-          if [ -n "${prev_tag}" ]; then
-            uv run git-changelog --convention angular "${prev_tag}..HEAD" > dist/RELEASE_NOTES.md
-          else
-            uv run git-changelog --convention angular HEAD > dist/RELEASE_NOTES.md
-          fi
+          notes="$(uv run git-changelog --convention angular -F "${prev_tag:-HEAD}..HEAD" 2>&1)"
+          # 只保留 Unreleased 部分
+          printf '%s\n' "${notes}" | sed -n '/^<!-- insertion marker -->/{n; :a; /^<!-- insertion marker -->/q; p; n; ba}' \
+            | sed "s/## Unreleased/## ${version}/" > dist/RELEASE_NOTES.md
 
       - name: 创建 Release
         shell: bash
