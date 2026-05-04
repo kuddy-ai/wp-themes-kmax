@@ -1,0 +1,62 @@
+name: 发布主题
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: 生成发布包
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 生成版本号
+        id: version
+        shell: bash
+        run: |
+          version="v$(date -u +'%Y.%m.%d').${GITHUB_RUN_NUMBER}"
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+
+      - name: 生成 changelog
+        shell: bash
+        run: |
+          previous_tag="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+
+          {
+            echo "# Changelog"
+            echo
+            echo "## ${{ steps.version.outputs.version }}"
+            echo
+            if [ -n "${previous_tag}" ]; then
+              git log "${previous_tag}..HEAD" --pretty=format:'- %s (%h)'
+            else
+              git log --pretty=format:'- %s (%h)'
+            fi
+            echo
+          } > CHANGELOG.md
+
+      - name: 打包 WordPress 主题
+        shell: bash
+        run: |
+          mkdir -p dist
+          cd themes
+          python3 -m zipfile -c ../dist/kmax-theme.zip kmax
+
+      - name: 创建 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.version }}
+          name: KMAX WordPress 主题 ${{ steps.version.outputs.version }}
+          body_path: CHANGELOG.md
+          files: |
+            dist/kmax-theme.zip
+            CHANGELOG.md
