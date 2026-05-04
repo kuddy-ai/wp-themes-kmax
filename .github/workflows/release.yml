@@ -59,6 +59,12 @@ jobs:
 
           echo "version=${major}.${minor}.${patch}" >> "${GITHUB_OUTPUT}"
 
+      - name: 创建输出目录
+        shell: bash
+        run: |
+          cd repo
+          mkdir -p dist
+
       - name: 生成 release notes
         shell: bash
         run: |
