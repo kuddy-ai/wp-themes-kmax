@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0
+
+- Merge branch 'main' into develop
+- feat(theme): 文章详情页重构与归档模板新增
+- fix(theme): 社交链接 repeater 交互与样式优化
+- refactor(theme): 搜索框按钮替换为 SVG 搜索图标
+- feat(theme): 页脚新增终端互动小部件，替换 RSS 订阅
+- fix(theme): 社交链接图标选择器改为带预览的下拉面板
+- feat(theme): 社交链接改为动态 repeater 配置，图标来源 Iconify simple-icons
+- feat(theme): 新增可配置社交链接，替换硬编码链接
+- refactor(theme): 合并友情链接到自定义面板底部信息
+- chore: 更新AGENTS提交规范和主题截图
+- fix(theme): 修复菜单选择器类型错误导致页面崩溃
+- refactor(theme): 统一底部导航和友情链接为菜单选择器模式
+
+
 ## 0.1.4
 
 - fix(theme): 更新主题配色和样式，添加社交链接
@@ -7,7 +23,6 @@
 - docs(repo): 新增 Issue 模板并完善开发流程
 - Merge pull request #6 from kuddy-ai/fix/issue-5-docker-theme-path-clean
 - fix(dev-env): 修复 Docker 主题挂载路径
-
 
 ## 0.1.3
 

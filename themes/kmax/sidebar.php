@@ -3,6 +3,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 $categories = kmax_category_counts();
+$post_count = (int) (wp_count_posts()->publish ?? 0);
+$category_count = wp_count_terms('category', ['hide_empty' => true]);
+$tag_count = wp_count_terms('post_tag', ['hide_empty' => true]);
+$category_count = is_wp_error($category_count) ? 0 : (int) $category_count;
+$tag_count = is_wp_error($tag_count) ? 0 : (int) $tag_count;
 $popular = new WP_Query([
     'posts_per_page' => 5,
     'ignore_sticky_posts' => true,
@@ -16,19 +21,26 @@ $popular = new WP_Query([
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/logo.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
         </div>
         <h2><?php bloginfo('name'); ?></h2>
-        <p>专注于后端开发、云计算与系统设计，记录技术成长，分享实战经验。</p>
+        <p><?php echo esc_html(kmax_get_sidebar_bio()); ?></p>
         <div class="stats">
-            <div class="stat"><strong><?php echo esc_html(wp_count_posts()->publish ?? 0); ?></strong><span>文章</span></div>
-            <div class="stat"><strong><?php echo esc_html(count($categories)); ?></strong><span>分类</span></div>
-            <div class="stat"><strong><?php echo esc_html(wp_count_terms('post_tag')); ?></strong><span>标签</span></div>
-            <div class="stat"><strong>32.6k</strong><span>访问</span></div>
+            <a class="stat" href="<?php echo esc_url(kmax_page_link_by_template('template-articles.php', home_url('/'))); ?>">
+                <span class="stat-icon iconify" data-icon="solar:document-text-linear" aria-hidden="true"></span>
+                <strong><?php echo esc_html($post_count); ?></strong><span>文章</span>
+            </a>
+            <a class="stat" href="<?php echo esc_url(kmax_page_link_by_template('template-categories.php', home_url('/'))); ?>">
+                <span class="stat-icon iconify" data-icon="solar:folder-with-files-linear" aria-hidden="true"></span>
+                <strong><?php echo esc_html($category_count); ?></strong><span>分类</span>
+            </a>
+            <a class="stat" href="<?php echo esc_url(kmax_page_link_by_template('template-tags.php', home_url('/'))); ?>">
+                <span class="stat-icon iconify" data-icon="solar:tag-linear" aria-hidden="true"></span>
+                <strong><?php echo esc_html($tag_count); ?></strong><span>标签</span>
+            </a>
+            <div class="stat">
+                <span class="stat-icon iconify" data-icon="solar:chart-square-linear" aria-hidden="true"></span>
+                <strong>32.6k</strong><span>访问</span>
+            </div>
         </div>
-        <div class="social">
-            <a href="https://github.com/" aria-label="GitHub">GitHub</a>
-            <a href="<?php echo esc_url(get_bloginfo('rss2_url')); ?>" aria-label="RSS">RSS</a>
-            <a href="mailto:<?php echo esc_attr(get_bloginfo('admin_email')); ?>" aria-label="Email">Email</a>
-            <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>">Link</a>
-        </div>
+        <?php kmax_render_social_links(); ?>
     </section>
 
     <section class="widget-card widget-pad">
@@ -40,7 +52,7 @@ $popular = new WP_Query([
                 <span class="dot green"></span>
             </div>
             <pre><code><span class="code-cyan">def</span> <span class="code-yellow">hello_world</span>():
-    message = <span class="code-green">"Hello, K-MAX!"</span>
+    message = <span class="code-green">"Hello, <?php echo esc_html(kmax_get_brand_name()); ?>!"</span>
     for char in message:
         print(char, end=<span class="code-green">""</span>)
 
@@ -55,7 +67,8 @@ if __name__ == <span class="code-green">"__main__"</span>:
             <?php foreach ($categories as $category) : ?>
                 <li class="tone-<?php echo esc_attr(kmax_category_tone($category->name)); ?>">
                     <a href="<?php echo esc_url(get_category_link($category)); ?>">
-                        <span><?php echo esc_html($category->name); ?></span>
+                        <span class="cat-icon iconify" data-icon="<?php echo esc_attr(kmax_category_icon($category->name)); ?>" aria-hidden="true"></span>
+                        <span class="cat-name"><?php echo esc_html($category->name); ?></span>
                         <span class="pill-count"><?php echo esc_html($category->count); ?></span>
                     </a>
                 </li>
