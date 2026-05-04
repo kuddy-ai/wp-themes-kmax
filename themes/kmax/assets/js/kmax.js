@@ -192,3 +192,108 @@
     init();
   }
 })();
+
+/* ── Footer terminal widgets ── */
+(function () {
+  var commands = [
+    { cmd: 'journalctl -xe', desc: '当服务挂掉时，先问问日志怎么说。' },
+    { cmd: 'find / -name "*.log" -mtime +30 -delete', desc: '清理 30 天前的日志文件，磁盘空间告急时的救命命令。' },
+    { cmd: 'htop -u www-data', desc: '只看 Web 进程在干什么，排除无关噪音。' },
+    { cmd: 'ss -tlnp | grep :443', desc: '谁在监听 HTTPS 端口？一眼看清进程归属。' },
+    { cmd: 'git reflog', desc: '误删分支、误 reset 之后的后悔药。' },
+    { cmd: 'docker system df', desc: 'Docker 占了多少磁盘？镜像、容器、卷一目了然。' },
+    { cmd: 'tail -f /var/log/nginx/access.log | grep 404', desc: '实时追踪站点的 404 请求，发现失效链接。' },
+    { cmd: 'lsof +D /var/www', desc: '哪些进程正在占用网站目录的文件？' },
+    { cmd: 'curl -I https://www.kuddy.cn', desc: '快速检查响应头，确认站点是否在线。' },
+    { cmd: 'ps aux --sort=-%mem | head', desc: '内存被谁吃光了？按内存用量排序。' },
+    { cmd: 'df -hT | grep -v tmpfs', desc: '磁盘还剩多少空间？只看真实文件系统。' },
+    { cmd: 'netstat -anp | grep ESTABLISHED', desc: '当前有哪些活跃的网络连接？排查异常连接。' },
+    { cmd: 'strace -p $(pgrep -f nginx) -e trace=network', desc: '跟踪进程的网络调用，定位诡异的连接问题。' },
+    { cmd: 'echo "console.log(\\\"hello world\\\")" | node', desc: '不用打开文件，快速验证一段 JS 代码。' },
+  ];
+
+  window.swapRandomCommand = function () {
+    var container = document.getElementById('term-random-cmd');
+    if (!container) return;
+
+    var currentCmd = container.querySelector('.term-prompt');
+    var currentDesc = container.querySelector('.term-desc');
+    if (!currentCmd || !currentDesc) return;
+
+    var text = currentCmd.textContent.replace('$ ', '');
+    var available = commands.filter(function (c) { return c.cmd !== text; });
+    if (!available.length) available = commands;
+
+    var pick = available[Math.floor(Math.random() * available.length)];
+    currentCmd.textContent = '$ ' + pick.cmd;
+    currentDesc.textContent = pick.desc;
+  };
+
+  window.handleTerminal = function (e) {
+    e.preventDefault();
+    var input = document.getElementById('term-input');
+    var output = document.getElementById('term-output');
+    if (!input || !output) return false;
+
+    var val = input.value.trim().toLowerCase();
+    input.value = '';
+
+    if (!val) return false;
+
+    var result = '';
+    switch (val) {
+      case 'help':
+        result = '<div class="term-line"><span class="term-cyan">可用命令：</span></div>' +
+          '<div class="term-line term-muted">  help    — 显示此帮助</div>' +
+          '<div class="term-line term-muted">  fortune — 随机技术鸡汤</div>' +
+          '<div class="term-line term-muted">  whoami  — 你是谁？</div>' +
+          '<div class="term-line term-muted">  date    — 服务器时间</div>' +
+          '<div class="term-line term-muted">  uptime  — 假装在运行 uptime</div>' +
+          '<div class="term-line term-muted">  clear   — 清屏</div>' +
+          '<div class="term-line term-muted">  rm -rf  — 别试这个 😈</div>';
+        break;
+      case 'fortune':
+        var fortunes = [
+          '早起的鸟儿有虫吃，早起的程序员……有 bug 要修。',
+          '世界上有两个地方：一个是生产环境，一个是测试环境。',
+          '如果你认为没有问题，那问题就藏在别处。',
+          '代码能跑就不要动 —— 每个运维的墓志铭。',
+          '注释是写给自己的情书，三个月后就不再记得当初的爱。',
+          '99% 的问题，重启解决；剩下 1%，换个方式重启。',
+          '不要重复造轮子 —— 除非你造得更好。',
+          '最难的 bug 往往是最蠢的拼写错误。',
+        ];
+        result = '<div class="term-line">' + fortunes[Math.floor(Math.random() * fortunes.length)] + '</div>';
+        break;
+      case 'whoami':
+        result = '<div class="term-line">root of all evil (and this blog)</div>';
+        break;
+      case 'date':
+        var now = new Date();
+        result = '<div class="term-line">' + now.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }) + ' CST</div>';
+        break;
+      case 'uptime':
+        result = '<div class="term-line">' + Math.floor(Math.random() * 999) + ' days, ' +
+          Math.floor(Math.random() * 24) + ':' +
+          String(Math.floor(Math.random() * 60)).padStart(2, '0') + ':' +
+          String(Math.floor(Math.random() * 60)).padStart(2, '0') +
+          '  up,  1 user,  load average: 0.' + Math.floor(Math.random() * 10) +
+          ', 0.' + Math.floor(Math.random() * 20) + ', 0.' + Math.floor(Math.random() * 30) + '</div>';
+        break;
+      case 'clear':
+        output.innerHTML = '<div class="term-line"><span class="term-cyan">K-MAX Terminal</span></div>' +
+          '<div class="term-line term-muted">type <span class="term-cyan">help</span> 开始摸鱼</div>';
+        return false;
+      case 'rm -rf':
+      case 'rm -rf /':
+        result = '<div class="term-line" style="color:#ef5b55">Nice try. 你的磁盘谢谢你。💀</div>';
+        break;
+      default:
+        result = '<div class="term-line term-muted">bash: ' + input.value + ': command not found. 试试 <span class="term-cyan">help</span></div>';
+        break;
+    }
+
+    output.innerHTML = result;
+    return false;
+  };
+})();

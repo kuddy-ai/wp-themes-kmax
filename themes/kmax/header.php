@@ -14,10 +14,16 @@ if (!defined('ABSPATH')) {
 <div class="topbar">
     <div class="wrap topbar-inner">
         <div><?php echo esc_html(get_bloginfo('description') ?: '分享技术 · 探索极限 · Code is Art'); ?></div>
-        <div class="social" aria-label="社交链接">
-            <a href="https://github.com/" aria-label="GitHub">GitHub</a>
-            <a href="<?php echo esc_url(get_bloginfo('rss2_url')); ?>" aria-label="RSS">RSS</a>
-        </div>
+        <nav class="topbar-actions" aria-label="<?php esc_attr_e('快捷入口', 'kmax'); ?>">
+            <a href="<?php echo esc_url(add_query_arg('kmax_random', '1', home_url('/'))); ?>">
+                <span class="iconify" data-icon="solar:shuffle-linear" aria-hidden="true"></span>
+                <span>随机文章</span>
+            </a>
+            <a href="<?php echo esc_url(get_feed_link()); ?>">
+                <span class="iconify" data-icon="lucide:rss" aria-hidden="true"></span>
+                <span>RSS</span>
+            </a>
+        </nav>
     </div>
 </div>
 <header class="site-header">
@@ -34,7 +40,7 @@ if (!defined('ABSPATH')) {
         <form class="header-search" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
             <label class="screen-reader-text" for="header-search-field"><?php esc_html_e('Search', 'kmax'); ?></label>
             <input id="header-search-field" type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="<?php echo esc_attr(kmax_style2() ? __('搜索技术文章...', 'kmax') : __('搜索文章', 'kmax')); ?>">
-            <button type="submit" aria-label="<?php esc_attr_e('Search', 'kmax'); ?>"><?php echo kmax_style2() ? esc_html__('水K', 'kmax') : '⌕'; ?></button>
+            <button type="submit" aria-label="<?php esc_attr_e('Search', 'kmax'); ?>"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
         </form>
     </div>
 </header>
