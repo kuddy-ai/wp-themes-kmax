@@ -1,51 +1,51 @@
-# K-MAX WordPress Theme
+# K-MAX WordPress 主题
 
-K-MAX is a dark WordPress technology blog theme with two switchable visual styles:
+K-MAX 是一款深色 WordPress 技术博客主题，提供两种可切换的视觉风格：
 
-- Geek Green
-- Neon Purple
+- 极客绿（Geek Green）
+- 霓虹紫（Neon Purple）
 
-The active style is controlled from WordPress Customizer:
+视觉风格由 WordPress 自定义器控制：
 
-`Appearance -> Customize -> 主题风格 -> 设计风格`
+`外观 -> 自定义 -> 主题风格 -> 设计风格`
 
-## Structure
+## 项目结构
 
-- `themes/kmax/` - WordPress theme source
-- `docs/` - development notes and site content audit records
-- `docs/design/` - visual references and source design assets
-- `dist/` - generated theme packages, ignored by Git
-- `docker-compose.yml` - local WordPress development environment
-- `seed-kmax-dev.sh` - local demo data seed script
+- `themes/kmax/` — WordPress 主题源码
+- `docs/` — 开发笔记与站点内容审计记录
+- `docs/design/` — 视觉参考与设计素材
+- `dist/` — 生成的主题打包文件，已被 Git 忽略
+- `docker-compose.yml` — 本地 WordPress 开发环境
+- `seed-kmax-dev.sh` — 本地演示数据填充脚本
 
-## Local Development
+## 本地开发
 
-Start WordPress:
+启动 WordPress：
 
 ```bash
 docker compose up -d
 ```
 
-Open:
+访问地址：
 
-- Site: `http://127.0.0.1:8088/`
-- Admin: `http://127.0.0.1:8088/wp-admin/`
+- 站点：`http://127.0.0.1:8088/`
+- 后台：`http://127.0.0.1:8088/wp-admin/`
 
-Default local credentials are documented in `docs/kmax-theme-dev.md`.
+默认本地账户信息详见 `docs/kmax-theme-dev.md`。
 
-## Build Package
+## 构建打包
 
-Generate an uploadable theme zip:
+生成可上传的主题 zip 包：
 
 ```bash
 cd themes
 python3 -m zipfile -c ../dist/kmax-theme.zip kmax
 ```
 
-The zip root is `kmax/`, so it can be uploaded directly in WordPress admin.
+压缩包根目录为 `kmax/`，可直接在 WordPress 后台上传安装。
 
-## Branching
+## 分支模型
 
-- `main` is the protected production branch.
-- `develop` is the integration branch for active development.
-- Changes should be pushed to `develop` and merged to `main` by pull request only.
+- `main` — 受保护的生产分支
+- `develop` — 日常开发集成分支
+- 所有改动必须推送到 `develop`，仅能通过 PR 合并到 `main`
