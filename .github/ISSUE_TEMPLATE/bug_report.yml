@@ -1,0 +1,65 @@
+name: Bug 修复
+description: 记录可复现的缺陷或错误行为。
+title: "fix: "
+labels:
+  - type:bug
+  - priority:p2
+  - size:s
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: 说明问题出现的页面、模块或使用场景。
+      placeholder: 例如：首页文章卡片在移动端布局错位。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 写清从干净状态复现问题的步骤。
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 看到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+      description: 描述正确情况下应该发生什么。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      description: 描述当前错误表现，可附截图、日志或链接。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 影响范围
+      description: 说明受影响的主题文件、页面、设备、浏览器或 WordPress 版本。
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 列出修复完成后必须满足的条件。
+      placeholder: |
+        - [ ] 问题场景不再复现
+        - [ ] 相关页面在桌面和移动端显示正常
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: 验证方式
+      description: 说明建议执行的命令、页面检查或人工验证步骤。
+    validations:
+      required: true

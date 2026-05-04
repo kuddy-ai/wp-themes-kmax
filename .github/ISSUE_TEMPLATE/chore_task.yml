@@ -1,0 +1,45 @@
+name: 仓库维护
+description: 记录工具、依赖、CI、构建配置或仓库维护任务。
+title: "chore: "
+labels:
+  - type:chore
+  - priority:p3
+  - size:s
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: 说明为什么需要这项维护工作。
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标
+      description: 描述完成后仓库、工具或流程应达到的状态。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 影响范围
+      description: 说明涉及的配置、脚本、工作流、依赖或目录。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: 验证方式
+      description: 说明需要运行的命令或检查项。
+    validations:
+      required: true

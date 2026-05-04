@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 开发规范
+    url: https://github.com/kuddy-ai/wp-themes-kmax/blob/develop/AGENTS.md
+    about: 提交 Issue 前请先阅读仓库开发、分支、提交和 PR 规范。
