@@ -13,7 +13,6 @@ function kmax_setup(): void
 
     register_nav_menus([
         'primary' => __('Primary Navigation', 'kmax'),
-        'footer' => __('Footer Navigation', 'kmax'),
     ]);
 }
 add_action('after_setup_theme', 'kmax_setup');
@@ -61,23 +60,48 @@ function kmax_customize_register($wp_customize): void
         'priority' => 30,
     ]);
 
-    $wp_customize->add_setting('footer_links', [
+    $wp_customize->add_setting('links_menu', [
         'default' => '',
         'transport' => 'refresh',
-        'sanitize_callback' => 'wp_kses_post',
+        'sanitize_callback' => 'absint',
     ]);
 
-    $wp_customize->add_control('footer_links', [
-        'label' => __('友情链接列表', 'kmax'),
+    $links_choices = ['' => __('-- 请选择菜单 --', 'kmax')];
+    foreach (wp_get_nav_menus() as $menu) {
+        $links_choices[$menu->term_id] = $menu->name;
+    }
+
+    $wp_customize->add_control('links_menu', [
+        'label' => __('友情链接菜单', 'kmax'),
         'section' => 'kmax_links',
-        'type' => 'textarea',
-        'description' => __('每行一个链接，格式：链接名称|链接地址，例如：Django 文档|https://docs.djangoproject.com/', 'kmax'),
+        'type' => 'select',
+        'choices' => $links_choices,
+        'description' => __('选择要在网站底部显示的友情链接菜单。在 外观 → 菜单 中创建菜单后在此处选择。', 'kmax'),
     ]);
 
-    // 备案信息
+    // 备案信息和底部导航
     $wp_customize->add_section('kmax_footer', [
         'title' => __('底部信息', 'kmax'),
         'priority' => 30,
+    ]);
+
+    $wp_customize->add_setting('footer_menu', [
+        'default' => '',
+        'transport' => 'refresh',
+        'sanitize_callback' => 'absint',
+    ]);
+
+    $footer_choices = ['' => __('-- 请选择菜单 --', 'kmax')];
+    foreach (wp_get_nav_menus() as $menu) {
+        $footer_choices[$menu->term_id] = $menu->name;
+    }
+
+    $wp_customize->add_control('footer_menu', [
+        'label' => __('底部导航菜单', 'kmax'),
+        'section' => 'kmax_footer',
+        'type' => 'select',
+        'choices' => $footer_choices,
+        'description' => __('选择要在网站底部显示的导航菜单。在 外观 → 菜单 中创建菜单后在此处选择。', 'kmax'),
     ]);
 
     $wp_customize->add_setting('icp_number', [
@@ -201,27 +225,27 @@ function kmax_category_counts(): array
     ]);
 }
 
-function kmax_get_footer_links(): array
+function kmax_render_menu(int $menu_id, string $menu_class = ''): void
 {
-    $raw = get_theme_mod('footer_links', '');
-    if (empty($raw)) {
-        return [];
+    if (empty($menu_id)) {
+        echo '<div class="' . esc_attr($menu_class) . '"><span class="muted">请在 外观 → 自定义 中选择菜单。</span></div>';
+        return;
     }
 
-    $links = [];
-    foreach (explode("\n", $raw) as $line) {
-        $line = trim($line);
-        if ($line === '' || strpos($line, '|') === false) {
-            continue;
-        }
-        [$name, $url] = explode('|', $line, 2);
-        $name = trim($name);
-        $url = trim($url);
-        if ($name !== '' && $url !== '') {
-            $links[] = ['name' => $name, 'url' => $url];
+    $menus = wp_get_nav_menus();
+    foreach ($menus as $menu) {
+        if ((int) $menu_id === (int) $menu->term_id) {
+            wp_nav_menu([
+                'menu' => $menu_id,
+                'container' => false,
+                'menu_class' => $menu_class,
+                'fallback_cb' => false,
+            ]);
+            return;
         }
     }
-    return $links;
+
+    echo '<div class="' . esc_attr($menu_class) . '"><span class="muted">所选菜单不存在，请重新选择。</span></div>';
 }
 
 function kmax_get_icp_number(): string
