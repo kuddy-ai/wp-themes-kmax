@@ -25,11 +25,11 @@ if (!defined('ABSPATH')) {
         </div>
         <div>
             <h3 class="footer-title">订阅更新</h3>
-            <p>获取最新文章和技术干货推送。</p>
-            <form class="newsletter" action="<?php echo esc_url(home_url('/')); ?>" method="get">
-                <input type="email" placeholder="输入你的邮箱地址" aria-label="email">
-                <button type="submit">订阅</button>
-            </form>
+            <p>通过 RSS 订阅获取最新文章推送。</p>
+            <a class="rss-subscribe" href="<?php echo esc_url(home_url('/feed/')); ?>" target="_blank" rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+                <span>RSS 订阅</span>
+            </a>
         </div>
     </div>
     <div class="wrap copyright">
