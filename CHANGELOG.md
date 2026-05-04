@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- fix(theme): 修复 functions.php 残留合并冲突标记导致语法错误
+
 ## 0.2.1
 
 - fix(release): 版本号与 release tag 对齐，移除 CHANGELOG.md asset
