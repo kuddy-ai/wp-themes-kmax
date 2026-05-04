@@ -195,18 +195,97 @@ if (class_exists('WP_Customize_Control')) {
             $value = $this->value();
             $json = is_array($value) ? wp_json_encode($value) : $value;
             ?>
+            <style>
+                .kmax-social-repeater .kmax-social-form { display: none; }
+                .kmax-social-repeater .kmax-social-form.active { display: block; }
+                .kmax-social-repeater .kmax-picker-dropdown { display: none; }
+                .kmax-social-repeater .kmax-picker-dropdown.open { display: block; }
+                .kmax-social-repeater .kmax-social-list { margin-bottom: 10px; }
+                .kmax-social-repeater .kmax-social-empty { color: #999; font-style: italic; padding: 8px 0; font-size: 13px; }
+                .kmax-social-repeater .kmax-social-item { background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px; padding: 8px 10px; margin-bottom: 6px; }
+                .kmax-social-repeater .kmax-social-item-inner { display: flex; align-items: center; gap: 10px; }
+                .kmax-social-repeater .kmax-social-item-icon { width: 20px; height: 20px; flex-shrink: 0; }
+                .kmax-social-repeater .kmax-social-item-label { color: #333; font-size: 13px; font-weight: 600; min-width: 80px; }
+                .kmax-social-repeater .kmax-social-item-url { flex: 1; min-width: 0; color: #0073aa; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+                .kmax-social-repeater .kmax-social-item-actions { display: flex; gap: 4px; flex-shrink: 0; }
+                .kmax-social-repeater .kmax-social-edit { padding: 3px 8px; border: 1px solid #ddd; border-radius: 3px; background: #f0f0f0; color: #666; font-size: 11px; cursor: pointer; line-height: 1.4; height: 26px; }
+                .kmax-social-repeater .kmax-social-edit:hover { border-color: #0073aa; color: #0073aa; }
+                .kmax-social-repeater .kmax-social-delete { padding: 3px 8px; border: 1px solid #d54e21; border-radius: 3px; background: rgba(213,78,33,0.1); color: #d54e21; font-size: 11px; cursor: pointer; line-height: 1.4; height: 26px; }
+                .kmax-social-repeater .kmax-social-delete:hover { background: rgba(213,78,33,0.2); }
+                .kmax-social-repeater .kmax-social-form-title { display: block; color: #23282d; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+                .kmax-social-repeater .kmax-social-form-row { margin-bottom: 10px; }
+                .kmax-social-repeater .kmax-social-form-url { width: 100%; height: 36px; padding: 0 10px; border: 1px solid #ddd; border-radius: 4px; background: #fff; color: #333; font-size: 13px; outline: none; box-sizing: border-box; margin-bottom: 10px; }
+                .kmax-social-repeater .kmax-social-form-url:focus { border-color: #0073aa; box-shadow: 0 0 0 1px #0073aa; }
+                .kmax-social-repeater .kmax-social-form-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 10px; }
+                .kmax-social-repeater .kmax-social-form-confirm { display: inline-block; padding: 0 12px; border-radius: 3px; font-size: 13px; font-weight: 500; cursor: pointer; height: 30px; line-height: 28px; box-sizing: border-box; border: 1px solid #2271b1; background: #2271b1; color: #fff; text-decoration: none; text-shadow: none; box-shadow: none; }
+                .kmax-social-repeater .kmax-social-form-confirm:hover { background: #135e96; border-color: #135e96; color: #fff; }
+                .kmax-social-repeater .kmax-social-form-cancel { display: inline-block; padding: 0 12px; border-radius: 3px; font-size: 13px; font-weight: 500; cursor: pointer; height: 30px; line-height: 28px; box-sizing: border-box; border: 1px solid #2271b1; background: #f6f7f7; color: #2271b1; text-decoration: none; text-shadow: none; box-shadow: none; }
+                .kmax-social-repeater .kmax-social-form-cancel:hover { background: #f0f0f1; border-color: #0a4b78; color: #0a4b78; }
+                .kmax-social-repeater .kmax-icon-picker { position: relative; }
+                .kmax-social-repeater .kmax-picker-trigger { display: inline-flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #ddd; border-radius: 4px; background: #fff; cursor: pointer; height: 30px; box-sizing: border-box; }
+                .kmax-social-repeater .kmax-picker-trigger:hover { border-color: #0073aa; }
+                .kmax-social-repeater .kmax-picker-trigger img { width: 16px; height: 16px; flex-shrink: 0; vertical-align: middle; }
+                .kmax-social-repeater .kmax-picker-trigger span { color: #333; font-size: 13px; vertical-align: middle; }
+                .kmax-social-repeater .kmax-picker-placeholder { color: #999 !important; }
+                .kmax-social-repeater .kmax-picker-dropdown { position: fixed; z-index: 100000; background: #fff; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); padding: 8px; width: 300px; max-height: 260px; overflow: hidden; }
+                .kmax-social-repeater .kmax-picker-search { width: 100%; padding: 6px 8px; border: 1px solid #ddd; border-radius: 4px; background: #f9f9f9; color: #333; font-size: 12px; outline: none; box-sizing: border-box; margin-bottom: 6px; }
+                .kmax-social-repeater .kmax-picker-search:focus { border-color: #0073aa; box-shadow: 0 0 0 1px #0073aa; }
+                .kmax-social-repeater .kmax-picker-options { max-height: 200px; overflow-y: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+                .kmax-social-repeater .kmax-icon-option { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 1px solid transparent; border-radius: 4px; cursor: pointer; transition: background 100ms, border-color 100ms; }
+                .kmax-social-repeater .kmax-icon-option:hover { background: #f0f0f0; border-color: #ddd; }
+                .kmax-social-repeater .kmax-icon-option.selected { background: rgba(0,115,170,0.08); border-color: #0073aa; }
+                .kmax-social-repeater .kmax-icon-option img { width: 20px; height: 20px; filter: invert(0); }
+                .kmax-social-repeater .kmax-icon-option span { font-size: 10px; color: #666; text-align: center; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+                .kmax-social-repeater .kmax-social-form { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; margin-bottom: 8px; }
+            </style>
             <label>
                 <span class="customize-control-title"><?php echo esc_html($this->label); ?></span>
                 <?php if (!empty($this->description)) : ?>
                     <span class="description customize-control-description"><?php echo esc_html($this->description); ?></span>
                 <?php endif; ?>
-                <div class="kmax-social-repeater">
+                <div class="kmax-social-repeater" data-initial="<?php echo esc_attr($json ?: '[]'); ?>">
                     <input type="hidden" class="kmax-social-hidden" value="<?php echo esc_attr($json ?: '[]'); ?>" <?php $this->link(); ?>>
                     <div class="kmax-social-form">
                         <span class="kmax-social-form-title">新增社交链接</span>
                         <div class="kmax-social-form-row">
-                            <select class="kmax-social-form-select"></select>
-                            <div class="kmax-social-form-icon-preview"><span>?</span></div>
+                            <div class="kmax-icon-picker">
+                                <div class="kmax-picker-trigger"><span class="kmax-picker-placeholder">-- 选择图标 --</span></div>
+                                <div class="kmax-picker-dropdown">
+                                    <input type="text" class="kmax-picker-search" placeholder="搜索图标..." autocomplete="off" />
+                                    <div class="kmax-picker-options">
+                                        <?php
+                                        $icons = [
+                                            ['github','GitHub'],['x','X (Twitter)'],['twitter','Twitter'],
+                                            ['facebook','Facebook'],['instagram','Instagram'],['linkedin','LinkedIn'],
+                                            ['youtube','YouTube'],['tiktok','TikTok'],['reddit','Reddit'],
+                                            ['pinterest','Pinterest'],['whatsapp','WhatsApp'],['telegram','Telegram'],
+                                            ['snapchat','Snapchat'],['discord','Discord'],['slack','Slack'],
+                                            ['twitch','Twitch'],['steam','Steam'],['spotify','Spotify'],
+                                            ['wechat','微信'],['sinaweibo','微博'],['qq','QQ'],
+                                            ['bilibili','哔哩哔哩'],['mastodon','Mastodon'],['signal','Signal'],
+                                            ['messenger','Messenger'],['threads','Threads'],['bluesky','Bluesky'],
+                                            ['tumblr','Tumblr'],['vimeo','Vimeo'],['flickr','Flickr'],
+                                            ['medium','Medium'],['wordpress','WordPress'],['behance','Behance'],
+                                            ['dribbble','Dribbble'],['soundcloud','SoundCloud'],['patreon','Patreon'],
+                                            ['kickstarter','Kickstarter'],['git','Git'],['gitlab','GitLab'],
+                                            ['bitbucket','Bitbucket'],['docker','Docker'],['npm','npm'],
+                                            ['codepen','CodePen'],['stackoverflow','Stack Overflow'],
+                                            ['rss','RSS'],['email','Email'],['link','链接'],
+                                            ['google','Google'],['apple','Apple'],['amazon','Amazon'],
+                                            ['microsoft','Microsoft'],['paypal','PayPal'],['cloudflare','Cloudflare'],
+                                        ];
+                                        foreach ($icons as $ic) {
+                                            $slug = $ic[0];
+                                            $label = $ic[1];
+                                            $url = 'https://api.iconify.design/simple-icons/' . $slug . '.svg';
+                                            echo '<div class="kmax-icon-option" data-slug="' . esc_attr($slug) . '">'
+                                                . '<img src="' . esc_url($url) . '" alt="" onerror="this.style.opacity=\'0.15\'" />'
+                                                . '<span>' . esc_html($label) . '</span></div>';
+                                        }
+                                        ?>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <input type="text" class="kmax-social-form-url" placeholder="https://github.com/..." />
                         <div class="kmax-social-form-actions">

@@ -954,23 +954,19 @@ code, kbd, samp { font-family: var(--mono); }
 }
 
 .single-cover {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
-  max-height: 420px;
   margin: 20px 0 28px;
   overflow: hidden;
-  border: 1px solid rgba(19, 215, 230, 0.65);
-  border-radius: 6px;
-  background: #071626;
+  border-radius: 14px;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.32);
 }
 
 .single-cover img {
   width: 100%;
-  max-height: 420px;
+  height: auto;
+  max-height: 360px;
   object-fit: cover;
+  display: block;
 }
 
 .entry-content img {
@@ -1630,11 +1626,6 @@ body.theme-purple {
   color: var(--text);
 }
 
-.theme-purple .single-cover {
-  border-color: rgba(187, 92, 255, 0.65);
-  background: #070a18;
-}
-
 .theme-purple .entry-content {
   color: var(--soft);
 }
@@ -1848,50 +1839,10 @@ body.theme-purple {
   margin-bottom: 10px;
 }
 .kmax-social-form-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin-bottom: 10px;
 }
-.kmax-social-form-select {
-  flex: 1;
-  min-width: 0;
-  height: 36px;
-  padding: 0 8px;
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 4px;
-  background: rgba(255,255,255,0.06);
-  color: #ddd;
-  font-size: 13px;
-  outline: none;
-  box-sizing: border-box;
-  appearance: auto;
-}
-.kmax-social-form-select:focus {
-  border-color: rgba(255,255,255,0.3);
-}
-.kmax-social-form-icon-preview {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 4px;
-  background: rgba(255,255,255,0.04);
-  flex-shrink: 0;
-}
-.kmax-social-form-icon-preview img {
-  width: 20px;
-  height: 20px;
-}
-.kmax-social-form-icon-preview span {
-  color: #666;
-  font-size: 16px;
-}
 .kmax-social-form-url {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   height: 36px;
   padding: 0 10px;
   border: 1px solid rgba(255,255,255,0.15);
@@ -1901,6 +1852,7 @@ body.theme-purple {
   font-size: 13px;
   outline: none;
   box-sizing: border-box;
+  margin-bottom: 10px;
 }
 .kmax-social-form-url:focus {
   border-color: rgba(255,255,255,0.3);
@@ -1938,6 +1890,113 @@ body.theme-purple {
 }
 .kmax-social-form-cancel:hover {
   background: rgba(255,255,255,0.12);
+}
+
+/* Icon picker inside form */
+.kmax-icon-picker {
+  position: relative;
+  width: 220px;
+}
+.kmax-picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  cursor: pointer;
+  height: 36px;
+  box-sizing: border-box;
+  transition: border-color 150ms;
+}
+.kmax-picker-trigger:hover {
+  border-color: rgba(255,255,255,0.3);
+}
+.kmax-picker-trigger img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.kmax-picker-trigger span {
+  color: #ddd;
+  font-size: 13px;
+}
+.kmax-picker-placeholder {
+  color: #888 !important;
+}
+
+/* Dropdown panel */
+.kmax-picker-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 100;
+  background: #1a2332;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  padding: 8px;
+  width: 300px;
+  max-height: 280px;
+  overflow: hidden;
+}
+.kmax-picker-dropdown.open {
+  display: block;
+}
+.kmax-picker-search {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  color: #ddd;
+  font-size: 12px;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 6px;
+}
+.kmax-picker-search:focus {
+  border-color: rgba(255,255,255,0.3);
+}
+.kmax-picker-options {
+  max-height: 210px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.kmax-icon-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 100ms;
+}
+.kmax-icon-option:hover {
+  background: rgba(255,255,255,0.1);
+}
+.kmax-icon-option.selected {
+  background: rgba(19,215,230,0.15);
+  border: 1px solid rgba(19,215,230,0.4);
+}
+.kmax-icon-option img {
+  width: 20px;
+  height: 20px;
+}
+.kmax-icon-option span {
+  font-size: 10px;
+  color: #aaa;
+  text-align: center;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
 }
 .kmax-social-add {
   margin-top: 4px;

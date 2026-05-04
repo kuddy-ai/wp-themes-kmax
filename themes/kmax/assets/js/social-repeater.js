@@ -57,83 +57,100 @@
 
     var ICONIFY_BASE = 'https://api.iconify.design/simple-icons/';
 
-    function buildIconPickerOptions() {
+    function buildGridIcons() {
         var html = '';
         for (var i = 0; i < KMAX_ICONS.length; i++) {
             var icon = KMAX_ICONS[i];
-            html += '<div class="kmax-icon-option" data-slug="' + icon.slug + '">' +
-                '<img src="' + ICONIFY_BASE + icon.slug + '.svg" alt="" onerror="this.style.opacity=\'0.3\'" />' +
+            html += '<div class="kmax-icon-option" data-slug="' + icon.slug + '" title="' + icon.label + '">' +
+                '<img src="' + ICONIFY_BASE + icon.slug + '.svg" alt="" onerror="this.style.opacity=\'0.15\'" />' +
                 '<span>' + icon.label + '</span>' +
                 '</div>';
         }
         return html;
     }
 
-    function buildRow(iconSlug, url, index) {
+    function buildItemHtml(iconSlug, url, index) {
         var iconUrl = iconSlug ? ICONIFY_BASE + iconSlug + '.svg' : '';
-        var iconLabel = '';
+        var label = '';
         for (var i = 0; i < KMAX_ICONS.length; i++) {
             if (KMAX_ICONS[i].slug === iconSlug) {
-                iconLabel = KMAX_ICONS[i].label;
+                label = KMAX_ICONS[i].label;
                 break;
             }
         }
-
-        var displayHtml = iconSlug
-            ? '<img src="' + iconUrl + '" alt="" /><span class="kmax-picker-label">' + iconLabel + '</span>'
-            : '<span class="kmax-picker-placeholder">选择图标</span>';
-
-        var html = '<div class="kmax-social-row" data-index="' + index + '">' +
-            '<div class="kmax-social-row-inner">' +
-            '<div class="kmax-icon-picker">' +
-            '<div class="kmax-picker-trigger">' + displayHtml + '</div>' +
-            '<div class="kmax-picker-dropdown">' +
-            '<input type="text" class="kmax-picker-search" placeholder="搜索图标..." />' +
-            '<div class="kmax-picker-options">' + buildIconPickerOptions() + '</div>' +
+        return '<div class="kmax-social-item" data-index="' + index + '">' +
+            '<div class="kmax-social-item-inner">' +
+            '<img src="' + iconUrl + '" alt="" class="kmax-social-item-icon" onerror="this.style.opacity=\'0.2\'" />' +
+            '<span class="kmax-social-item-label">' + (label || iconSlug) + '</span>' +
+            '<a href="' + url + '" target="_blank" rel="noopener" class="kmax-social-item-url">' + url + '</a>' +
+            '<div class="kmax-social-item-actions">' +
+            '<button type="button" class="kmax-social-edit" title="编辑">编辑</button>' +
+            '<button type="button" class="kmax-social-delete" title="删除">删除</button>' +
             '</div>' +
-            '</div>' +
-            '<input type="hidden" class="kmax-social-icon-value" value="' + iconSlug + '" />' +
-            '<input type="url" class="kmax-social-url" placeholder="https://..." value="' + (url || '').replace(/"/g, '&quot;') + '" />' +
-            '<button type="button" class="kmax-social-remove" title="删除">×</button>' +
             '</div>' +
             '</div>';
-
-        return html;
-    }
-
-    function selectIcon(row, slug) {
-        var iconUrl = slug ? ICONIFY_BASE + slug + '.svg' : '';
-        var iconLabel = '';
-        for (var i = 0; i < KMAX_ICONS.length; i++) {
-            if (KMAX_ICONS[i].slug === slug) {
-                iconLabel = KMAX_ICONS[i].label;
-                break;
-            }
-        }
-
-        var displayHtml = slug
-            ? '<img src="' + iconUrl + '" alt="" /><span class="kmax-picker-label">' + iconLabel + '</span>'
-            : '<span class="kmax-picker-placeholder">选择图标</span>';
-
-        row.find('.kmax-picker-trigger').html(displayHtml);
-        row.find('.kmax-social-icon-value').val(slug);
-        row.find('.kmax-picker-dropdown').removeClass('open');
-        row.find('.kmax-picker-search').val('');
-        row.find('.kmax-picker-option').show();
     }
 
     function serializeData(container) {
-        var rows = container.find('.kmax-social-row');
+        var items = container.find('.kmax-social-item');
         var data = [];
-        rows.each(function () {
-            var row = $(this);
-            var icon = row.find('.kmax-social-icon-value').val();
-            var url = row.find('.kmax-social-url').val();
+        items.each(function () {
+            var icon = $(this).data('icon');
+            var url = $(this).data('url');
             if (icon && url) {
                 data.push({ icon: icon, url: url });
             }
         });
         container.find('.kmax-social-hidden').val(JSON.stringify(data)).trigger('change');
+    }
+
+    function showForm(container, iconSlug, url, editIndex, isNew) {
+        var form = container.find('.kmax-social-form');
+        form.find('.kmax-social-form-url').val(url || '');
+
+        if (isNew) {
+            form.find('.kmax-social-form-title').text('新增社交链接');
+            form.find('.kmax-social-form-confirm').text('添加');
+            form.data('edit-index', -1);
+            // Reset icon selection
+            container.find('.kmax-icon-option').removeClass('selected');
+            container.find('.kmax-picker-trigger').html('<span class="kmax-picker-placeholder">-- 选择图标 --</span>');
+            container.find('.kmax-picker-trigger').removeData('slug');
+            form.find('.kmax-picker-dropdown').removeClass('open');
+        } else {
+            form.find('.kmax-social-form-title').text('编辑社交链接');
+            form.find('.kmax-social-form-confirm').text('保存');
+            form.data('edit-index', editIndex);
+            // Pre-select current icon
+            container.find('.kmax-icon-option').removeClass('selected');
+            var option = container.find('.kmax-icon-option[data-slug="' + iconSlug + '"]');
+            option.addClass('selected');
+            var optionLabel = option.find('span').text() || iconSlug;
+            container.find('.kmax-picker-trigger').html('<img src="' + ICONIFY_BASE + iconSlug + '.svg" alt="" /> <span>' + optionLabel + '</span>');
+            container.find('.kmax-picker-trigger').data('slug', iconSlug);
+        }
+
+        form.addClass('active');
+        container.find('.kmax-social-list').hide();
+        container.find('.kmax-social-add').hide();
+    }
+
+    function hideForm(container) {
+        container.find('.kmax-social-form').removeClass('active');
+        container.find('.kmax-social-list').show();
+        container.find('.kmax-social-add').show();
+    }
+
+    function renderList(container) {
+        var items = container.find('.kmax-social-item');
+        var list = container.find('.kmax-social-list');
+        list.empty();
+
+        if (items.length === 0) {
+            list.html('<div class="kmax-social-empty">暂无社交链接，点击下方按钮添加。</div>');
+        } else {
+            list.append(items);
+        }
     }
 
     $(document).ready(function () {
@@ -142,7 +159,7 @@
             var hidden = container.find('.kmax-social-hidden');
             var list = container.find('.kmax-social-list');
             var addBtn = container.find('.kmax-social-add');
-            var stored = hidden.val();
+            var stored = container.attr('data-initial') || hidden.val();
             var data = [];
 
             try {
@@ -156,69 +173,116 @@
             } else {
                 list.empty();
                 for (var i = 0; i < data.length; i++) {
-                    list.append(buildRow(data[i].icon, data[i].url, i));
+                    var item = $(buildItemHtml(data[i].icon, data[i].url, i));
+                    item.data('icon', data[i].icon).data('url', data[i].url);
+                    list.append(item);
                 }
             }
 
-            // Toggle dropdown
-            list.on('click', '.kmax-picker-trigger', function (e) {
+            // Add button → show empty form
+            addBtn.on('click', function () {
+                showForm(container, '', '', -1, true);
+            });
+
+            // Cancel form
+            container.on('click', '.kmax-social-form-cancel', function () {
+                hideForm(container);
+            });
+
+            // Confirm form
+            container.on('click', '.kmax-social-form-confirm', function () {
+                var form = container.find('.kmax-social-form');
+                var icon = form.find('.kmax-picker-trigger').data('slug');
+                var url = form.find('.kmax-social-form-url').val();
+                var editIndex = form.data('edit-index');
+
+                if (!icon || !url) {
+                    return;
+                }
+
+                var editItem = container.find('.kmax-social-item[data-editing="1"]');
+
+                if (editIndex >= 0) {
+                    editItem.data('icon', icon).data('url', url);
+                    var newHtml = buildItemHtml(icon, url, editIndex);
+                    var newItem = $(newHtml);
+                    newItem.data('icon', icon).data('url', url);
+                    editItem.replaceWith(newItem);
+                } else {
+                    var newIndex = container.find('.kmax-social-item').length;
+                    var newItem = $(buildItemHtml(icon, url, newIndex));
+                    newItem.data('icon', icon).data('url', url);
+                    container.find('.kmax-social-empty').remove();
+                    container.find('.kmax-social-list').append(newItem);
+                }
+
+                serializeData(container);
+                hideForm(container);
+            });
+
+            // Edit item
+            list.on('click', '.kmax-social-edit', function () {
+                var item = $(this).closest('.kmax-social-item');
+                item.attr('data-editing', '1');
+                showForm(container, item.data('icon'), item.data('url'), parseInt(item.data('index')), false);
+            });
+
+            // Delete item
+            list.on('click', '.kmax-social-delete', function () {
+                $(this).closest('.kmax-social-item').remove();
+                serializeData(container);
+                renderList(container);
+            });
+
+            // Icon picker toggle (click trigger → open/close dropdown)
+            container.on('click', '.kmax-picker-trigger', function (e) {
                 e.stopPropagation();
-                var row = $(this).closest('.kmax-social-row');
-                var dropdown = row.find('.kmax-picker-dropdown');
+                var dropdown = $(this).siblings('.kmax-picker-dropdown');
+                var isOpen = dropdown.hasClass('open');
 
-                // Close all other dropdowns
-                list.find('.kmax-picker-dropdown').not(dropdown).removeClass('open');
-                dropdown.toggleClass('open');
+                // Close all other dropdowns first
+                container.find('.kmax-picker-dropdown').removeClass('open');
 
-                if (dropdown.hasClass('open')) {
-                    dropdown.find('.kmax-picker-search').focus();
+                if (!isOpen) {
+                    var rect = this.getBoundingClientRect();
+                    dropdown.css({
+                        top: (rect.bottom + 4) + 'px',
+                        left: rect.left + 'px'
+                    }).addClass('open');
                 }
             });
 
-            // Search filter
-            list.on('input', '.kmax-picker-search', function () {
+            // Icon option select
+            container.on('click', '.kmax-icon-option', function () {
+                var slug = $(this).data('slug');
+                var label = $(this).find('span').text();
+
+                container.find('.kmax-icon-option').removeClass('selected');
+                $(this).addClass('selected');
+
+                container.find('.kmax-picker-trigger').html(
+                    '<img src="' + ICONIFY_BASE + slug + '.svg" alt="" /> <span>' + label + '</span>'
+                );
+                container.find('.kmax-picker-trigger').data('slug', slug);
+                container.find('.kmax-picker-dropdown').removeClass('open');
+            });
+
+            // Icon search filter
+            container.on('input', '.kmax-picker-search', function () {
                 var term = $(this).val().toLowerCase();
-                var dropdown = $(this).closest('.kmax-picker-dropdown');
-                dropdown.find('.kmax-icon-option').each(function () {
-                    var label = $(this).find('span').text().toLowerCase();
-                    var slug = $(this).data('slug').toLowerCase();
-                    $(this).toggle(label.indexOf(term) !== -1 || slug.indexOf(term) !== -1);
+                container.find('.kmax-icon-option').each(function () {
+                    var txt = $(this).find('span').text().toLowerCase();
+                    var slg = $(this).data('slug') || '';
+                    $(this).toggle(txt.indexOf(term) !== -1 || slg.indexOf(term) !== -1);
                 });
             });
 
-            // Select icon
-            list.on('click', '.kmax-icon-option', function () {
-                var row = $(this).closest('.kmax-social-row');
-                var slug = $(this).data('slug');
-                selectIcon(row, slug);
-                serializeData(container);
-            });
-
-            // URL change
-            list.on('input', '.kmax-social-url', function () {
-                serializeData(container);
-            });
-
-            // Remove
-            list.on('click', '.kmax-social-remove', function () {
-                $(this).closest('.kmax-social-row').remove();
-                serializeData(container);
-                if (list.find('.kmax-social-row').length === 0) {
-                    list.html('<div class="kmax-social-empty">暂无社交链接，点击下方按钮添加。</div>');
+            // Close dropdown on outside click
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.kmax-icon-picker').length) {
+                    container.find('.kmax-picker-dropdown').removeClass('open');
                 }
             });
-
-            // Add
-            addBtn.on('click', function () {
-                list.find('.kmax-social-empty').remove();
-                var count = list.find('.kmax-social-row').length;
-                list.append(buildRow('', '', count));
-            });
-        });
-
-        // Close dropdowns on outside click
-        $(document).on('click', function () {
-            $('.kmax-picker-dropdown').removeClass('open');
         });
     });
 })(jQuery);
