@@ -21,7 +21,7 @@
 ## 设计参考
 
 - 极客绿：`docs/design/design-green.png`
-- 基佬紫：`docs/design/design-purple.png`
+- 赛博紫：`docs/design/design-purple.png`
 - Logo 源文件：`docs/design/logo-source.png`
 
 ## 已覆盖模板
