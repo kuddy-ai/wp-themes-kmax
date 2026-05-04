@@ -1,9 +1,13 @@
 # Changelog
 
+## 0.1.3
+
+- fix(release): 仅发布当前版本 changelog
+
+
 ## 0.1.2
 
 - fix(ci): 修复 workflow 完整克隆参数
-
 
 ## 0.1.1
 
