@@ -10,25 +10,28 @@ permissions:
 
 jobs:
   release:
-    name: 生成发布包
+    name: 发布
     runs-on: ubuntu-latest
 
     steps:
       - name: 拉取代码
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          git clone "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
-          cd repo
-          git checkout "${GITHUB_SHA}"
-          git fetch --tags origin
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 生成版本号
+      - name: 设置 uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: 安装依赖
+        run: uv sync
+
+      - name: 计算版本号
         id: version
         shell: bash
         run: |
-          cd repo
           latest_tag="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
           if [ -n "${latest_tag}" ]; then
             range="${latest_tag}..HEAD"
@@ -59,60 +62,42 @@ jobs:
 
           echo "version=${major}.${minor}.${patch}" >> "${GITHUB_OUTPUT}"
 
-      - name: 创建输出目录
+      - name: 创建 tag
         shell: bash
         run: |
-          cd repo
-          mkdir -p dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "${{ steps.version.outputs.version }}"
+          git push origin "${{ steps.version.outputs.version }}"
 
-      - name: 生成 release notes
+      - name: 生成 changelog
         shell: bash
         run: |
-          cd repo
-          latest_tag="${{ steps.version.outputs.version }}"
-          if git tag --list "${latest_tag}" | grep -q .; then
-            echo "tag ${latest_tag} 已存在，跳过发布"
-            exit 0
-          fi
+          uv run git-changelog --output CHANGELOG.md --convention angular --parse-trailers
 
-          range="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
-          if [ -n "${range}" ]; then
-            range="${range}..HEAD"
-          else
-            range="HEAD"
-          fi
-
-          notes="$(git log "${range}" --pretty=format:'- %s' | grep -Ev '^(Merge (branch|pull request)|chore\(release):)')"
-          {
-            echo "# v${{ steps.version.outputs.version }}"
-            echo
-            if [ -n "${notes}" ]; then
-              echo "${notes}"
-            else
-              echo "无变更"
-            fi
-          } > dist/RELEASE_NOTES.md
-
-      - name: 打包 WordPress 主题
+      - name: 提交 changelog
         shell: bash
         run: |
-          cd repo
+          git add CHANGELOG.md
+          git commit -m "docs(changelog): 更新发布日志 [skip ci]" || exit 0
+          git push origin main
+
+      - name: 打包主题
+        shell: bash
+        run: |
           sed -i "s/^Version:.*/Version: ${{ steps.version.outputs.version }}/" themes/kmax/style.css
           mkdir -p dist
           cd themes
           python3 -m zipfile -c ../dist/kmax-theme.zip kmax
 
-      - name: 创建 GitHub Release
+      - name: 创建 Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd repo
-          if [ ! -f dist/RELEASE_NOTES.md ]; then
-            echo "tag 已存在，跳过发布"
-            exit 0
-          fi
-          gh release create "${{ steps.version.outputs.version }}" \
-            --title "${{ steps.version.outputs.version }}" \
+          version="${{ steps.version.outputs.version }}"
+          awk -v ver="## ${version}" 'index($0,ver)==1{found=1;next} found && /^## /{exit} found' CHANGELOG.md > dist/RELEASE_NOTES.md
+          gh release create "${version}" \
+            --title "${version}" \
             --notes-file dist/RELEASE_NOTES.md \
             dist/kmax-theme.zip
