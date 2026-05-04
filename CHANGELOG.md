@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+- Merge branch 'main' into develop - resolve codeql.yml conflict
+- fix(ci): 修复 release notes 生成时 dist 目录不存在导致失败
+- feat(theme): 主题激活时自动创建全部视图页面并配置主菜单
+- Modify CodeQL workflow to use JavaScript only
+- Potential fix for pull request finding
+- chore(repo): 引入 GitHub 原生安全扫描与依赖更新，修复主题安全细节
+- docs(repo): 完善开源项目规范，添加 MIT 许可证并清理冗余文件
+
+
 ## 0.3.0
 
 - feat(theme): 主题激活时自动创建全部视图页面并配置主菜单
@@ -7,7 +18,6 @@
 - Potential fix for pull request finding
 - chore(repo): 引入 GitHub 原生安全扫描与依赖更新，修复主题安全细节
 - docs(repo): 完善开源项目规范，添加 MIT 许可证并清理冗余文件
-
 
 ## 0.2.2
 

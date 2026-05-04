@@ -1,13 +1,40 @@
+# AI agents
 .claude/
 .codex/
 .agents/
 .mcp.json
 .repo-git/
+
+# Python / uv
 .venv/
+__pycache__/
+*.pyc
+.python-version
+.uv/
 
-dist/*.zip
+# WordPress themes (only kmax is tracked)
+themes/*
+!themes/kmax/
 
+# Build output
+dist/
+
+# Node
+node_modules/
+
+# OS
 .DS_Store
 Thumbs.db
 *.log
-node_modules
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local config
+.env
+.env.*
+*.local
