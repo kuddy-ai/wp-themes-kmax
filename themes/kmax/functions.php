@@ -693,6 +693,87 @@ function kmax_default_avatar_markup(int $size = 96, string $name = ''): string
     );
 }
 
+function kmax_auto_setup_archive_pages(): void
+{
+    // 如果已经有主菜单和对应页面，跳过（重复激活时不重建）
+    $locations = get_theme_mod('nav_menu_locations', []);
+    if (!empty($locations['primary'])) {
+        return;
+    }
+
+    $pages = [
+        [
+            'title'    => '全部文章',
+            'template' => 'template-articles.php',
+            'slug'     => 'articles',
+        ],
+        [
+            'title'    => '全部分类',
+            'template' => 'template-categories.php',
+            'slug'     => 'categories',
+        ],
+        [
+            'title'    => '全部标签',
+            'template' => 'template-tags.php',
+            'slug'     => 'tags',
+        ],
+    ];
+
+    $page_ids = [];
+
+    foreach ($pages as $page) {
+        // 检查是否已存在同 slug 的页面
+        $existing = get_posts([
+            'name'      => $page['slug'],
+            'post_type' => 'page',
+            'post_status' => 'any',
+            'numberposts' => 1,
+        ]);
+        if ($existing) {
+            $page_ids[] = (int) $existing[0]->ID;
+            continue;
+        }
+
+        $page_id = wp_insert_post([
+            'post_title'     => $page['title'],
+            'post_name'      => $page['slug'],
+            'post_content'   => '',
+            'post_status'    => 'publish',
+            'post_type'      => 'page',
+            'meta_input'     => ['_wp_page_template' => $page['template']],
+        ]);
+
+        if (!is_wp_error($page_id)) {
+            $page_ids[] = $page_id;
+        }
+    }
+
+    // 创建导航菜单并添加页面
+    $menu_name = 'Primary Menu';
+    $existing_menu = wp_get_nav_menu_object($menu_name);
+
+    if (!$existing_menu && !empty($page_ids)) {
+        $menu_id = wp_create_nav_menu($menu_name);
+
+        if (!is_wp_error($menu_id) && $menu_id) {
+            foreach ($page_ids as $page_id) {
+                wp_update_nav_menu_item($menu_id, 0, [
+                    'menu-item-object-id' => $page_id,
+                    'menu-item-object'    => 'page',
+                    'menu-item-type'      => 'post_type',
+                    'menu-item-status'    => 'publish',
+                    'menu-item-title'     => get_the_title($page_id),
+                ]);
+            }
+
+            // 注册为主菜单
+            $locations['primary'] = $menu_id;
+            set_theme_mod('nav_menu_locations', $locations);
+        }
+    }
+}
+add_action('after_switch_theme', 'kmax_auto_setup_archive_pages');
+
 function kmax_filter_default_avatar($avatar, $id_or_email, $size, $default, $alt, $args)
 {
     if (!($id_or_email instanceof WP_Comment) && !empty($args['found_avatar'])) {
