@@ -14,9 +14,16 @@ if (!defined('ABSPATH')) {
 <div class="topbar">
     <div class="wrap topbar-inner">
         <div><?php echo esc_html(get_bloginfo('description') ?: '分享技术 · 探索极限 · Code is Art'); ?></div>
-        <div class="social" aria-label="<?php esc_attr_e('社交链接', 'kmax'); ?>">
-            <?php kmax_render_social_links('social', 'text'); ?>
-        </div>
+        <nav class="topbar-actions" aria-label="<?php esc_attr_e('快捷入口', 'kmax'); ?>">
+            <a href="<?php echo esc_url(add_query_arg('kmax_random', '1', home_url('/'))); ?>">
+                <span class="iconify" data-icon="solar:shuffle-linear" aria-hidden="true"></span>
+                <span>随机文章</span>
+            </a>
+            <a href="<?php echo esc_url(get_feed_link()); ?>">
+                <span class="iconify" data-icon="lucide:rss" aria-hidden="true"></span>
+                <span>RSS</span>
+            </a>
+        </nav>
     </div>
 </div>
 <header class="site-header">

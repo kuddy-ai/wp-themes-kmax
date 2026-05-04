@@ -28,19 +28,40 @@ function kmax_assets(): void
         true
     );
 
-    // Load Iconify JS if social links are configured
-    $social_links = kmax_social_links();
-    if (!empty($social_links)) {
-        wp_enqueue_script(
-            'iconify',
-            'https://code.iconify.design/3/3.1.1/iconify.min.js',
-            [],
-            '3.1.1',
-            true
-        );
-    }
+    wp_enqueue_script(
+        'iconify',
+        'https://code.iconify.design/3/3.1.1/iconify.min.js',
+        [],
+        '3.1.1',
+        true
+    );
 }
 add_action('wp_enqueue_scripts', 'kmax_assets');
+
+function kmax_random_post_redirect(): void
+{
+    if (!isset($_GET['kmax_random'])) {
+        return;
+    }
+
+    $random = get_posts([
+        'post_type' => 'post',
+        'post_status' => 'publish',
+        'posts_per_page' => 1,
+        'orderby' => 'rand',
+        'ignore_sticky_posts' => true,
+        'fields' => 'ids',
+    ]);
+
+    if (!empty($random)) {
+        wp_safe_redirect(get_permalink($random[0]));
+        exit;
+    }
+
+    wp_safe_redirect(home_url('/'));
+    exit;
+}
+add_action('template_redirect', 'kmax_random_post_redirect');
 
 function kmax_excerpt_length(): int
 {
@@ -93,6 +114,34 @@ function kmax_customize_register($wp_customize): void
     $wp_customize->add_section('kmax_footer', [
         'title' => __('底部信息', 'kmax'),
         'priority' => 40,
+    ]);
+
+    // 品牌名称
+    $wp_customize->add_setting('brand_name', [
+        'default' => 'Geek',
+        'transport' => 'refresh',
+        'sanitize_callback' => 'sanitize_text_field',
+    ]);
+
+    $wp_customize->add_control('brand_name', [
+        'label' => __('品牌名称', 'kmax'),
+        'section' => 'kmax_footer',
+        'type' => 'text',
+        'description' => __('显示在页脚终端区域的品牌名称，默认为 Geek。', 'kmax'),
+    ]);
+
+    // 品牌描述
+    $wp_customize->add_setting('brand_description', [
+        'default' => '热爱技术、拥抱开源，构建更好的开发者社区。',
+        'transport' => 'refresh',
+        'sanitize_callback' => 'sanitize_text_field',
+    ]);
+
+    $wp_customize->add_control('brand_description', [
+        'label' => __('品牌描述', 'kmax'),
+        'section' => 'kmax_footer',
+        'type' => 'textarea',
+        'description' => __('显示在页脚品牌名称下方的个人说明。', 'kmax'),
     ]);
 
     // 底部导航
@@ -153,6 +202,20 @@ function kmax_customize_register($wp_customize): void
     $wp_customize->add_section('kmax_social', [
         'title' => __('社交链接', 'kmax'),
         'priority' => 35,
+    ]);
+
+    // 侧边栏个人简介
+    $wp_customize->add_setting('sidebar_bio', [
+        'default' => '专注于后端开发、云计算与系统设计，记录技术成长，分享实战经验。',
+        'transport' => 'refresh',
+        'sanitize_callback' => 'sanitize_text_field',
+    ]);
+
+    $wp_customize->add_control('sidebar_bio', [
+        'label' => __('个人简介', 'kmax'),
+        'section' => 'kmax_social',
+        'type' => 'textarea',
+        'description' => __('显示在侧边栏个人卡片中的简介文字。', 'kmax'),
     ]);
 
     $wp_customize->add_setting('social_links', [
@@ -336,6 +399,37 @@ function kmax_category_tone(string $name): string
     return $map[$name] ?? 'green';
 }
 
+function kmax_category_icon(string $name): string
+{
+    $keywords = [
+        '后端' => 'solar:server-square-linear',
+        '前端' => 'solar:code-square-linear',
+        '数据库' => 'solar:database-linear',
+        'MySQL' => 'solar:database-linear',
+        'Redis' => 'solar:database-linear',
+        '云' => 'solar:cloud-linear',
+        '安全' => 'solar:shield-check-linear',
+        '工具' => 'solar:widget-linear',
+        'Linux' => 'simple-icons:linux',
+        'Nginx' => 'simple-icons:nginx',
+        'Docker' => 'simple-icons:docker',
+        'Python' => 'simple-icons:python',
+        'PHP' => 'simple-icons:php',
+        'React' => 'simple-icons:react',
+        'WordPress' => 'simple-icons:wordpress',
+        '教程' => 'solar:notebook-linear',
+        '运维' => 'solar:settings-linear',
+    ];
+
+    foreach ($keywords as $keyword => $icon) {
+        if (stripos($name, $keyword) !== false) {
+            return $icon;
+        }
+    }
+
+    return 'solar:folder-with-files-linear';
+}
+
 function kmax_post_category_tone(int $post_id = 0): string
 {
     return kmax_category_tone(kmax_category_label($post_id));
@@ -385,6 +479,22 @@ function kmax_category_counts(): array
     ]);
 }
 
+function kmax_page_link_by_template(string $template, string $fallback = ''): string
+{
+    $pages = get_pages([
+        'meta_key' => '_wp_page_template',
+        'meta_value' => $template,
+        'number' => 1,
+        'post_status' => 'publish',
+    ]);
+
+    if (!empty($pages)) {
+        return get_permalink($pages[0]);
+    }
+
+    return $fallback !== '' ? $fallback : home_url('/');
+}
+
 function kmax_render_menu(int $menu_id, string $menu_class = ''): void
 {
     if (empty($menu_id)) {
@@ -406,6 +516,21 @@ function kmax_render_menu(int $menu_id, string $menu_class = ''): void
     }
 
     echo '<div class="' . esc_attr($menu_class) . '"><span class="muted">所选菜单不存在，请重新选择。</span></div>';
+}
+
+function kmax_get_brand_name(): string
+{
+    return get_theme_mod('brand_name', 'Geek');
+}
+
+function kmax_get_brand_description(): string
+{
+    return get_theme_mod('brand_description', '热爱技术、拥抱开源，构建更好的开发者社区。');
+}
+
+function kmax_get_sidebar_bio(): string
+{
+    return get_theme_mod('sidebar_bio', '专注于后端开发、云计算与系统设计，记录技术成长，分享实战经验。');
 }
 
 function kmax_get_icp_number(): string
@@ -504,3 +629,67 @@ function kmax_render_social_links(string $wrapper_class = 'social', string $styl
 
     echo '</div>';
 }
+
+function kmax_avatar_initial_from_name(string $name): string
+{
+    $name = trim(wp_strip_all_tags($name));
+    $name = $name !== '' ? $name : trim((string) get_bloginfo('name'));
+    $name = $name !== '' ? $name : trim(kmax_get_brand_name());
+    $name = $name !== '' ? $name : 'K';
+
+    $initial = function_exists('mb_substr') ? mb_substr($name, 0, 1, 'UTF-8') : substr($name, 0, 1);
+    return function_exists('mb_strtoupper') ? mb_strtoupper($initial, 'UTF-8') : strtoupper($initial);
+}
+
+function kmax_avatar_name_from_source($id_or_email, string $alt = ''): string
+{
+    if ($id_or_email instanceof WP_Comment) {
+        return (string) $id_or_email->comment_author;
+    }
+
+    if ($id_or_email instanceof WP_User) {
+        return (string) $id_or_email->display_name;
+    }
+
+    if (is_numeric($id_or_email)) {
+        $user = get_user_by('id', (int) $id_or_email);
+        if ($user instanceof WP_User) {
+            return (string) $user->display_name;
+        }
+    }
+
+    if (is_string($id_or_email) && is_email($id_or_email)) {
+        $user = get_user_by('email', $id_or_email);
+        if ($user instanceof WP_User) {
+            return (string) $user->display_name;
+        }
+
+        return strstr($id_or_email, '@', true) ?: $id_or_email;
+    }
+
+    return $alt;
+}
+
+function kmax_default_avatar_markup(int $size = 96, string $name = ''): string
+{
+    $size = max(24, $size);
+    $label = trim($name) !== '' ? $name : get_bloginfo('name');
+
+    return sprintf(
+        '<span class="avatar kmax-default-avatar" style="width:%1$dpx;height:%1$dpx;font-size:%2$dpx;" role="img" aria-label="%3$s">%4$s</span>',
+        $size,
+        max(14, (int) floor($size * 0.48)),
+        esc_attr($label),
+        esc_html(kmax_avatar_initial_from_name($label))
+    );
+}
+
+function kmax_filter_default_avatar($avatar, $id_or_email, $size, $default, $alt, $args)
+{
+    if (!($id_or_email instanceof WP_Comment) && !empty($args['found_avatar'])) {
+        return $avatar;
+    }
+
+    return kmax_default_avatar_markup((int) $size, kmax_avatar_name_from_source($id_or_email, (string) $alt));
+}
+add_filter('get_avatar', 'kmax_filter_default_avatar', 10, 6);
