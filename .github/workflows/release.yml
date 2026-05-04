@@ -77,7 +77,7 @@ jobs:
       - name: 生成 changelog
         shell: bash
         run: |
-          uv run git-changelog --output CHANGELOG.md --convention angular --parse-trailers
+          uv run git-changelog --output CHANGELOG.md --convention angular
 
       - name: 提交 changelog
         shell: bash
