@@ -24,8 +24,10 @@ $popular = new WP_Query([
             <div class="stat"><strong>32.6k</strong><span>访问</span></div>
         </div>
         <div class="social">
-            <a href="https://github.com/">GitHub</a>
-            <a href="<?php echo esc_url(get_bloginfo('rss2_url')); ?>">RSS</a>
+            <a href="https://github.com/" aria-label="GitHub">GitHub</a>
+            <a href="<?php echo esc_url(get_bloginfo('rss2_url')); ?>" aria-label="RSS">RSS</a>
+            <a href="mailto:<?php echo esc_attr(get_bloginfo('admin_email')); ?>" aria-label="Email">Email</a>
+            <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>">Link</a>
         </div>
     </section>
 

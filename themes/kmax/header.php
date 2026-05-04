@@ -33,8 +33,8 @@ if (!defined('ABSPATH')) {
         </nav>
         <form class="header-search" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
             <label class="screen-reader-text" for="header-search-field"><?php esc_html_e('Search', 'kmax'); ?></label>
-            <input id="header-search-field" type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="<?php esc_attr_e('搜索文章', 'kmax'); ?>">
-            <button type="submit" aria-label="<?php esc_attr_e('Search', 'kmax'); ?>">⌕</button>
+            <input id="header-search-field" type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="<?php echo esc_attr(kmax_style2() ? __('搜索技术文章...', 'kmax') : __('搜索文章', 'kmax')); ?>">
+            <button type="submit" aria-label="<?php esc_attr_e('Search', 'kmax'); ?>"><?php echo kmax_style2() ? esc_html__('水K', 'kmax') : '⌕'; ?></button>
         </form>
     </div>
 </header>

@@ -142,7 +142,7 @@ function kmax_customize_register($wp_customize): void
         'type' => 'select',
         'choices' => [
             'default' => __('极客绿', 'kmax'),
-            'style2' => __('基佬紫', 'kmax'),
+            'style2' => __('赛博紫', 'kmax'),
         ],
         'description' => __('选择主题的配色风格。', 'kmax'),
     ]);
