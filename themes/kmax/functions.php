@@ -515,7 +515,6 @@ function kmax_render_menu(int $menu_id, string $menu_class = ''): void
     }
 
     echo '<div class="' . esc_attr($menu_class) . '"><span class="muted">所选菜单不存在，请重新选择。</span></div>';
-<<<<<<< HEAD
 }
 
 function kmax_get_brand_name(): string
