@@ -2687,6 +2687,7 @@ body.theme-purple {
 .toc-widget {
   position: sticky;
   top: 106px;
+  z-index: 10;
   border: 1px solid rgba(42, 75, 108, 0.78);
   border-radius: 8px;
   background:

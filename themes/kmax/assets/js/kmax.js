@@ -229,6 +229,12 @@
     currentDesc.textContent = pick.desc;
   };
 
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+  }
+
   window.handleTerminal = function (e) {
     e.preventDefault();
     var input = document.getElementById('term-input');
@@ -236,6 +242,7 @@
     if (!input || !output) return false;
 
     var val = input.value.trim().toLowerCase();
+    var rawVal = input.value;
     input.value = '';
 
     if (!val) return false;
@@ -286,10 +293,10 @@
         return false;
       case 'rm -rf':
       case 'rm -rf /':
-        result = '<div class="term-line" style="color:#ef5b55">Nice try. 你的磁盘谢谢你。💀</div>';
+        result = '<div class="term-line" style="color:#ef5b55">Nice try. 你的磁盘谢谢你。</div>';
         break;
       default:
-        result = '<div class="term-line term-muted">bash: ' + input.value + ': command not found. 试试 <span class="term-cyan">help</span></div>';
+        result = '<div class="term-line term-muted">bash: ' + escapeHtml(rawVal) + ': command not found. 试试 <span class="term-cyan">help</span></div>';
         break;
     }
 

@@ -35,6 +35,16 @@ function kmax_assets(): void
         '3.1.1',
         true
     );
+    add_filter('script_loader_tag', static function ($tag, $handle) {
+        if ($handle === 'iconify') {
+            return str_replace(
+                " src='",
+                " integrity='sha384-Ok2uDHnWhbSMsjjXrs20mYHBe3BLztRYQuPMBhyLnjPNH7OqWdv/c8Bmv54yhfKR' crossorigin='anonymous' src='",
+                $tag
+            );
+        }
+        return $tag;
+    }, 10, 2);
 }
 add_action('wp_enqueue_scripts', 'kmax_assets');
 
