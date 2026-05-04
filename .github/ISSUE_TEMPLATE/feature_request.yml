@@ -1,0 +1,55 @@
+name: 功能需求
+description: 记录新增功能、页面、主题能力或资源。
+title: "feat: "
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: 说明为什么需要这个功能，以及当前缺口是什么。
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标
+      description: 描述本 Issue 要交付的具体结果。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 范围
+      description: 写清包含和不包含的内容，避免 Issue 过大。
+      placeholder: |
+        包含：
+        - ...
+
+        不包含：
+        - ...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 使用可检查的条目描述完成标准。
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 影响范围
+      description: 说明可能影响的页面、模板、样式、脚本、构建或发布流程。
+    validations:
+      required: false
+  - type: textarea
+    id: verification
+    attributes:
+      label: 验证方式
+      description: 说明验收时应如何验证。
+    validations:
+      required: true

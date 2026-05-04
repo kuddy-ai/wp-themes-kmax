@@ -1,0 +1,49 @@
+name: 性能优化
+description: 记录前端、主题、构建或发布相关的性能优化。
+title: "perf: "
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: 描述性能问题、数据来源或用户感知。
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: 当前基线
+      description: 提供当前指标、截图、日志或测量方法。
+      placeholder: 例如：LCP、CLS、资源体积、请求数量、构建耗时等。
+    validations:
+      required: true
+  - type: textarea
+    id: target
+    attributes:
+      label: 优化目标
+      description: 写清希望达到的指标或可观察结果。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 影响范围
+      description: 说明涉及的页面、模板、样式、脚本、资源或工作流。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      placeholder: |
+        - [ ] 指标达到目标
+        - [ ] 不引入视觉或功能回归
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: 验证方式
+      description: 说明如何复测并对比优化前后结果。
+    validations:
+      required: true

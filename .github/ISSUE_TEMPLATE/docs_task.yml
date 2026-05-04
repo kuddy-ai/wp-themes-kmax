@@ -1,0 +1,44 @@
+name: 文档调整
+description: 记录文档新增、更新、修正或说明补充。
+title: "docs: "
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: 说明文档需要调整的原因。
+    validations:
+      required: true
+  - type: textarea
+    id: target
+    attributes:
+      label: 目标文档
+      description: 列出需要新增或修改的文档路径。
+      placeholder: |
+        - docs/...
+        - README.md
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: 调整内容
+      description: 写清需要补充、删除或修正的内容。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      placeholder: |
+        - [ ] 文档内容准确
+        - [ ] 链接和路径可用
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: 验证方式
+      description: 说明如何检查文档变更。
+    validations:
+      required: true
