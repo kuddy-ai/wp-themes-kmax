@@ -14,9 +14,8 @@ if (!defined('ABSPATH')) {
 <div class="topbar">
     <div class="wrap topbar-inner">
         <div><?php echo esc_html(get_bloginfo('description') ?: '分享技术 · 探索极限 · Code is Art'); ?></div>
-        <div class="social" aria-label="社交链接">
-            <a href="https://github.com/" aria-label="GitHub">GitHub</a>
-            <a href="<?php echo esc_url(get_bloginfo('rss2_url')); ?>" aria-label="RSS">RSS</a>
+        <div class="social" aria-label="<?php esc_attr_e('社交链接', 'kmax'); ?>">
+            <?php kmax_render_social_links('social', 'text'); ?>
         </div>
     </div>
 </div>

@@ -13,12 +13,7 @@ if (!defined('ABSPATH')) {
                 <span><?php bloginfo('name'); ?></span>
             </a>
             <p>热爱技术、拥抱开源，构建更好的开发者社区。</p>
-            <div class="social">
-                <a href="https://github.com/" aria-label="GitHub">GitHub</a>
-                <a href="<?php echo esc_url(get_bloginfo('rss2_url')); ?>" aria-label="RSS">RSS</a>
-                <a href="mailto:<?php echo esc_attr(get_bloginfo('admin_email')); ?>" aria-label="Email">Email</a>
-                <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>">Link</a>
-            </div>
+            <?php kmax_render_social_links(); ?>
         </div>
         <div>
             <h3 class="footer-title">导航</h3>

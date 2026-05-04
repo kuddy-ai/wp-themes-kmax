@@ -107,26 +107,21 @@ img { display: block; max-width: 100%; height: auto; }
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.02);
   color: var(--text);
-  font-size: 0;
+  transition: border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
-.profile .social a:before,
-.site-footer .social a:before {
-  font-size: 15px;
-  font-weight: 900;
+.profile .social a svg,
+.site-footer .social a svg {
+  width: 18px;
+  height: 18px;
 }
 
-.profile .social a:nth-child(1):before,
-.site-footer .social a:nth-child(1):before { content: "G"; }
-
-.profile .social a:nth-child(2):before,
-.site-footer .social a:nth-child(2):before { content: "R"; }
-
-.profile .social a:nth-child(3):before,
-.site-footer .social a:nth-child(3):before { content: "@"; }
-
-.profile .social a:nth-child(4):before,
-.site-footer .social a:nth-child(4):before { content: "L"; }
+.profile .social a:hover,
+.site-footer .social a:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 12px rgba(19, 215, 230, 0.15);
+}
 
 .site-header {
   position: sticky;
