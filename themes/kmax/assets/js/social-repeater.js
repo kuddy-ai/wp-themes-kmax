@@ -57,29 +57,42 @@
 
     var ICONIFY_BASE = 'https://api.iconify.design/simple-icons/';
 
-    function buildOptionHtml(icon) {
-        return '<option value="' + icon.slug + '" data-icon="' + icon.slug + '">' + icon.label + ' (' + icon.slug + ')</option>';
+    function buildIconPickerOptions() {
+        var html = '';
+        for (var i = 0; i < KMAX_ICONS.length; i++) {
+            var icon = KMAX_ICONS[i];
+            html += '<div class="kmax-icon-option" data-slug="' + icon.slug + '">' +
+                '<img src="' + ICONIFY_BASE + icon.slug + '.svg" alt="" onerror="this.style.opacity=\'0.3\'" />' +
+                '<span>' + icon.label + '</span>' +
+                '</div>';
+        }
+        return html;
     }
 
     function buildRow(iconSlug, url, index) {
         var iconUrl = iconSlug ? ICONIFY_BASE + iconSlug + '.svg' : '';
-        var selected = function (slug) {
-            return slug === iconSlug ? 'selected' : '';
-        };
-
-        var optionsHtml = '<option value="">-- 选择图标 --</option>';
+        var iconLabel = '';
         for (var i = 0; i < KMAX_ICONS.length; i++) {
-            optionsHtml += buildOptionHtml(KMAX_ICONS[i]);
+            if (KMAX_ICONS[i].slug === iconSlug) {
+                iconLabel = KMAX_ICONS[i].label;
+                break;
+            }
         }
+
+        var displayHtml = iconSlug
+            ? '<img src="' + iconUrl + '" alt="" /><span class="kmax-picker-label">' + iconLabel + '</span>'
+            : '<span class="kmax-picker-placeholder">选择图标</span>';
 
         var html = '<div class="kmax-social-row" data-index="' + index + '">' +
             '<div class="kmax-social-row-inner">' +
-            '<div class="kmax-social-icon-preview">' +
-            (iconSlug ? '<img src="' + iconUrl + '" alt="" onerror="this.style.display=\'none\'">' : '<span class="kmax-social-placeholder">★</span>') +
+            '<div class="kmax-icon-picker">' +
+            '<div class="kmax-picker-trigger">' + displayHtml + '</div>' +
+            '<div class="kmax-picker-dropdown">' +
+            '<input type="text" class="kmax-picker-search" placeholder="搜索图标..." />' +
+            '<div class="kmax-picker-options">' + buildIconPickerOptions() + '</div>' +
             '</div>' +
-            '<select class="kmax-social-icon-select" data-icon-base="' + ICONIFY_BASE + '">' +
-            optionsHtml +
-            '</select>' +
+            '</div>' +
+            '<input type="hidden" class="kmax-social-icon-value" value="' + iconSlug + '" />' +
             '<input type="url" class="kmax-social-url" placeholder="https://..." value="' + (url || '').replace(/"/g, '&quot;') + '" />' +
             '<button type="button" class="kmax-social-remove" title="删除">×</button>' +
             '</div>' +
@@ -88,12 +101,33 @@
         return html;
     }
 
+    function selectIcon(row, slug) {
+        var iconUrl = slug ? ICONIFY_BASE + slug + '.svg' : '';
+        var iconLabel = '';
+        for (var i = 0; i < KMAX_ICONS.length; i++) {
+            if (KMAX_ICONS[i].slug === slug) {
+                iconLabel = KMAX_ICONS[i].label;
+                break;
+            }
+        }
+
+        var displayHtml = slug
+            ? '<img src="' + iconUrl + '" alt="" /><span class="kmax-picker-label">' + iconLabel + '</span>'
+            : '<span class="kmax-picker-placeholder">选择图标</span>';
+
+        row.find('.kmax-picker-trigger').html(displayHtml);
+        row.find('.kmax-social-icon-value').val(slug);
+        row.find('.kmax-picker-dropdown').removeClass('open');
+        row.find('.kmax-picker-search').val('');
+        row.find('.kmax-picker-option').show();
+    }
+
     function serializeData(container) {
         var rows = container.find('.kmax-social-row');
         var data = [];
         rows.each(function () {
             var row = $(this);
-            var icon = row.find('.kmax-social-icon-select').val();
+            var icon = row.find('.kmax-social-icon-value').val();
             var url = row.find('.kmax-social-url').val();
             if (icon && url) {
                 data.push({ icon: icon, url: url });
@@ -103,7 +137,6 @@
     }
 
     $(document).ready(function () {
-        // Initialize each repeater
         $('.kmax-social-repeater').each(function () {
             var container = $(this);
             var hidden = container.find('.kmax-social-hidden');
@@ -127,19 +160,37 @@
                 }
             }
 
-            // Icon preview on select change
-            list.on('change', '.kmax-social-icon-select', function () {
+            // Toggle dropdown
+            list.on('click', '.kmax-picker-trigger', function (e) {
+                e.stopPropagation();
                 var row = $(this).closest('.kmax-social-row');
-                var icon = $(this).val();
-                var base = $(this).data('icon-base');
-                var preview = row.find('.kmax-social-icon-preview');
+                var dropdown = row.find('.kmax-picker-dropdown');
 
-                if (icon) {
-                    preview.html('<img src="' + base + icon + '.svg" alt="" onerror="this.style.display=\'none\'">');
-                } else {
-                    preview.html('<span class="kmax-social-placeholder">★</span>');
+                // Close all other dropdowns
+                list.find('.kmax-picker-dropdown').not(dropdown).removeClass('open');
+                dropdown.toggleClass('open');
+
+                if (dropdown.hasClass('open')) {
+                    dropdown.find('.kmax-picker-search').focus();
                 }
+            });
 
+            // Search filter
+            list.on('input', '.kmax-picker-search', function () {
+                var term = $(this).val().toLowerCase();
+                var dropdown = $(this).closest('.kmax-picker-dropdown');
+                dropdown.find('.kmax-icon-option').each(function () {
+                    var label = $(this).find('span').text().toLowerCase();
+                    var slug = $(this).data('slug').toLowerCase();
+                    $(this).toggle(label.indexOf(term) !== -1 || slug.indexOf(term) !== -1);
+                });
+            });
+
+            // Select icon
+            list.on('click', '.kmax-icon-option', function () {
+                var row = $(this).closest('.kmax-social-row');
+                var slug = $(this).data('slug');
+                selectIcon(row, slug);
                 serializeData(container);
             });
 
@@ -162,9 +213,12 @@
                 list.find('.kmax-social-empty').remove();
                 var count = list.find('.kmax-social-row').length;
                 list.append(buildRow('', '', count));
-                // Focus the new row's select
-                list.find('.kmax-social-row:last .kmax-social-icon-select').focus();
             });
+        });
+
+        // Close dropdowns on outside click
+        $(document).on('click', function () {
+            $('.kmax-picker-dropdown').removeClass('open');
         });
     });
 })(jQuery);
