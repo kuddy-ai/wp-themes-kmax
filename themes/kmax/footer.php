@@ -24,12 +24,45 @@ if (!defined('ABSPATH')) {
             <?php kmax_render_menu((int) get_theme_mod('links_menu', 0), 'footer-links'); ?>
         </div>
         <div>
-            <h3 class="footer-title">订阅更新</h3>
-            <p>通过 RSS 订阅获取最新文章推送。</p>
-            <a class="rss-subscribe" href="<?php echo esc_url(home_url('/feed/')); ?>" target="_blank" rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-                <span>RSS 订阅</span>
-            </a>
+            <h3 class="footer-title">K-MAX 终端</h3>
+            <div class="terminal-widgets">
+                <div class="terminal-random">
+                    <div class="term-label">今日命令（不用谢，又水了一条）</div>
+                    <div class="term-content" id="term-random-cmd">
+                        <code class="term-prompt">$ journalctl -xe</code>
+                        <p class="term-desc">当服务挂掉时，先问问日志怎么说。</p>
+                    </div>
+                    <button type="button" class="term-swap" onclick="swapRandomCommand()">[ 换一条 ]</button>
+                </div>
+                <div class="terminal-status">
+                    <div class="term-label">K-MAX NODE（假装很重要）</div>
+                    <div class="term-grid">
+                        <span class="term-key">Uptime</span><span class="term-val"><?php
+                            global $wpdb;
+                            $first = $wpdb->get_var("SELECT post_date FROM $wpdb->posts WHERE post_type = 'post' AND post_status = 'publish' ORDER BY post_date ASC LIMIT 1");
+                            if ($first) {
+                                echo ceil((time() - strtotime($first)) / 86400);
+                            } else {
+                                echo '???';
+                            }
+                        ?>d</span>
+                        <span class="term-key">Coffee</span><span class="term-val">99%</span>
+                        <span class="term-key">Bugs</span><span class="term-val">∞</span>
+                        <span class="term-key">Mood</span><span class="term-val term-blink">compiling...</span>
+                    </div>
+                </div>
+                <div class="terminal-egg">
+                    <div class="term-label">彩蛋终端（老板来了快关）</div>
+                    <div class="term-output" id="term-output">
+                        <div class="term-line"><span class="term-cyan">K-MAX Terminal</span></div>
+                        <div class="term-line term-muted">type <span class="term-cyan">help</span> 开始摸鱼</div>
+                    </div>
+                    <form class="term-input-row" onsubmit="return handleTerminal(event)">
+                        <span class="term-prompt-sign">&gt;</span>
+                        <input type="text" id="term-input" placeholder="输入命令..." autocomplete="off" spellcheck="false">
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
     <div class="wrap copyright">

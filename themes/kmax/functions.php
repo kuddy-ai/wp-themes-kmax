@@ -202,6 +202,18 @@ if (class_exists('WP_Customize_Control')) {
                 <?php endif; ?>
                 <div class="kmax-social-repeater">
                     <input type="hidden" class="kmax-social-hidden" value="<?php echo esc_attr($json ?: '[]'); ?>" <?php $this->link(); ?>>
+                    <div class="kmax-social-form">
+                        <span class="kmax-social-form-title">新增社交链接</span>
+                        <div class="kmax-social-form-row">
+                            <select class="kmax-social-form-select"></select>
+                            <div class="kmax-social-form-icon-preview"><span>?</span></div>
+                        </div>
+                        <input type="text" class="kmax-social-form-url" placeholder="https://github.com/..." />
+                        <div class="kmax-social-form-actions">
+                            <button type="button" class="button kmax-social-form-cancel">取消</button>
+                            <button type="button" class="button kmax-social-form-confirm">添加</button>
+                        </div>
+                    </div>
                     <div class="kmax-social-list"></div>
                     <button type="button" class="button kmax-social-add">+ 新增</button>
                 </div>
