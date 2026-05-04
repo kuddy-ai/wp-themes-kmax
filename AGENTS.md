@@ -20,16 +20,6 @@
 - 开发过程中发现额外问题时，应建议新建 Issue 记录，而不是直接混入当前改动。
 - Issue 应尽量写清背景、目标、验收标准、影响范围和验证方式。
 
-## Issue 标签、里程碑和 Project 规范
-
-- 推荐类型标签：`type:feature`、`type:bug`、`type:perf`、`type:refactor`、`type:docs`、`type:test`、`type:chore`。
-- 推荐优先级标签：`priority:p0`、`priority:p1`、`priority:p2`、`priority:p3`。
-- 推荐领域标签：`area:*`，按实际模块或主题区域替换 `*`。
-- 推荐状态标签：`status:blocked`、`status:needs-review`。
-- 推荐规模标签：`size:xs`、`size:s`、`size:m`、`size:l`、`size:xl`。
-- Milestone 按版本或阶段创建，例如 `v0.1.0`、`v0.2.0`、`v1.0.0`，不按模块创建。
-- GitHub Project 状态建议使用：`Backlog`、`Ready`、`In Progress`、`In Review`、`Testing`、`Done`。
-
 ## 提交规范
 
 - 提交信息遵循 Conventional Commits。

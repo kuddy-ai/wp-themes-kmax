@@ -1,10 +1,6 @@
 name: 仓库维护
 description: 记录工具、依赖、CI、构建配置或仓库维护任务。
 title: "chore: "
-labels:
-  - type:chore
-  - priority:p3
-  - size:s
 body:
   - type: textarea
     id: background

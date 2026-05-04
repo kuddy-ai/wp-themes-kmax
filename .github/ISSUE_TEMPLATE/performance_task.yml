@@ -1,10 +1,6 @@
 name: 性能优化
 description: 记录前端、主题、构建或发布相关的性能优化。
 title: "perf: "
-labels:
-  - type:perf
-  - priority:p2
-  - size:m
 body:
   - type: textarea
     id: background

@@ -1,10 +1,6 @@
 name: 文档调整
 description: 记录文档新增、更新、修正或说明补充。
 title: "docs: "
-labels:
-  - type:docs
-  - priority:p3
-  - size:xs
 body:
   - type: textarea
     id: background
