@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- fix(release): 版本号与 release tag 对齐，移除 CHANGELOG.md asset
+
+
 ## 0.2.0
 
 - Merge branch 'main' into develop
@@ -14,7 +19,6 @@
 - chore: 更新AGENTS提交规范和主题截图
 - fix(theme): 修复菜单选择器类型错误导致页面崩溃
 - refactor(theme): 统一底部导航和友情链接为菜单选择器模式
-
 
 ## 0.1.4
 

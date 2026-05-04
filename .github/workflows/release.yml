@@ -69,6 +69,7 @@ jobs:
         shell: bash
         run: |
           cd repo
+          sed -i "s/^Version:.*/Version: ${{ steps.version.outputs.version }}/" themes/kmax/style.css
           mkdir -p dist
           cd themes
           python3 -m zipfile -c ../dist/kmax-theme.zip kmax
@@ -101,5 +102,4 @@ jobs:
           gh release create "${{ steps.version.outputs.version }}" \
             --title "${{ steps.version.outputs.version }}" \
             --notes-file dist/CHANGELOG.md \
-            dist/kmax-theme.zip \
-            dist/CHANGELOG.md
+            dist/kmax-theme.zip
