@@ -22,11 +22,11 @@ if (!defined('ABSPATH')) {
         </div>
         <div>
             <h3 class="footer-title">导航</h3>
-            <?php kmax_render_menu(get_theme_mod('footer_menu', ''), 'footer-links'); ?>
+            <?php kmax_render_menu((int) get_theme_mod('footer_menu', 0), 'footer-links'); ?>
         </div>
         <div>
             <h3 class="footer-title">友情链接</h3>
-            <?php kmax_render_menu(get_theme_mod('links_menu', ''), 'footer-links'); ?>
+            <?php kmax_render_menu((int) get_theme_mod('links_menu', 0), 'footer-links'); ?>
         </div>
         <div>
             <h3 class="footer-title">订阅更新</h3>
