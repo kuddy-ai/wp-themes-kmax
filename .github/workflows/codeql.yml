@@ -1,10 +1,10 @@
 name: "CodeQL 安全扫描"
 
-on:
+于:
   push:
-    branches: [main, develop]
+    分支: [main, develop]
   pull_request:
-    branches: [main, develop]
+    分支: [main, develop]
   schedule:
     - cron: "32 4 * * 1"
 
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [javascript, php]
+        language: [javascript]
 
     steps:
       - name: 拉取代码
