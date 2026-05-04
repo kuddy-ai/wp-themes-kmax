@@ -3,7 +3,7 @@
 ## 分支规范
 
 - `main` 是主分支，只能通过 Pull Request 合并更新。
-- 禁止直接向 `main` 分支提交、推送或改写历史。
+- **禁止以任何方式（commit、push、cherry-pick、rebase）直接修改 `main` 分支。** 所有改动必须先提交到 `develop`，再通过 PR 合并到 `main`。违反此规则会导致发布工作流异常。
 - `develop` 是日常开发集成分支，新功能、修复和文档调整应先基于 `develop` 开始。
 - 每个任务优先创建独立 Issue 分支，分支名应包含类型、Issue 编号和简短描述。
 - 推荐分支命名：`feat/issue-12-desc`、`fix/issue-18-desc`。
@@ -55,6 +55,7 @@
 ## GitHub 操作规范
 
 - Codex 默认负责完整开发闭环：检查或建议创建 Issue、本地修改、本地 commit、push 对应 Issue 分支、创建 PR、合并 PR。
+- **⚠️ 绝对禁止直接向 `main` 分支推送任何提交** — 包括文档、CI 配置、changelog 等所有改动。任何修改必须先提交到 `develop`，再通过 `develop` → PR → `main` 的方式合并。违反此规则将导致自动发布工作流读取错误的版本号或产生重复 tag。
 - 优先使用 GitHub 连接器执行仓库、PR 和合并操作；需要推送完整 Git 内容时可以使用本地 `git push`。
 - 不直接在 GitHub 网页上修改 `main` 分支文件。
 - 不直接向 `main` 推送提交，也不改写 `main` 历史。
