@@ -1,0 +1,111 @@
+name: 生成 changelog
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  changelog:
+    name: 更新 CHANGELOG.md
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+
+    steps:
+      - name: 拉取 PR 分支
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 0 "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          cd repo
+          git checkout "${GITHUB_HEAD_REF}"
+          git fetch --tags origin "${GITHUB_BASE_REF}"
+
+      - name: 计算版本号
+        id: version
+        shell: bash
+        run: |
+          cd repo
+          base="$(git show "origin/${GITHUB_BASE_REF}:CHANGELOG.md" 2>/dev/null | sed -n 's/^## \([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' | head -n 1)"
+          if [ -z "${base}" ]; then
+            base="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
+          fi
+          if [ -n "${base}" ]; then
+            range="origin/${GITHUB_BASE_REF}..HEAD"
+          else
+            base="0.0.0"
+            range="HEAD"
+          fi
+
+          major="${base%%.*}"
+          rest="${base#*.}"
+          minor="${rest%%.*}"
+          patch="${rest#*.}"
+
+          subjects="$(git log "${range}" --pretty=format:'%s%n%b' | grep -v '^docs(changelog): 更新发布日志$' || true)"
+          if printf '%s\n' "${subjects}" | grep -Eq '(^[a-z]+(\([^)]+\))?!:|BREAKING CHANGE:)'; then
+            major=$((major + 1))
+            minor=0
+            patch=0
+            release=true
+          elif printf '%s\n' "${subjects}" | grep -Eq '^feat(\([^)]+\))?:'; then
+            minor=$((minor + 1))
+            patch=0
+            release=true
+          elif printf '%s\n' "${subjects}" | grep -Eq '^fix(\([^)]+\))?:'; then
+            patch=$((patch + 1))
+            release=true
+          elif [ "${base}" = "0.0.0" ]; then
+            patch=1
+            release=true
+          else
+            release=false
+          fi
+
+          echo "version=${major}.${minor}.${patch}" >> "${GITHUB_OUTPUT}"
+          echo "range=${range}" >> "${GITHUB_OUTPUT}"
+          echo "release=${release}" >> "${GITHUB_OUTPUT}"
+
+      - name: 写入 changelog
+        if: steps.version.outputs.release == 'true'
+        shell: bash
+        run: |
+          cd repo
+          {
+            echo "# Changelog"
+            echo
+            echo "## ${{ steps.version.outputs.version }}"
+            echo
+            git log "${{ steps.version.outputs.range }}" --pretty=format:'- %s' | grep -v '^- docs(changelog): 更新发布日志$' || true
+            echo
+          } > CHANGELOG.md.new
+
+          if git show "origin/${GITHUB_BASE_REF}:CHANGELOG.md" > CHANGELOG.md.base 2>/dev/null; then
+            tail -n +2 CHANGELOG.md.base | sed '/^$/N;/^\n$/D' >> CHANGELOG.md.new
+          fi
+
+          mv CHANGELOG.md.new CHANGELOG.md
+
+      - name: 提交 changelog
+        if: steps.version.outputs.release == 'true'
+        shell: bash
+        run: |
+          cd repo
+          if git diff --quiet -- CHANGELOG.md; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "docs(changelog): 更新发布日志"
+          git push origin "${GITHUB_HEAD_REF}"

@@ -34,19 +34,26 @@
 
 ## GitHub 操作规范
 
-- 优先使用 GitHub 连接器执行仓库、分支、提交和 PR 操作。
+- Codex 默认负责完整开发闭环：本地修改、本地 commit、push `develop`、创建 PR、合并 PR。
+- 优先使用 GitHub 连接器执行仓库、PR 和合并操作；需要推送完整 Git 内容时可以使用本地 `git push`。
 - 不直接在 GitHub 网页上修改 `main` 分支文件。
-- 如需创建或更新远端分支，应保持 `main` 为稳定目标分支，`develop` 为开发分支。
-- 默认情况下，Codex 只负责本地文件修改和本地 Git commit。
-- 远端 `git push`、创建 PR、合并 PR 和发布操作由用户手动执行。
-- 只有在用户明确授权本次远端操作时，Codex 才可以执行 push 或通过 GitHub 连接器创建 PR。
+- 不直接向 `main` 推送提交，也不改写 `main` 历史。
+- 远端更新流程必须是：推送 `develop`，从 `develop` 创建到 `main` 的 PR，确认可合并后合并 PR。
+- 合并 PR 后由 GitHub Actions 自动发布，Codex 不手动修改 Release 产物。
 
 ## 发布规范
 
 - PR 合并进入 `main` 后，由 GitHub Actions 自动发布。
 - 发布工作流位于 `.github/workflows/release.yml`。
-- 工作流会根据提交记录生成 `CHANGELOG.md`，打包 `themes/kmax/` 为 `kmax-theme.zip`，并创建 GitHub Release。
-- 自动生成的发布产物只作为 Release 附件保存，不直接提交回 `main`。
+- `CHANGELOG.md` 保留在仓库根目录，并应通过 PR 进入 `main`。
+- PR 工作流位于 `.github/workflows/changelog.yml`，用于根据提交记录更新 `CHANGELOG.md`。
+- 发布工作流会读取仓库中的 `CHANGELOG.md`，打包 `themes/kmax/` 为 `kmax-theme.zip`，并创建 GitHub Release。
+- Release 名称只使用版本号。
+- 版本号使用 `major.minor.patch`：
+  - breaking change 增加 `major`，并重置 `minor`、`patch`。
+  - `feat` 增加 `minor`，并重置 `patch`。
+  - `fix` 增加 `patch`。
+- 工作流避免依赖 JavaScript Action，降低 GitHub Actions Node.js 运行时弃用提示的风险。
 
 ## 项目内容规范
 
