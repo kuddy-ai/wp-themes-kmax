@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- feat(theme): 主题激活时自动创建全部视图页面并配置主菜单
+- Modify CodeQL workflow to use JavaScript only
+- Potential fix for pull request finding
+- chore(repo): 引入 GitHub 原生安全扫描与依赖更新，修复主题安全细节
+- docs(repo): 完善开源项目规范，添加 MIT 许可证并清理冗余文件
+
+
 ## 0.2.2
 
 - fix(theme): 修复 functions.php 残留合并冲突标记导致语法错误
@@ -7,7 +16,6 @@
 ## 0.2.1
 
 - fix(release): 版本号与 release tag 对齐，移除 CHANGELOG.md asset
-
 
 ## 0.2.0
 
