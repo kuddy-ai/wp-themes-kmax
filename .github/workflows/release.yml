@@ -15,48 +15,72 @@ jobs:
 
     steps:
       - name: 拉取代码
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 0 "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          cd repo
+          git checkout "${GITHUB_SHA}"
+          git fetch --tags origin
 
       - name: 生成版本号
         id: version
         shell: bash
         run: |
-          version="v$(date -u +'%Y.%m.%d').${GITHUB_RUN_NUMBER}"
-          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          cd repo
+          version="$(sed -n 's/^## \([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' CHANGELOG.md | head -n 1)"
+          if [ -n "${version}" ]; then
+            echo "version=${version}" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
 
-      - name: 生成 changelog
-        shell: bash
-        run: |
-          previous_tag="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+          latest_tag="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
+          if [ -n "${latest_tag}" ]; then
+            range="${latest_tag}..HEAD"
+            base="${latest_tag}"
+          else
+            range="HEAD"
+            base="0.0.0"
+          fi
 
-          {
-            echo "# Changelog"
-            echo
-            echo "## ${{ steps.version.outputs.version }}"
-            echo
-            if [ -n "${previous_tag}" ]; then
-              git log "${previous_tag}..HEAD" --pretty=format:'- %s (%h)'
-            else
-              git log --pretty=format:'- %s (%h)'
-            fi
-            echo
-          } > CHANGELOG.md
+          major="${base%%.*}"
+          rest="${base#*.}"
+          minor="${rest%%.*}"
+          patch="${rest#*.}"
+
+          subjects="$(git log "${range}" --pretty=format:'%s%n%b')"
+          if printf '%s\n' "${subjects}" | grep -Eq '(^[a-z]+(\([^)]+\))?!:|BREAKING CHANGE:)'; then
+            major=$((major + 1))
+            minor=0
+            patch=0
+          elif printf '%s\n' "${subjects}" | grep -Eq '^feat(\([^)]+\))?:'; then
+            minor=$((minor + 1))
+            patch=0
+          elif printf '%s\n' "${subjects}" | grep -Eq '^fix(\([^)]+\))?:'; then
+            patch=$((patch + 1))
+          elif [ "${base}" = "0.0.0" ]; then
+            patch=1
+          fi
+
+          echo "version=${major}.${minor}.${patch}" >> "${GITHUB_OUTPUT}"
 
       - name: 打包 WordPress 主题
         shell: bash
         run: |
+          cd repo
           mkdir -p dist
           cd themes
           python3 -m zipfile -c ../dist/kmax-theme.zip kmax
 
       - name: 创建 GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.version.outputs.version }}
-          name: KMAX WordPress 主题 ${{ steps.version.outputs.version }}
-          body_path: CHANGELOG.md
-          files: |
-            dist/kmax-theme.zip
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd repo
+          gh release create "${{ steps.version.outputs.version }}" \
+            --title "${{ steps.version.outputs.version }}" \
+            --notes-file CHANGELOG.md \
+            dist/kmax-theme.zip \
             CHANGELOG.md
