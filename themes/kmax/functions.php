@@ -54,70 +54,7 @@ function kmax_primary_menu(): void
 
 function kmax_customize_register($wp_customize): void
 {
-    // 友情链接
-    $wp_customize->add_section('kmax_links', [
-        'title' => __('友情链接', 'kmax'),
-        'priority' => 30,
-    ]);
-
-    $wp_customize->add_setting('links_menu', [
-        'default' => '',
-        'transport' => 'refresh',
-        'sanitize_callback' => 'absint',
-    ]);
-
-    $links_choices = ['' => __('-- 请选择菜单 --', 'kmax')];
-    foreach (wp_get_nav_menus() as $menu) {
-        $links_choices[$menu->term_id] = $menu->name;
-    }
-
-    $wp_customize->add_control('links_menu', [
-        'label' => __('友情链接菜单', 'kmax'),
-        'section' => 'kmax_links',
-        'type' => 'select',
-        'choices' => $links_choices,
-        'description' => __('选择要在网站底部显示的友情链接菜单。在 外观 → 菜单 中创建菜单后在此处选择。', 'kmax'),
-    ]);
-
-    // 备案信息和底部导航
-    $wp_customize->add_section('kmax_footer', [
-        'title' => __('底部信息', 'kmax'),
-        'priority' => 30,
-    ]);
-
-    $wp_customize->add_setting('footer_menu', [
-        'default' => '',
-        'transport' => 'refresh',
-        'sanitize_callback' => 'absint',
-    ]);
-
-    $footer_choices = ['' => __('-- 请选择菜单 --', 'kmax')];
-    foreach (wp_get_nav_menus() as $menu) {
-        $footer_choices[$menu->term_id] = $menu->name;
-    }
-
-    $wp_customize->add_control('footer_menu', [
-        'label' => __('底部导航菜单', 'kmax'),
-        'section' => 'kmax_footer',
-        'type' => 'select',
-        'choices' => $footer_choices,
-        'description' => __('选择要在网站底部显示的导航菜单。在 外观 → 菜单 中创建菜单后在此处选择。', 'kmax'),
-    ]);
-
-    $wp_customize->add_setting('icp_number', [
-        'default' => '',
-        'transport' => 'refresh',
-        'sanitize_callback' => 'sanitize_text_field',
-    ]);
-
-    $wp_customize->add_control('icp_number', [
-        'label' => __('ICP 备案号', 'kmax'),
-        'section' => 'kmax_footer',
-        'type' => 'text',
-        'description' => __('填写你的 ICP 备案号，例如：京ICP备12345678号-1。也可以留空，系统会自动读取 WordPress 设置中的备案号。', 'kmax'),
-    ]);
-
-    // Theme style selector
+    // 主题风格
     $wp_customize->add_section('kmax_style', [
         'title' => __('主题风格', 'kmax'),
         'priority' => 30,
@@ -138,6 +75,66 @@ function kmax_customize_register($wp_customize): void
             'style2' => __('赛博紫', 'kmax'),
         ],
         'description' => __('选择主题的配色风格。', 'kmax'),
+    ]);
+
+    // 底部信息
+    $wp_customize->add_section('kmax_footer', [
+        'title' => __('底部信息', 'kmax'),
+        'priority' => 40,
+    ]);
+
+    // 底部导航
+    $wp_customize->add_setting('footer_menu', [
+        'default' => '',
+        'transport' => 'refresh',
+        'sanitize_callback' => 'absint',
+    ]);
+
+    $footer_choices = ['' => __('-- 请选择菜单 --', 'kmax')];
+    foreach (wp_get_nav_menus() as $menu) {
+        $footer_choices[$menu->term_id] = $menu->name;
+    }
+
+    $wp_customize->add_control('footer_menu', [
+        'label' => __('底部导航菜单', 'kmax'),
+        'section' => 'kmax_footer',
+        'type' => 'select',
+        'choices' => $footer_choices,
+        'description' => __('选择要在网站底部显示的导航菜单。', 'kmax'),
+    ]);
+
+    // 友情链接
+    $wp_customize->add_setting('links_menu', [
+        'default' => '',
+        'transport' => 'refresh',
+        'sanitize_callback' => 'absint',
+    ]);
+
+    $links_choices = ['' => __('-- 请选择菜单 --', 'kmax')];
+    foreach (wp_get_nav_menus() as $menu) {
+        $links_choices[$menu->term_id] = $menu->name;
+    }
+
+    $wp_customize->add_control('links_menu', [
+        'label' => __('友情链接菜单', 'kmax'),
+        'section' => 'kmax_footer',
+        'type' => 'select',
+        'choices' => $links_choices,
+        'description' => __('选择要在网站底部显示的友情链接菜单。', 'kmax'),
+    ]);
+
+    // ICP 备案号
+    $wp_customize->add_setting('icp_number', [
+        'default' => '',
+        'transport' => 'refresh',
+        'sanitize_callback' => 'sanitize_text_field',
+    ]);
+
+    $wp_customize->add_control('icp_number', [
+        'label' => __('ICP 备案号', 'kmax'),
+        'section' => 'kmax_footer',
+        'type' => 'text',
+        'description' => __('填写你的 ICP 备案号，系统会自动读取 WordPress 设置中的备案号作为回退。', 'kmax'),
     ]);
 }
 add_action('customize_register', 'kmax_customize_register');
