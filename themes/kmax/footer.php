@@ -45,7 +45,11 @@ if (!defined('ABSPATH')) {
                             <span class="htop-col htop-name">Uptime</span>
                             <span class="htop-col htop-val"><?php
                                 global $wpdb;
-                                $first = $wpdb->get_var("SELECT post_date FROM $wpdb->posts WHERE post_type = 'post' AND post_status = 'publish' ORDER BY post_date ASC LIMIT 1");
+                                $first = $wpdb->get_var($wpdb->prepare(
+                                    "SELECT post_date FROM {$wpdb->posts} WHERE post_type = %s AND post_status = %s ORDER BY post_date ASC LIMIT 1",
+                                    'post',
+                                    'publish'
+                                ));
                                 if ($first) {
                                     echo ceil((time() - strtotime($first)) / 86400);
                                 } else {
