@@ -65,6 +65,10 @@ jobs:
       - name: 创建 tag
         shell: bash
         run: |
+          if git tag --list "${{ steps.version.outputs.version }}" | grep -q .; then
+            echo "tag 已存在，跳过创建"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git tag "${{ steps.version.outputs.version }}"
