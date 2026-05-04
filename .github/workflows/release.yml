@@ -74,18 +74,6 @@ jobs:
           git tag "${{ steps.version.outputs.version }}"
           git push origin "${{ steps.version.outputs.version }}"
 
-      - name: 生成 changelog
-        shell: bash
-        run: |
-          uv run git-changelog --output CHANGELOG.md --convention angular
-
-      - name: 提交 changelog
-        shell: bash
-        run: |
-          git add CHANGELOG.md
-          git commit -m "docs(changelog): 更新发布日志 [skip ci]" || exit 0
-          git push origin main
-
       - name: 打包主题
         shell: bash
         run: |
@@ -94,13 +82,23 @@ jobs:
           cd themes
           python3 -m zipfile -c ../dist/kmax-theme.zip kmax
 
+      - name: 生成 release notes
+        shell: bash
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          prev_tag="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -v "^${version}$" | head -n 1)"
+          if [ -n "${prev_tag}" ]; then
+            uv run git-changelog --convention angular "${prev_tag}..HEAD" > dist/RELEASE_NOTES.md
+          else
+            uv run git-changelog --convention angular HEAD > dist/RELEASE_NOTES.md
+          fi
+
       - name: 创建 Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${{ steps.version.outputs.version }}"
-          awk -v ver="## ${version}" 'index($0,ver)==1{found=1;next} found && /^## /{exit} found' CHANGELOG.md > dist/RELEASE_NOTES.md
           gh release create "${version}" \
             --title "${version}" \
             --notes-file dist/RELEASE_NOTES.md \
