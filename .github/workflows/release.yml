@@ -29,12 +29,6 @@ jobs:
         shell: bash
         run: |
           cd repo
-          version="$(sed -n 's/^## \([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' CHANGELOG.md | head -n 1)"
-          if [ -n "${version}" ]; then
-            echo "version=${version}" >> "${GITHUB_OUTPUT}"
-            exit 0
-          fi
-
           latest_tag="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
           if [ -n "${latest_tag}" ]; then
             range="${latest_tag}..HEAD"
@@ -49,7 +43,7 @@ jobs:
           minor="${rest%%.*}"
           patch="${rest#*.}"
 
-          subjects="$(git log "${range}" --pretty=format:'%s%n%b')"
+          subjects="$(git log "${range}" --pretty=format:'%s')"
           if printf '%s\n' "${subjects}" | grep -Eq '(^[a-z]+(\([^)]+\))?!:|BREAKING CHANGE:)'; then
             major=$((major + 1))
             minor=0
@@ -65,6 +59,34 @@ jobs:
 
           echo "version=${major}.${minor}.${patch}" >> "${GITHUB_OUTPUT}"
 
+      - name: 生成 release notes
+        shell: bash
+        run: |
+          cd repo
+          latest_tag="${{ steps.version.outputs.version }}"
+          if git tag --list "${latest_tag}" | grep -q .; then
+            echo "tag ${latest_tag} 已存在，跳过发布"
+            exit 0
+          fi
+
+          range="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
+          if [ -n "${range}" ]; then
+            range="${range}..HEAD"
+          else
+            range="HEAD"
+          fi
+
+          notes="$(git log "${range}" --pretty=format:'- %s' | grep -Ev '^(Merge (branch|pull request)|chore\(release):)')"
+          {
+            echo "# v${{ steps.version.outputs.version }}"
+            echo
+            if [ -n "${notes}" ]; then
+              echo "${notes}"
+            else
+              echo "无变更"
+            fi
+          } > dist/RELEASE_NOTES.md
+
       - name: 打包 WordPress 主题
         shell: bash
         run: |
@@ -74,32 +96,17 @@ jobs:
           cd themes
           python3 -m zipfile -c ../dist/kmax-theme.zip kmax
 
-      - name: 生成当前版本 changelog
-        shell: bash
-        run: |
-          cd repo
-          {
-            echo "# Changelog"
-            echo
-            awk -v version="${{ steps.version.outputs.version }}" '
-              $0 == "## " version { found = 1 }
-              found && /^## [0-9]+\.[0-9]+\.[0-9]+/ && $0 != "## " version { exit }
-              found { print }
-            ' CHANGELOG.md
-          } > dist/CHANGELOG.md
-
-          if ! grep -q "^## ${{ steps.version.outputs.version }}$" dist/CHANGELOG.md; then
-            echo "未找到当前版本的 changelog: ${{ steps.version.outputs.version }}" >&2
-            exit 1
-          fi
-
       - name: 创建 GitHub Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd repo
+          if [ ! -f dist/RELEASE_NOTES.md ]; then
+            echo "tag 已存在，跳过发布"
+            exit 0
+          fi
           gh release create "${{ steps.version.outputs.version }}" \
             --title "${{ steps.version.outputs.version }}" \
-            --notes-file dist/CHANGELOG.md \
+            --notes-file dist/RELEASE_NOTES.md \
             dist/kmax-theme.zip
