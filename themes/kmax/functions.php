@@ -45,83 +45,52 @@ add_filter('excerpt_more', 'kmax_excerpt_more');
 
 function kmax_primary_menu(): void
 {
-    $menu_id = get_theme_mod('header_menu');
-
-    // If a specific menu is selected in Customizer, render it by ID
-    if ($menu_id) {
-        $menus = wp_get_nav_menus();
-        $found = false;
-        foreach ($menus as $menu) {
-            if ((int) $menu_id === (int) $menu->term_id) {
-                $found = true;
-                break;
-            }
-        }
-
-        if ($found) {
-            wp_nav_menu([
-                'menu' => (int) $menu_id,
-                'container' => false,
-                'menu_class' => '',
-                'fallback_cb' => false,
-            ]);
-            return;
-        }
-    }
-
-    // Fallback: use the primary theme_location if assigned
-    if (has_nav_menu('primary')) {
-        wp_nav_menu([
-            'theme_location' => 'primary',
-            'container' => false,
-            'menu_class' => '',
-            'fallback_cb' => false,
-        ]);
-        return;
-    }
-
-    // Final fallback: hardcoded items
-    $items = [
-        ['首页', home_url('/')],
-        ['关于', home_url('/about')],
-        ['文章', home_url('/archives/category/original')],
-        ['代码库', home_url('/archives/category/original/code')],
-        ['教程', home_url('/archives/category/original/%e6%95%99%e7%a8%8b')],
-        ['资源导航', home_url('/archives/category/ts')],
-    ];
-
-    echo '<ul>';
-    foreach ($items as [$label, $url]) {
-        printf('<li><a href="%s">%s</a></li>', esc_url($url), esc_html($label));
-    }
-    echo '</ul>';
+    wp_nav_menu([
+        'theme_location' => 'primary',
+        'container' => false,
+        'menu_class' => '',
+        'fallback_cb' => '__return_empty_string',
+    ]);
 }
 
 function kmax_customize_register($wp_customize): void
 {
-    $wp_customize->add_section('kmax_nav', [
-        'title' => __('导航配置', 'kmax'),
+    // 友情链接
+    $wp_customize->add_section('kmax_links', [
+        'title' => __('友情链接', 'kmax'),
         'priority' => 30,
     ]);
 
-    $menus = wp_get_nav_menus();
-    $choices = ['' => __('-- 使用默认导航 --', 'kmax')];
-    foreach ($menus as $menu) {
-        $choices[$menu->term_id] = $menu->name;
-    }
-
-    $wp_customize->add_setting('header_menu', [
+    $wp_customize->add_setting('footer_links', [
         'default' => '',
         'transport' => 'refresh',
-        'sanitize_callback' => 'absint',
+        'sanitize_callback' => 'wp_kses_post',
     ]);
 
-    $wp_customize->add_control('header_menu', [
-        'label' => __('顶部导航栏', 'kmax'),
-        'section' => 'kmax_nav',
-        'type' => 'select',
-        'choices' => $choices,
-        'description' => __('选择要在网站顶部显示的导航菜单。如果没有选择，则使用外观 → 菜单中分配给"Primary Navigation"位置的菜单；如果也没有分配，则显示默认硬编码导航。', 'kmax'),
+    $wp_customize->add_control('footer_links', [
+        'label' => __('友情链接列表', 'kmax'),
+        'section' => 'kmax_links',
+        'type' => 'textarea',
+        'description' => __('每行一个链接，格式：链接名称|链接地址，例如：Django 文档|https://docs.djangoproject.com/', 'kmax'),
+    ]);
+
+    // 备案信息
+    $wp_customize->add_section('kmax_footer', [
+        'title' => __('底部信息', 'kmax'),
+        'priority' => 30,
+    ]);
+
+    $wp_customize->add_setting('icp_number', [
+        'default' => '',
+        'transport' => 'refresh',
+        'sanitize_callback' => 'sanitize_text_field',
+    ]);
+
+    $wp_customize->add_control('icp_number', [
+        'label' => __('ICP 备案号', 'kmax'),
+        'section' => 'kmax_footer',
+        'type' => 'text',
+        'description' => __('填写你的 ICP 备案号，例如：京ICP备12345678号-1。也可以留空，系统会自动读取 WordPress 设置中的备案号。', 'kmax'),
     ]);
 
     // Theme style selector
@@ -230,4 +199,38 @@ function kmax_category_counts(): array
         'number' => 7,
         'hide_empty' => true,
     ]);
+}
+
+function kmax_get_footer_links(): array
+{
+    $raw = get_theme_mod('footer_links', '');
+    if (empty($raw)) {
+        return [];
+    }
+
+    $links = [];
+    foreach (explode("\n", $raw) as $line) {
+        $line = trim($line);
+        if ($line === '' || strpos($line, '|') === false) {
+            continue;
+        }
+        [$name, $url] = explode('|', $line, 2);
+        $name = trim($name);
+        $url = trim($url);
+        if ($name !== '' && $url !== '') {
+            $links[] = ['name' => $name, 'url' => $url];
+        }
+    }
+    return $links;
+}
+
+function kmax_get_icp_number(): string
+{
+    $theme_icp = get_theme_mod('icp_number', '');
+    if (!empty($theme_icp)) {
+        return $theme_icp;
+    }
+
+    // Fallback: read from WordPress site options (设置 → 常规 → ICP 备案号)
+    return get_option('zh_cn_l10n_icp_num', '');
 }
