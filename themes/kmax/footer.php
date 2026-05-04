@@ -22,39 +22,11 @@ if (!defined('ABSPATH')) {
         </div>
         <div>
             <h3 class="footer-title">导航</h3>
-            <?php
-            if (has_nav_menu('footer')) {
-                wp_nav_menu([
-                    'theme_location' => 'footer',
-                    'container' => false,
-                    'menu_class' => 'footer-links',
-                    'fallback_cb' => false,
-                    'link_before' => '',
-                    'link_after' => '',
-                ]);
-            } else {
-                echo '<div class="footer-links"><span class="muted">请在 外观 → 菜单 中分配底部导航。</span></div>';
-            }
-            ?>
+            <?php kmax_render_menu(get_theme_mod('footer_menu', ''), 'footer-links'); ?>
         </div>
         <div>
             <h3 class="footer-title">友情链接</h3>
-            <div class="footer-links">
-                <?php
-                $links = kmax_get_footer_links();
-                if (!empty($links)) {
-                    foreach ($links as $link) {
-                        printf(
-                            '<a href="%s" target="_blank" rel="noopener">%s</a>',
-                            esc_url($link['url']),
-                            esc_html($link['name'])
-                        );
-                    }
-                } else {
-                    echo '<span class="muted">请在 外观 → 自定义 中设置友情链接。</span>';
-                }
-                ?>
-            </div>
+            <?php kmax_render_menu(get_theme_mod('links_menu', ''), 'footer-links'); ?>
         </div>
         <div>
             <h3 class="footer-title">订阅更新</h3>
