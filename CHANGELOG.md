@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- fix(ci): 修复 workflow 完整克隆参数
+
+
 ## 0.1.1
 
 - fix(ci): 调整发布流程和版本规范
