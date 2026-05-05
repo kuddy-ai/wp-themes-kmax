@@ -34,7 +34,7 @@ jobs:
           fork: false
           include-component-in-tag: false
           include-v-in-tag: false
-          skip-github-pull-request: false
+          skip-github-pull-request: true
           skip-github-release: false
           changelog-host: https://github.com
           versioning-strategy: default
