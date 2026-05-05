@@ -45,6 +45,13 @@ feat 分支 → PR → main（直接发布）
 - 类型和作用域用英文，摘要用中文
 - 禁止添加 `Co-Authored-By` 行
 
+## Issue 规范
+
+- 每个 Issue 只做一件事
+- 必须打上对应标签（`bug` / `enhancement` / `documentation` 等）
+- 无特殊说明时，Issue 需关联到最近的里程碑
+- Issue 标题格式：简洁描述问题或目标
+
 ## 常用命令
 
 ### 本地开发
@@ -146,7 +153,6 @@ src/
 ## 开发注意事项
 
 - **⚠️ 绝对禁止直接推送或改写 `main` 分支** — 任何改动必须通过 PR 合并
-- 每个 Issue 只做一件事
 - 提交前确认 `.gitignore` 已排除构建产物（`dist/`、`node_modules/`）
 - `CHANGELOG.md` 保留在仓库根目录
 - `playwright` 作为 devDependency 存在，用于前端测试
