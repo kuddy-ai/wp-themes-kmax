@@ -12,10 +12,6 @@ __pycache__/
 .python-version
 .uv/
 
-# WordPress themes (only kmax is tracked)
-themes/*
-!themes/kmax/
-
 # Build output
 dist/
 

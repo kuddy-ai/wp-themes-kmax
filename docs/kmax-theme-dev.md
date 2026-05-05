@@ -13,7 +13,7 @@
 
 ## 主题文件
 
-- 主题目录：`themes/kmax`
+- 主题目录：`src`
 - 主题包：`dist/kmax-theme.zip`
 
 主题包内根目录是 `kmax/`，可直接上传到 WordPress 后台安装。

@@ -79,10 +79,11 @@ jobs:
         shell: bash
         run: |
           version="${{ steps.version.outputs.version }}"
-          sed -i "s/^Version:.*/Version: ${version}/" themes/kmax/style.css
-          mkdir -p dist
-          cd themes
-          python3 -m zipfile -c ../dist/kmax-theme.zip kmax
+          sed -i "s/^Version:.*/Version: ${version}/" src/style.css
+          mkdir -p dist/kmax
+          rsync -av src/ dist/kmax/
+          cd dist
+          zip -r kmax-theme.zip kmax
 
       - name: 生成 release notes
         shell: bash

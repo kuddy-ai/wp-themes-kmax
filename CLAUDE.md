@@ -8,7 +8,7 @@ KMAX 是一款深色技术博客主题，采用霓虹青/紫色配色方案、�
 
 | 内容 | 路径 |
 |------|------|
-| 主题源码 | `themes/kmax/` |
+| 主题源码 | `src/` |
 | 构建产物 | `dist/kmax-theme.zip` |
 | 文档 | `docs/` |
 | 发布工作流 | `.github/workflows/release.yml` |
@@ -46,7 +46,7 @@ KMAX 是一款深色技术博客主题，采用霓虹青/紫色配色方案、�
 ## 主题结构
 
 ```
-themes/kmax/
+src/
 ├── functions.php          # 主题注册、菜单、自定义面板、辅助函数
 ├── header.php             # 顶部栏、主导航、搜索
 ├── footer.php             # 页脚（品牌、底部导航、友情链接、订阅、版权/备案）
