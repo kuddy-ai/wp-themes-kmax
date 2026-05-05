@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.6](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.5...0.3.6) (2026-05-05)
+
+
+### Features
+
+* **ci:** release-please PR 自动合并并跳过 CI 检查 ([23a22b7](https://github.com/kuddy-ai/wp-themes-kmax/commit/23a22b7880c5c768f80e08751107b5766ed3eaed))
+* **ci:** release-please PR 自动合并并跳过 CI 检查 ([6885831](https://github.com/kuddy-ai/wp-themes-kmax/commit/688583188e77d117ec8c92f063b56a6b570e190b))
+
+
+### Bug Fixes
+
+* **ci:** 从 release-please JSON 输出解析 PR 编号 ([bc55a51](https://github.com/kuddy-ai/wp-themes-kmax/commit/bc55a518587883ce17470f2077b2214d78a15ce0))
+* **ci:** 修复 if 表达式 YAML 语法错误（冒号问题） ([4e56cc3](https://github.com/kuddy-ai/wp-themes-kmax/commit/4e56cc3a7fbd75b1a8235097c10db4459ce7f7e4))
+* **ci:** 设置 GH_TOKEN 环境变量以启用 auto-merge ([398fc36](https://github.com/kuddy-ai/wp-themes-kmax/commit/398fc36c47383f7b4e4465a404758f1203cdbccc))
+
 ## [0.3.5](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.4...0.3.5) (2026-05-05)
 
 
