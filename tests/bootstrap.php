@@ -24,6 +24,25 @@ if ( ! class_exists( 'WP_Query' ) ) {
 	}
 }
 
+// Stub WP_Error class for tests.
+if ( ! class_exists( 'WP_Error' ) ) {
+	class WP_Error {
+		private array $errors = array();
+		private array $error_data = array();
+		public function __construct( $code = '', $message = '', $data = '' ) {
+			if ( $code && $message ) {
+				$this->errors[$code] = $message;
+				if ( $data ) {
+					$this->error_data[$code] = $data;
+				}
+			}
+		}
+		public function get_error_message( $code = '' ) {
+			return '';
+		}
+	}
+}
+
 // Stub WP_Comment and WP_User classes for avatar tests.
 if ( ! class_exists( 'WP_Comment' ) ) {
 	class WP_Comment {
