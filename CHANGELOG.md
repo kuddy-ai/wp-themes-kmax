@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.7](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.6...0.3.7) (2026-05-05)
+
+
+### Bug Fixes
+
+* **ci:** 将 fromJson 解析移到 shell 脚本避免模板错误 ([#46](https://github.com/kuddy-ai/wp-themes-kmax/issues/46)) ([c2b3ed8](https://github.com/kuddy-ai/wp-themes-kmax/commit/c2b3ed8d16b8a96010f527dcd6f4b72cc2d98612)), closes [#45](https://github.com/kuddy-ai/wp-themes-kmax/issues/45)
+
 ## [0.3.6](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.5...0.3.6) (2026-05-05)
 
 
