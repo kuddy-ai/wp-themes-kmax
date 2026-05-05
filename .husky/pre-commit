@@ -1,0 +1,7 @@
+# 只检查暂存区中 src/ 目录的 PHP 文件
+staged_files=$(git diff --cached --name-only --diff-filter=ACM 'src/*.php')
+
+if [ -n "$staged_files" ]; then
+    echo "Running PHPCS on staged PHP files..."
+    docker compose -f dev/docker-compose.yml run --rm tools -c "vendor/bin/phpcs --standard=phpcs.xml src/"
+fi

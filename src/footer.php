@@ -1,4 +1,15 @@
 <?php
+/**
+ * 网站页脚模板
+ *
+ * 包含品牌信息、导航、友情链接、终端组件和版权声明。
+ *
+ * @package KMAX
+ * @since 0.1.0
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -44,17 +55,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<div class="htop-row">
 							<span class="htop-col htop-name">Uptime</span>
 							<span class="htop-col htop-val">
-							<?php
-								global $wpdb;
-								$first = $wpdb->get_var(
-									$wpdb->prepare(
-										"SELECT post_date FROM {$wpdb->posts} WHERE post_type = %s AND post_status = %s ORDER BY post_date ASC LIMIT 1",
-										'post',
-										'publish'
-									)
-								);
-								if ( $first ) {
-									echo ceil( ( time() - strtotime( $first ) ) / 86400 );
+								<?php
+								$first_post_date = wp_cache_get( 'kmax_first_post_date', 'kmax' );
+
+								if ( false === $first_post_date ) {
+									$first_post = get_posts(
+										array(
+											'post_type'   => 'post',
+											'post_status' => 'publish',
+											'posts_per_page' => 1,
+											'orderby'     => 'date',
+											'order'       => 'ASC',
+											'fields'      => 'post_date',
+										)
+									);
+
+									$first_post_date = ! empty( $first_post ) ? $first_post[0]->post_date : null;
+									wp_cache_set( 'kmax_first_post_date', $first_post_date, 'kmax', DAY_IN_SECONDS );
+								}
+
+								if ( $first_post_date ) {
+									echo esc_html( (string) ceil( ( time() - strtotime( $first_post_date ) ) / 86400 ) );
 								} else {
 									echo '???';
 								}

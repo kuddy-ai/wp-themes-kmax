@@ -48,6 +48,13 @@ services:
     user: "33:33"
     entrypoint: ["wp"]
 
+  # PHP 工具服务（phpcs、phpunit 等）
+  tools:
+    image: php:8.3-cli
+    working_dir: /app
+    volumes:
+      - ..:/app
+
 volumes:
   kmax_db:
   kmax_wp:

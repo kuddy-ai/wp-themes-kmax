@@ -1,4 +1,15 @@
 <?php
+/**
+ * 网站头部模板
+ *
+ * 包含顶部栏、品牌标识、主导航和搜索表单。
+ *
+ * @package KMAX
+ * @since 0.1.0
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -13,9 +24,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php wp_body_open(); ?>
 <div class="topbar">
 	<div class="wrap topbar-inner">
-		<div><?php echo esc_html( get_bloginfo( 'description' ) ?: '分享技术 · 探索极限 · Code is Art' ); ?></div>
+		<div>
+		<?php
+			$desc = get_bloginfo( 'description' );
+			echo esc_html( '' !== $desc ? $desc : '分享技术 · 探索极限 · Code is Art' );
+		?>
+			</div>
 		<nav class="topbar-actions" aria-label="<?php esc_attr_e( '快捷入口', 'kmax' ); ?>">
-			<a href="<?php echo esc_url( add_query_arg( 'kmax_random', '1', home_url( '/' ) ) ); ?>">
+			<a href="
+			<?php
+			echo esc_url(
+				add_query_arg(
+					array(
+						'kmax_random' => '1',
+						'_wpnonce'    => wp_create_nonce( 'kmax_random' ),
+					),
+					home_url( '/' )
+				)
+			);
+			?>
+			">
 				<span class="iconify" data-icon="solar:shuffle-linear" aria-hidden="true"></span>
 				<span>随机文章</span>
 			</a>

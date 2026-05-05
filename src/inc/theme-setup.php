@@ -1,9 +1,24 @@
 <?php
+/**
+ * 主题设置模块
+ *
+ * 包含主题初始化、excerpt 设置、随机跳转和自动页面创建。
+ *
+ * @package KMAX
+ * @since 0.3.3
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * 主题初始化设置.
+ *
+ * @since 0.1.0
+ */
 function kmax_setup(): void {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
@@ -18,19 +33,30 @@ function kmax_setup(): void {
 }
 add_action( 'after_setup_theme', 'kmax_setup' );
 
+/**
+ * 随机文章跳转功能.
+ *
+ * @since 0.1.0
+ */
 function kmax_random_post_redirect(): void {
 	if ( ! isset( $_GET['kmax_random'] ) ) {
 		return;
 	}
 
+	// Verify nonce for security.
+	if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'kmax_random' ) ) {
+		wp_safe_redirect( home_url( '/' ) );
+		exit;
+	}
+
 	$random = get_posts(
 		array(
-			'post_type' => 'post',
-			'post_status' => 'publish',
-			'posts_per_page' => 1,
-			'orderby' => 'rand',
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => 1,
+			'orderby'             => 'rand',
 			'ignore_sticky_posts' => true,
-			'fields' => 'ids',
+			'fields'              => 'ids',
 		)
 	);
 
@@ -44,16 +70,35 @@ function kmax_random_post_redirect(): void {
 }
 add_action( 'template_redirect', 'kmax_random_post_redirect' );
 
+/**
+ * 设置 excerpt 长度.
+ *
+ * @since 0.1.0
+ *
+ * @return int Excerpt 字数.
+ */
 function kmax_excerpt_length(): int {
 	return 62;
 }
 add_filter( 'excerpt_length', 'kmax_excerpt_length' );
 
+/**
+ * 设置 excerpt 后缀.
+ *
+ * @since 0.1.0
+ *
+ * @return string Excerpt 后缀字符串.
+ */
 function kmax_excerpt_more(): string {
 	return '...';
 }
 add_filter( 'excerpt_more', 'kmax_excerpt_more' );
 
+/**
+ * 自动创建归档页面并添加到导航菜单.
+ *
+ * @since 0.2.0
+ */
 function kmax_auto_setup_archive_pages(): void {
 	$pages = array(
 		array(
@@ -78,8 +123,8 @@ function kmax_auto_setup_archive_pages(): void {
 	foreach ( $pages as $page ) {
 		$existing = get_posts(
 			array(
-				'name'      => $page['slug'],
-				'post_type' => 'page',
+				'name'        => $page['slug'],
+				'post_type'   => 'page',
 				'post_status' => 'any',
 				'numberposts' => 1,
 			)
@@ -91,12 +136,12 @@ function kmax_auto_setup_archive_pages(): void {
 
 		$page_id = wp_insert_post(
 			array(
-				'post_title'     => $page['title'],
-				'post_name'      => $page['slug'],
-				'post_content'   => '',
-				'post_status'    => 'publish',
-				'post_type'      => 'page',
-				'meta_input'     => array( '_wp_page_template' => $page['template'] ),
+				'post_title'   => $page['title'],
+				'post_name'    => $page['slug'],
+				'post_content' => '',
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+				'meta_input'   => array( '_wp_page_template' => $page['template'] ),
 			)
 		);
 
@@ -123,7 +168,7 @@ function kmax_auto_setup_archive_pages(): void {
 		$menu_items     = wp_get_nav_menu_items( $menu_id );
 		$already_exists = false;
 		foreach ( $menu_items as $item ) {
-			if ( (int) $item->object_id === $page_id && $item->object === 'page' ) {
+			if ( $page_id === (int) $item->object_id && 'page' === $item->object ) {
 				$already_exists = true;
 				break;
 			}
