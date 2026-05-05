@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.14](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.13...0.3.14) (2026-05-05)
+
+
+### Documentation
+
+* 添加 Issue 规范，要求打标签和关联里程碑 ([#71](https://github.com/kuddy-ai/wp-themes-kmax/issues/71)) ([ce50925](https://github.com/kuddy-ai/wp-themes-kmax/commit/ce50925972549376286716e97cb7ea1b6ef4cbb8))
+
 ## [0.3.13](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.12...0.3.13) (2026-05-05)
 
 
