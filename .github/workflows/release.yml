@@ -7,14 +7,12 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pull-requests: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      # 强制所有 JavaScript Actions 使用 Node.js 24
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
     steps:
       # 1 检出仓库，fetch 全部历史
@@ -31,20 +29,11 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           config-file: .github/release-please.json
           manifest-file: .github/.release-please-manifest.json
-          repo-url: kuddy-ai/wp-themes-kmax
-          github-api-url: https://api.github.com
-          github-graphql-url: https://api.github.com/graphql
-          fork: false
-          include-component-in-tag: false
-          skip-github-pull-request: true
-          skip-github-release: false
-          changelog-host: https://github.com
-          versioning-strategy: default
-          skip-labeling: false
+          target-branch: main
 
       # 3 打包 src/ 为 zip
       - name: Prepare theme zip
-        if: ${{ steps.release.outputs.tag_name }}
+        if: ${{ steps.release.outputs.release_created == 'true' }}
         env:
           THEME_SLUG: kmax
           TAG_NAME: ${{ steps.release.outputs.tag_name }}
@@ -58,12 +47,12 @@ jobs:
             --exclude "node_modules" \
             --exclude "dist"
           cd dist
-          zip -r "${THEME_SLUG}-${TAG_NAME}.zip" "${THEME_SLUG}"
+          python3 -m zipfile -c "${THEME_SLUG}-${TAG_NAME}.zip" "${THEME_SLUG}"
 
       # 4 上传 zip 到 GitHub Release
       - name: Upload theme zip to GitHub Release
-        if: ${{ steps.release.outputs.tag_name }}
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ steps.release.outputs.tag_name }}
-          files: dist/*.zip
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ steps.release.outputs.tag_name }}
+        run: gh release upload "${TAG_NAME}" dist/*.zip --clobber
