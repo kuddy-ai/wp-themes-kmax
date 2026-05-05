@@ -20,11 +20,23 @@ KMAX 是一款深色技术博客 WordPress 主题，采用霓虹青/紫色配色
 
 ## 分支模型
 
-- **`main`** — 生产发布分支，**只能通过 PR 合并**，禁止任何形式的直接推送
-- **`develop`** — 日常开发集成分支，所有功能/修复先基于此分支
+- **`main`** — 生产发布分支，合并后自动发布
 - 功能分支命名：`feat/issue-N-desc` / `fix/issue-N-desc`
-- Issue 开发流程：Issue 分支 → PR → `develop`
-- 发布流程：`develop` → PR → `main`（release-please 自动生成 CHANGELOG 和 Release）
+
+### 发布策略
+
+**快速发布（无版本计划）：**
+```
+feat 分支 → PR → main（直接发布）
+```
+
+**批量发布（有版本计划）：**
+```
+1. 创建版本分支 release/YY.MM（如 release/26.06）
+2. 各 feat 分支 → PR → release/YY.MM
+3. 版本分支 → PR → main（一次性发布）
+4. 发布后删除版本分支
+```
 
 ## 提交规范
 
@@ -133,7 +145,7 @@ src/
 
 ## 开发注意事项
 
-- **⚠️ 绝对禁止直接推送或改写 `main` 分支** — 任何改动必须先提交到 `develop`，再通过 PR 合并到 `main`
+- **⚠️ 绝对禁止直接推送或改写 `main` 分支** — 任何改动必须通过 PR 合并
 - 每个 Issue 只做一件事
 - 提交前确认 `.gitignore` 已排除构建产物（`dist/`、`node_modules/`）
 - `CHANGELOG.md` 保留在仓库根目录
