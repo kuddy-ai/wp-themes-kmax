@@ -121,6 +121,10 @@ class HelpersTest extends TestCase
         return [
             [1, '657'],
             [0, '620'],
+            // Test 1000+ formatting (k suffix).
+            // num = 620 + (seed * 37) % 900.
+            // seed = 20: num = 620 + 740 = 1360 -> 1.4k.
+            [20, '1.4k'],
         ];
     }
 

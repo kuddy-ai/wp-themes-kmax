@@ -13,12 +13,10 @@ define('HOUR_IN_SECONDS', 3600);
 define('DAY_IN_SECONDS', 86400);
 
 // Stub WP_Query class for tests.
-// Tests can set $GLOBALS['kmax_test_query_posts'] to control returned posts.
 if ( ! class_exists( 'WP_Query' ) ) {
 	class WP_Query {
 		public $posts = array();
 		public function __construct( array $args = array() ) {
-			// Allow tests to inject mock posts via global variable.
 			if ( isset( $GLOBALS['kmax_test_query_posts'] ) ) {
 				$this->posts = $GLOBALS['kmax_test_query_posts'];
 			}
@@ -26,12 +24,39 @@ if ( ! class_exists( 'WP_Query' ) ) {
 	}
 }
 
+// Stub WP_Comment and WP_User classes for avatar tests.
+if ( ! class_exists( 'WP_Comment' ) ) {
+	class WP_Comment {
+		public string $comment_author = '';
+	}
+}
+if ( ! class_exists( 'WP_User' ) ) {
+	class WP_User {
+		public int $ID = 0;
+		public string $display_name = '';
+	}
+}
+
 // Stub WordPress sanitize_key function.
-// Brain\Monkey cannot redefine functions that already exist.
 if ( ! function_exists( 'sanitize_key' ) ) {
-	function sanitize_key( $key ) { return strtolower( preg_replace( '/[^a-z0-9_\-]/', '', $key ) ); }
+	function sanitize_key( $key ) {
+		$key = strtolower( $key );
+		return preg_replace( '/[^a-z0-9_\-]/', '', $key );
+	}
+}
+
+// Stub WordPress hook functions - required at global scope for source file loading.
+if ( ! function_exists( 'add_filter' ) ) {
+	function add_filter( $hook, $callback, $priority = 10, $accepted_args = 1 ) {}
+}
+if ( ! function_exists( 'add_action' ) ) {
+	function add_action( $hook, $callback, $priority = 10, $accepted_args = 1 ) {}
 }
 
 // Load source files so test functions are available.
 require_once __DIR__ . '/../src/inc/helpers.php';
 require_once __DIR__ . '/../src/inc/template-functions.php';
+require_once __DIR__ . '/../src/inc/social-links.php';
+require_once __DIR__ . '/../src/inc/avatars.php';
+require_once __DIR__ . '/../src/inc/customizer.php';
+require_once __DIR__ . '/../src/inc/theme-setup.php';
