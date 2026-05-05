@@ -31,6 +31,14 @@ jobs:
           manifest-file: .github/.release-please-manifest.json
           target-branch: main
 
+      - name: Enable auto-merge for release PR
+        if: ${{ steps.release.outputs.pr }}
+        uses: peter-evans/enable-pull-request-automerge@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          pull-request-number: ${{ steps.release.outputs.pr }}
+          merge-method: squash
+
       # 3 打包 src/ 为 zip
       - name: Prepare theme zip
         if: ${{ steps.release.outputs.release_created == 'true' }}

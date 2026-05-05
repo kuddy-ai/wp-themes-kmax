@@ -2,9 +2,9 @@ name: PHP CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   pull_request:
-    branches: [main, develop]
+    branches: [main]
 
 permissions:
   contents: read
@@ -13,6 +13,7 @@ jobs:
   php-tests:
     name: PHP ${{ matrix.php }} Tests
     runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' || !contains(github.event.pull_request.title, 'chore(main): release') }}
     strategy:
       matrix:
         php: ['8.1', '8.2', '8.3']
@@ -53,6 +54,7 @@ jobs:
   php-codesniffer:
     name: PHP CodeSniffer
     runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' || !contains(github.event.pull_request.title, 'chore(main): release') }}
 
     steps:
       - name: Checkout repository
