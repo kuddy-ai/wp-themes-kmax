@@ -72,8 +72,6 @@ class HelpersWordPressTest extends TestCase
     public function test_thumb_word_returns_cover_keyword_when_set(): void
     {
         Functions\when('get_post_meta')->justReturn('CustomWord');
-        Functions\when('get_the_ID')->justReturn(1);
-        Functions\when('is_string')->alias('is_string');
         $this->assertSame('CustomWord', kmax_thumb_word(1));
     }
 

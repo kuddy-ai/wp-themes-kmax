@@ -9,11 +9,6 @@
         "wp-coding-standards/wpcs": "^3.0",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
     },
-    "autoload-dev": {
-        "files": [
-            "tests/bootstrap.php"
-        ]
-    },
     "config": {
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
@@ -22,7 +17,7 @@
     "scripts": {
         "test": "phpunit",
         "test:coverage": "phpunit --coverage-text",
-        "phpcs": "phpcs src/ --standard=WordPress",
-        "phpcs:fix": "phpcbf src/ --standard=WordPress"
+        "phpcs": "phpcs --standard=phpcs.xml",
+        "phpcs:fix": "phpcbf --standard=phpcs.xml"
     }
 }
