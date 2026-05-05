@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.9](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.8...0.3.9) (2026-05-05)
+
+
+### Bug Fixes
+
+* **ci:** 使用 GITHUB_TOKEN 启用 release PR 自动合并 ([eb49892](https://github.com/kuddy-ai/wp-themes-kmax/commit/eb49892c855b8bdc96f707df7a0617687ba01d8b)), closes [#53](https://github.com/kuddy-ai/wp-themes-kmax/issues/53)
+
+
+### Miscellaneous Chores
+
+* **ci:** 为 release-please PR 启用自动合并 ([659a16c](https://github.com/kuddy-ai/wp-themes-kmax/commit/659a16c2f6307ca8556ed4f790bfbc9df437fc5a)), closes [#51](https://github.com/kuddy-ai/wp-themes-kmax/issues/51)
+
 ## [0.3.8](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.7...0.3.8) (2026-05-05)
 
 
