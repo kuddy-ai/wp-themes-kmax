@@ -36,7 +36,7 @@ jobs:
           restore-keys: ${{ runner.os }}-php${{ matrix.php }}-composer-
 
       - name: Install Composer dependencies
-        run: composer install --prefer-dist --no-progress --no-suggest
+        run: composer install --prefer-dist --no-progress
 
       - name: Run PHPUnit
         run: vendor/bin/phpunit --coverage-clover=coverage/clover.xml
@@ -72,7 +72,7 @@ jobs:
           restore-keys: ${{ runner.os }}-phpcs-composer-
 
       - name: Install Composer dependencies
-        run: composer install --prefer-dist --no-progress --no-suggest
+        run: composer install --prefer-dist --no-progress
 
       - name: Run PHP CodeSniffer
         run: vendor/bin/phpcs --standard=phpcs.xml
