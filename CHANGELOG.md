@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.11](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.10...0.3.11) (2026-05-05)
+
+
+### Bug Fixes
+
+* **ci:** 使用发布令牌启用 release PR 自动合并 ([3a03d86](https://github.com/kuddy-ai/wp-themes-kmax/commit/3a03d862360d4b593636d09ea321abf052b5afc8)), closes [#59](https://github.com/kuddy-ai/wp-themes-kmax/issues/59)
+* **ci:** 使用发布令牌运行 release-please ([1f288f3](https://github.com/kuddy-ai/wp-themes-kmax/commit/1f288f39407197654ea5979457f8bfe47cccfeb3)), closes [#61](https://github.com/kuddy-ai/wp-themes-kmax/issues/61)
+
 ## [0.3.10](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.9...0.3.10) (2026-05-05)
 
 
