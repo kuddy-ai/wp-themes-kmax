@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.10](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.9...0.3.10) (2026-05-05)
+
+
+### Bug Fixes
+
+* **ci:** 自动合并 release PR 后删除临时分支 ([75026b6](https://github.com/kuddy-ai/wp-themes-kmax/commit/75026b6c6fe23c5b137b31a333f7b6580e7c86db)), closes [#56](https://github.com/kuddy-ai/wp-themes-kmax/issues/56)
+
 ## [0.3.9](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.8...0.3.9) (2026-05-05)
 
 
