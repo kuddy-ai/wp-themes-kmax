@@ -35,7 +35,7 @@ jobs:
       - name: Enable auto-merge for release PR
         if: ${{ steps.release.outputs.pr }}
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           PR_OUTPUT: ${{ steps.release.outputs.pr }}
         run: |
           pr_number=$(echo "$PR_OUTPUT" | jq -r '.number // empty')
