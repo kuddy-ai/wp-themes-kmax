@@ -7,11 +7,25 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
-  release:
-    name: 发布
+  release-please:
+    name: Release Please
     runs-on: ubuntu-latest
+
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: .github/release-please.json
+          manifest-file: .github/.release-please-manifest.json
+
+  package-theme:
+    name: 打包主题
+    needs: release-please
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
 
     steps:
       - name: 拉取代码
@@ -20,88 +34,48 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 设置 uv
-        uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-
-      - name: 安装依赖
-        run: uv sync
-
-      - name: 计算版本号
+      - name: 获取最新版本号
         id: version
         shell: bash
         run: |
-          latest_tag="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
-          if [ -n "${latest_tag}" ]; then
-            range="${latest_tag}..HEAD"
-            base="${latest_tag}"
+          latest="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
+          if [ -z "$latest" ]; then
+            echo "version=0.0.0" >> "$GITHUB_OUTPUT"
           else
-            range="HEAD"
-            base="0.0.0"
+            echo "version=$latest" >> "$GITHUB_OUTPUT"
           fi
-
-          major="${base%%.*}"
-          rest="${base#*.}"
-          minor="${rest%%.*}"
-          patch="${rest#*.}"
-
-          subjects="$(git log "${range}" --pretty=format:'%s')"
-          if printf '%s\n' "${subjects}" | grep -Eq '(^[a-z]+(\([^)]+\))?!:|BREAKING CHANGE:)'; then
-            major=$((major + 1))
-            minor=0
-            patch=0
-          elif printf '%s\n' "${subjects}" | grep -Eq '^feat(\([^)]+\))?:'; then
-            minor=$((minor + 1))
-            patch=0
-          elif printf '%s\n' "${subjects}" | grep -Eq '^fix(\([^)]+\))?:'; then
-            patch=$((patch + 1))
-          elif [ "${base}" = "0.0.0" ]; then
-            patch=1
-          fi
-
-          echo "version=${major}.${minor}.${patch}" >> "${GITHUB_OUTPUT}"
-
-      - name: 创建 tag
-        shell: bash
-        run: |
-          version="${{ steps.version.outputs.version }}"
-          if git tag --list "${version}" | grep -q .; then
-            echo "tag ${version} 已存在，跳过创建"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag "${version}"
-          git push origin "${version}"
 
       - name: 打包主题
         shell: bash
         run: |
           version="${{ steps.version.outputs.version }}"
           sed -i "s/^Version:.*/Version: ${version}/" src/style.css
-          mkdir -p dist/kmax
-          rsync -av src/ dist/kmax/
-          cd dist
-          zip -r kmax-theme.zip kmax
+
+          mkdir -p build/kmax
+          rsync -av --exclude='.git' --exclude='.github' --exclude='docs' --exclude='dev' --exclude='node_modules' --exclude='dist' src/ build/kmax/
+
+          cd build
+          zip -r "kmax-${version}.zip" kmax/
 
       - name: 生成 release notes
         shell: bash
         run: |
           version="${{ steps.version.outputs.version }}"
           prev_tag="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -v "^${version}$" | head -n 1)"
-          notes="$(uv run git-changelog --convention angular -F "${prev_tag:-HEAD}..HEAD" 2>&1)"
-          # 只保留 Unreleased 部分
-          printf '%s\n' "${notes}" | sed -n '/^<!-- insertion marker -->/{n; :a; /^<!-- insertion marker -->/q; p; n; ba}' \
-            | sed "s/## Unreleased/## ${version}/" > dist/RELEASE_NOTES.md
+          {
+            echo "# v${version}"
+            echo ""
+            git log "${prev_tag:-HEAD}..HEAD" --pretty=format:"- %s" --reverse
+            echo ""
+          } > build/RELEASE_NOTES.md
 
-      - name: 创建 Release
+      - name: 上传到 GitHub Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${{ steps.version.outputs.version }}"
-          gh release create "${version}" \
-            --title "${version}" \
-            --notes-file dist/RELEASE_NOTES.md \
-            dist/kmax-theme.zip
+          gh release upload "${version}" \
+            "build/kmax-${version}.zip" \
+            "build/RELEASE_NOTES.md" \
+            --clobber
