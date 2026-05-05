@@ -12,18 +12,21 @@ K-MAX 是一款深色 WordPress 技术博客主题，提供两种可切换的视
 ## 项目结构
 
 - `src/` — WordPress 主题源码
-- `docs/` — 开发笔记与站点内容审计记录
-- `docs/design/` — 视觉参考与设计素材
-- `dist/` — 生成的发布 zip 产物，不提交到 Git
-- `docker-compose.yml` — 本地 WordPress 开发环境
-- `seed-kmax-dev.sh` — 本地演示数据填充脚本
+- `docs/` — 用户文档、安装说明、配置说明与设计资料
+- `docs/design/` — 视觉参考、设计规范与页面方案
+- `docs/screenshots/` — 主题截图与效果图
+- `dev/` — 本地开发环境、开发脚本与开发笔记
+- `dev/docker-compose.yml` — 本地 WordPress 开发环境
+- `dev/scripts/` — 本地开发辅助脚本
+- `dev/notes/` — 开发记录、内容审计与临时笔记
+- `dist/` — 生成的主题打包文件，已被 Git 忽略
 
 ## 本地开发
 
 启动 WordPress：
 
 ```bash
-docker compose up -d
+docker compose -f dev/docker-compose.yml up -d
 ```
 
 访问地址：
@@ -31,7 +34,7 @@ docker compose up -d
 - 站点：`http://127.0.0.1:8088/`
 - 后台：`http://127.0.0.1:8088/wp-admin/`
 
-默认本地账户信息详见 `docs/kmax-theme-dev.md`。
+默认本地账户信息详见 `dev/notes/kmax-theme-dev.md`。
 
 ## 构建打包
 
