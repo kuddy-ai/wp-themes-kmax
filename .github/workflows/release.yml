@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -30,17 +31,6 @@ jobs:
           config-file: .github/release-please.json
           manifest-file: .github/.release-please-manifest.json
           target-branch: main
-
-      - name: Enable auto-merge for release PR
-        if: ${{ steps.release.outputs.pr }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_OUTPUT: ${{ steps.release.outputs.pr }}
-        run: |
-          pr_number=$(echo "$PR_OUTPUT" | jq -r '.number // empty')
-          if [ -n "$pr_number" ]; then
-            gh pr merge "$pr_number" --squash --auto
-          fi
 
       # 3 打包 src/ 为 zip
       - name: Prepare theme zip
