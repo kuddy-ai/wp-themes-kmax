@@ -1,5 +1,40 @@
 # Changelog
 
+## [0.3.5](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.4...0.3.5) (2026-05-05)
+
+
+### Features
+
+* **eslint:** 添加 ESLint 配置和 JS 代码检查 ([cb2689f](https://github.com/kuddy-ai/wp-themes-kmax/commit/cb2689fd5a68e60cfcde40509644cf247289a590))
+* **tests:** 添加 PHPUnit 单元测试和 README badges ([edf7160](https://github.com/kuddy-ai/wp-themes-kmax/commit/edf7160c03014b79d309829cdc6c374be56ded67))
+* **tests:** 添加 PHPUnit 单元测试和 README badges ([82558ef](https://github.com/kuddy-ai/wp-themes-kmax/commit/82558efa5874ff9d8ef733dcc47e82a075f6bf2f))
+
+
+### Bug Fixes
+
+* **ci:** 修复 composer.json name 格式和废弃的 --no-suggest 参数 ([c5ca5ce](https://github.com/kuddy-ai/wp-themes-kmax/commit/c5ca5ce6a5b45c81b37d0e96d954d4c3ab9a22de))
+* **ci:** 将 CodeSniffer 检查范围限定到 src/ 目录 ([1fea3b4](https://github.com/kuddy-ai/wp-themes-kmax/commit/1fea3b492414c7971e8f8b60ba53680d611cbb33))
+* **ci:** 将 CodeSniffer 检查范围限定到 tests/ 目录 ([e36be38](https://github.com/kuddy-ai/wp-themes-kmax/commit/e36be385ee65157cda270753e51ccdbaae9c11b7))
+* **phpcs:** 修复 WordPress 编码标准核心问题 ([35af4b8](https://github.com/kuddy-ai/wp-themes-kmax/commit/35af4b890a6f6dbec1937861cbd53a63a73a9a98))
+* **security:** 修复 social-repeater.js XSS 漏洞 ([f57c52d](https://github.com/kuddy-ai/wp-themes-kmax/commit/f57c52db114e20563fd811364c80e45c0f2fcece))
+* **style:** 使用 phpcbf 修复 WordPress 编码标准格式问题 ([3987847](https://github.com/kuddy-ai/wp-themes-kmax/commit/398784794c015414ed8d4c895317204f1e61ef59))
+* **tests:** 使用测试环境常量避免 add_action 冲突 ([4216f7a](https://github.com/kuddy-ai/wp-themes-kmax/commit/4216f7ab49909c3aa964f17791dd1e394c0c361c))
+* **tests:** 修复 Brain\Monkey Patchwork DefinedTooEarly 错误 ([8bcddd7](https://github.com/kuddy-ai/wp-themes-kmax/commit/8bcddd76789f93dfdd159a9bd9c0ded3a05ffdb8))
+* **tests:** 定义 WordPress 时间常量 HOUR_IN_SECONDS 和 DAY_IN_SECONDS ([0c534b5](https://github.com/kuddy-ai/wp-themes-kmax/commit/0c534b598fbe14551dba9b1b68679cfeffed37e2))
+* **tests:** 更新 kmax_page_link_by_template 测试以适配 WP_Query 实现 ([3a0d5b9](https://github.com/kuddy-ai/wp-themes-kmax/commit/3a0d5b99e26b7311e45fa35a273cfa10ea0121be))
+* **tests:** 添加 WordPress 函数 stub 防止 bootstrap 加载失败 ([e4f498f](https://github.com/kuddy-ai/wp-themes-kmax/commit/e4f498fef0b7e2cbcc65246d7f440cb9cd79479b))
+
+
+### Documentation
+
+* 更新分支模型为灵活发布策略 ([69ee716](https://github.com/kuddy-ai/wp-themes-kmax/commit/69ee7160d350b8677607e38635d59e80dea35b8d))
+* 更新开发文档和 README badges ([e653149](https://github.com/kuddy-ai/wp-themes-kmax/commit/e653149332bd0d1765a7cda8c6fbcec573d80bcf))
+
+
+### Miscellaneous Chores
+
+* **py:** 添加 anthropic SDK 依赖 ([1b93f1a](https://github.com/kuddy-ai/wp-themes-kmax/commit/1b93f1a7db35b09e87c705faf2d81481f3b69bc6))
+
 ## [0.3.4](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.3...0.3.4) (2026-05-05)
 
 
