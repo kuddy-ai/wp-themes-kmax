@@ -162,7 +162,7 @@
 			}
 
 			return false;
-		} catch (err) {
+		} catch (_err) {
 			return false;
 		}
 	}
@@ -217,7 +217,7 @@
 	{ cmd: 'df -hT | grep -v tmpfs', desc: '磁盘还剩多少空间？只看真实文件系统。' },
 	{ cmd: 'netstat -anp | grep ESTABLISHED', desc: '当前有哪些活跃的网络连接？排查异常连接。' },
 	{ cmd: 'strace -p $(pgrep -f nginx) -e trace=network', desc: '跟踪进程的网络调用，定位诡异的连接问题。' },
-	{ cmd: 'echo "console.log(\\\"hello world\\\")" | node', desc: '不用打开文件，快速验证一段 JS 代码。' },
+	{ cmd: 'echo "console.log(\\"hello world\\")" | node', desc: '不用打开文件，快速验证一段 JS 代码。' },
 	];
 
 	window.swapRandomCommand = function () {
@@ -268,7 +268,7 @@
 			return false;
 		}
 
-		var result = '';
+		var result;
 		switch (val) {
 			case 'help':
 				result = '<div class="term-line"><span class="term-cyan">可用命令：</span></div>' +

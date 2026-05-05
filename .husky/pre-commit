@@ -1,7 +1,17 @@
-# 只检查暂存区中 src/ 目录的 PHP 文件
-staged_files=$(git diff --cached --name-only --diff-filter=ACM 'src/*.php')
+# 检查暂存区中 src/ 目录的 PHP 文件
+php_files=$(git diff --cached --name-only --diff-filter=ACM 'src/*.php')
 
-if [ -n "$staged_files" ]; then
+if [ -n "$php_files" ]; then
     echo "Running PHPCS on staged PHP files..."
-    docker compose -f dev/docker-compose.yml run --rm tools -c "vendor/bin/phpcs --standard=phpcs.xml src/"
+    docker compose -f dev/docker-compose.yml run --rm -T tools bash -c "cd /app && vendor/bin/phpcs --standard=phpcs.xml src/"
+    echo "PHPCS check completed."
+fi
+
+# 检查暂存区中 src/assets/js/ 目录的 JS 文件
+js_files=$(git diff --cached --name-only --diff-filter=ACM 'src/assets/js/*.js')
+
+if [ -n "$js_files" ]; then
+    echo "Running ESLint on staged JS files..."
+    npx eslint src/assets/js/
+    echo "ESLint check completed."
 fi

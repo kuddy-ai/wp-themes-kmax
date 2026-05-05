@@ -57,18 +57,6 @@
 
 	var ICONIFY_BASE = 'https://api.iconify.design/simple-icons/';
 
-	function buildGridIcons() {
-		var html = '';
-		for (var i = 0; i < KMAX_ICONS.length; i++) {
-			var icon = KMAX_ICONS[i];
-			html    += '<div class="kmax-icon-option" data-slug="' + icon.slug + '" title="' + icon.label + '">' +
-				'<img src="' + ICONIFY_BASE + icon.slug + '.svg" alt="" onerror="this.style.opacity=\'0.15\'" />' +
-				'<span>' + icon.label + '</span>' +
-				'</div>';
-		}
-		return html;
-	}
-
 	function buildItemHtml(iconSlug, url, index) {
 		var iconUrl = iconSlug ? ICONIFY_BASE + iconSlug + '.svg' : '';
 		var label   = '';
@@ -164,11 +152,11 @@
 					var list      = container.find( '.kmax-social-list' );
 					var addBtn    = container.find( '.kmax-social-add' );
 					var stored    = container.attr( 'data-initial' ) || hidden.val();
-					var data      = [];
+					var data;
 
 					try {
 						data = stored ? JSON.parse( stored ) : [];
-					} catch (e) {
+					} catch (_e) {
 						data = [];
 					}
 
@@ -215,16 +203,17 @@
 							}
 
 							var editItem = container.find( '.kmax-social-item[data-editing="1"]' );
+							var newItem;
 
 							if (editIndex >= 0) {
 								editItem.data( 'icon', icon ).data( 'url', url );
 								var newHtml = buildItemHtml( icon, url, editIndex );
-								var newItem = $( newHtml );
+								newItem = $( newHtml );
 								newItem.data( 'icon', icon ).data( 'url', url );
 								editItem.replaceWith( newItem );
 							} else {
 								var newIndex = container.find( '.kmax-social-item' ).length;
-								var newItem  = $( buildItemHtml( icon, url, newIndex ) );
+								newItem = $( buildItemHtml( icon, url, newIndex ) );
 								newItem.data( 'icon', icon ).data( 'url', url );
 								container.find( '.kmax-social-empty' ).remove();
 								container.find( '.kmax-social-list' ).append( newItem );
