@@ -34,6 +34,7 @@ jobs:
       - name: Enable auto-merge for release PR
         if: ${{ steps.release.outputs.pr }}
         env:
+          GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ fromJson(steps.release.outputs.pr).number }}
         run: gh pr merge "$PR_NUMBER" --squash --auto
 
