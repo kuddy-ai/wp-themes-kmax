@@ -79,3 +79,4 @@ require_once __DIR__ . '/../src/inc/social-links.php';
 require_once __DIR__ . '/../src/inc/avatars.php';
 require_once __DIR__ . '/../src/inc/customizer.php';
 require_once __DIR__ . '/../src/inc/theme-setup.php';
+require_once __DIR__ . '/../src/inc/assets.php';
