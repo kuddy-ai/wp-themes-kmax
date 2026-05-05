@@ -5,6 +5,12 @@
 .mcp.json
 .repo-git/
 
+# PHP / Composer
+vendor/
+.phpunit.cache/
+coverage/
+composer.lock
+
 # Python / uv
 .venv/
 __pycache__/
@@ -17,6 +23,7 @@ dist/
 
 # Node
 node_modules/
+package-lock.json
 
 # OS
 .DS_Store

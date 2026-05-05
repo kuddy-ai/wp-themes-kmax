@@ -2,7 +2,10 @@
 name = "kmax-ci"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["git-changelog>=2.5"]
+dependencies = [
+    "anthropic>=0.98.1",
+    "git-changelog>=2.5",
+]
 
 [tool.uv]
 managed = true

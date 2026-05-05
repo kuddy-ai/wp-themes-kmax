@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<ruleset name="KMAX WordPress Coding Standards">
+    <description>KMAX theme WordPress coding standards ruleset.</description>
+
+    <file>src</file>
+
+    <rule ref="WordPress">
+        <!-- 文件名规则（主题模板文件无法符合） -->
+        <exclude name="WordPress.Files.FileName"/>
+    </rule>
+
+    <config name="testVersion" value="8.1-"/>
+    <rule ref="PHPCompatibility"/>
+
+    <!-- 排除 JS 文件 -->
+    <exclude-pattern>*/assets/js/*</exclude-pattern>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+</ruleset>
