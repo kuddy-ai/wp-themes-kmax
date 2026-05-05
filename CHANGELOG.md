@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.12](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.11...0.3.12) (2026-05-05)
+
+
+### Bug Fixes
+
+* **ci:** 移除 release 标题中的 v 前缀 ([#64](https://github.com/kuddy-ai/wp-themes-kmax/issues/64)) ([a6d030d](https://github.com/kuddy-ai/wp-themes-kmax/commit/a6d030d8276cdc5ea52ffa6634b8718902107cfc))
+
 ## [0.3.11](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.10...0.3.11) (2026-05-05)
 
 
