@@ -8,6 +8,10 @@ define('ABSPATH', '/tmp/wordpress/');
 // Mark as testing environment so source files can skip WordPress hooks.
 define('KMAX_TESTING', true);
 
+// Define WordPress time constants.
+define('HOUR_IN_SECONDS', 3600);
+define('DAY_IN_SECONDS', 86400);
+
 // Stub WP_Query class for tests.
 // Tests can set $GLOBALS['kmax_test_query_posts'] to control returned posts.
 if ( ! class_exists( 'WP_Query' ) ) {
