@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+COMPOSE_FILE="$(cd "$(dirname "$0")/.." && pwd)/docker-compose.yml"
+
 wp() {
-  docker compose run --rm cli "$@"
+  docker compose -f "$COMPOSE_FILE" run --rm cli "$@"
 }
 
 wp option update blogname "K-MAX"
