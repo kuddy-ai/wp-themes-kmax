@@ -1,4 +1,15 @@
 (function ($) {
+	// Escape HTML to prevent XSS vulnerabilities.
+	function escapeHtml(str) {
+		if (!str) return '';
+		return String(str)
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;')
+			.replace(/'/g, '&#039;');
+	}
+
 	var KMAX_ICONS = [
 		{ slug: 'github', label: 'GitHub' },
 		{ slug: 'x', label: 'X (Twitter)' },
@@ -58,7 +69,7 @@
 	var ICONIFY_BASE = 'https://api.iconify.design/simple-icons/';
 
 	function buildItemHtml(iconSlug, url, index) {
-		var iconUrl = iconSlug ? ICONIFY_BASE + iconSlug + '.svg' : '';
+		var iconUrl = iconSlug ? ICONIFY_BASE + escapeHtml(iconSlug) + '.svg' : '';
 		var label   = '';
 		for (var i = 0; i < KMAX_ICONS.length; i++) {
 			if (KMAX_ICONS[i].slug === iconSlug) {
@@ -69,8 +80,8 @@
 		return '<div class="kmax-social-item" data-index="' + index + '">' +
 			'<div class="kmax-social-item-inner">' +
 			'<img src="' + iconUrl + '" alt="" class="kmax-social-item-icon" onerror="this.style.opacity=\'0.2\'" />' +
-			'<span class="kmax-social-item-label">' + (label || iconSlug) + '</span>' +
-			'<a href="' + url + '" target="_blank" rel="noopener" class="kmax-social-item-url">' + url + '</a>' +
+			'<span class="kmax-social-item-label">' + escapeHtml(label || iconSlug) + '</span>' +
+			'<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener" class="kmax-social-item-url">' + escapeHtml(url) + '</a>' +
 			'<div class="kmax-social-item-actions">' +
 			'<button type="button" class="kmax-social-edit" title="编辑">编辑</button>' +
 			'<button type="button" class="kmax-social-delete" title="删除">删除</button>' +
@@ -116,7 +127,7 @@
 			var option = container.find( '.kmax-icon-option[data-slug="' + iconSlug + '"]' );
 			option.addClass( 'selected' );
 			var optionLabel = option.find( 'span' ).text() || iconSlug;
-			container.find( '.kmax-picker-trigger' ).html( '<img src="' + ICONIFY_BASE + iconSlug + '.svg" alt="" /> <span>' + optionLabel + '</span>' );
+			container.find( '.kmax-picker-trigger' ).html( '<img src="' + ICONIFY_BASE + escapeHtml(iconSlug) + '.svg" alt="" /> <span>' + escapeHtml(optionLabel) + '</span>' );
 			container.find( '.kmax-picker-trigger' ).data( 'slug', iconSlug );
 		}
 
@@ -282,7 +293,7 @@
 							$( this ).addClass( 'selected' );
 
 							container.find( '.kmax-picker-trigger' ).html(
-								'<img src="' + ICONIFY_BASE + slug + '.svg" alt="" /> <span>' + label + '</span>'
+								'<img src="' + ICONIFY_BASE + escapeHtml(slug) + '.svg" alt="" /> <span>' + escapeHtml(label) + '</span>'
 							);
 							container.find( '.kmax-picker-trigger' ).data( 'slug', slug );
 							container.find( '.kmax-picker-dropdown' ).removeClass( 'open' );
