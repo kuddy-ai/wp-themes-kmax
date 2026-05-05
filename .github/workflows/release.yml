@@ -1,4 +1,4 @@
-name: 发布主题
+name: Release
 
 on:
   push:
@@ -10,72 +10,57 @@ permissions:
   pull-requests: write
 
 jobs:
-  release-please:
-    name: Release Please
+  release:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: googleapis/release-please-action@v4
+      # 1️⃣ 检出仓库，fetch 全部历史
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # 2️⃣ 运行 release-please 生成或更新 CHANGELOG
+      - name: Run release-please
+        id: release
+        uses: googleapis/release-please-action@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           config-file: .github/release-please.json
           manifest-file: .github/.release-please-manifest.json
+          repo-url: kuddy-ai/wp-themes-kmax
+          github-api-url: https://api.github.com
+          github-graphql-url: https://api.github.com/graphql
+          fork: false
+          include-component-in-tag: false
+          include-v-in-tag: false
+          skip-github-pull-request: false
+          skip-github-release: false
+          changelog-host: https://github.com
+          versioning-strategy: default
 
-  package-theme:
-    name: 打包主题
-    needs: release-please
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-
-    steps:
-      - name: 拉取代码
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: 获取最新版本号
-        id: version
-        shell: bash
-        run: |
-          latest="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
-          if [ -z "$latest" ]; then
-            echo "version=0.0.0" >> "$GITHUB_OUTPUT"
-          else
-            echo "version=$latest" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: 打包主题
-        shell: bash
-        run: |
-          version="${{ steps.version.outputs.version }}"
-          sed -i "s/^Version:.*/Version: ${version}/" src/style.css
-
-          mkdir -p build/kmax
-          rsync -av --exclude='.git' --exclude='.github' --exclude='docs' --exclude='dev' --exclude='node_modules' --exclude='dist' src/ build/kmax/
-
-          cd build
-          zip -r "kmax-${version}.zip" kmax/
-
-      - name: 生成 release notes
-        shell: bash
-        run: |
-          version="${{ steps.version.outputs.version }}"
-          prev_tag="$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -v "^${version}$" | head -n 1)"
-          {
-            echo "# v${version}"
-            echo ""
-            git log "${prev_tag:-HEAD}..HEAD" --pretty=format:"- %s" --reverse
-            echo ""
-          } > build/RELEASE_NOTES.md
-
-      - name: 上传到 GitHub Release
-        shell: bash
+      # 3️⃣ 打包 src/ 为 zip
+      - name: Prepare theme zip
+        if: ${{ steps.release.outputs.release_created }}
         env:
-          GH_TOKEN: ${{ github.token }}
+          THEME_SLUG: kmax
+          TAG_NAME: ${{ steps.release.outputs.tag_name }}
         run: |
-          version="${{ steps.version.outputs.version }}"
-          gh release upload "${version}" \
-            "build/kmax-${version}.zip" \
-            "build/RELEASE_NOTES.md" \
-            --clobber
+          mkdir -p dist
+          rsync -av src/ "dist/${THEME_SLUG}/" \
+            --exclude ".git" \
+            --exclude ".github" \
+            --exclude "docs" \
+            --exclude "dev" \
+            --exclude "node_modules" \
+            --exclude "dist"
+          cd dist
+          zip -r "${THEME_SLUG}-${TAG_NAME}.zip" "${THEME_SLUG}"
+
+      # 4️⃣ 上传 zip 到 GitHub Release
+      - name: Upload theme zip to GitHub Release
+        if: ${{ steps.release.outputs.release_created }}
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.release.outputs.tag_name }}
+          files: dist/*.zip
