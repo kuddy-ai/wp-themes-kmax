@@ -42,12 +42,21 @@ KMAX 是一款深色技术博客主题，采用霓虹青/紫色配色方案、�
 - 提交前确认 `.gitignore` 已排除构建产物（`dist/`、`node_modules/`）
 - 不直接向 `main` 推送或改写历史
 - `CHANGELOG.md` 保留在仓库根目录
+- **PHP 语法检查必须通过 Docker 容器执行** — 宿主机可能没有 PHP。使用 `docker exec dev-wordpress-1 php -l <文件路径>` 或 `docker compose -f dev/docker-compose.yml run --rm cli shell -c "php -l <路径>"`
 
 ## 主题结构
 
 ```
 src/
-├── functions.php          # 主题注册、菜单、自定义面板、辅助函数
+├── functions.php          # 模块加载入口
+├── inc/
+│   ├── theme-setup.php    # 主题初始化、excerpt、随机跳转、自动页面
+│   ├── assets.php         # CSS/JS 资源加载
+│   ├── customizer.php     # Customizer 设置与社交链接控件
+│   ├── social-links.php   # 社交链接渲染与过滤
+│   ├── helpers.php        # 辅助函数（分类、缩略图、品牌信息等）
+│   ├── avatars.php        # 默认头像逻辑
+│   └── template-functions.php  # 模板辅助函数
 ├── header.php             # 顶部栏、主导航、搜索
 ├── footer.php             # 页脚（品牌、底部导航、友情链接、订阅、版权/备案）
 ├── style.css              # 样式（深色主题、双风格切换）
