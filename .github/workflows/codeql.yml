@@ -16,7 +16,7 @@ jobs:
   analyze:
     name: CodeQL Analysis
     runs-on: ubuntu-latest
-    if: ${{ github.event_name != 'pull_request' || !contains(github.event.pull_request.title, 'chore(main): release') }}
+    if: "${{ github.event_name != 'pull_request' || !contains(github.event.pull_request.title, 'chore(main): release') }}"
     strategy:
       fail-fast: false
       matrix:
