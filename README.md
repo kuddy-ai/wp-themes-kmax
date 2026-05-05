@@ -1,3 +1,8 @@
+[![PHP CI](https://github.com/kuddy-ai/wp-themes-kmax/actions/workflows/php-ci.yml/badge.svg)](https://github.com/kuddy-ai/wp-themes-kmax/actions/workflows/php-ci.yml)
+[![CodeQL](https://github.com/kuddy-ai/wp-themes-kmax/actions/workflows/codeql.yml/badge.svg)](https://github.com/kuddy-ai/wp-themes-kmax/actions/workflows/codeql.yml)
+[![Release](https://github.com/kuddy-ai/wp-themes-kmax/actions/workflows/release.yml/badge.svg)](https://github.com/kuddy-ai/wp-themes-kmax/actions/workflows/release.yml)
+[![codecov](https://codecov.io/gh/kuddy-ai/wp-themes-kmax/graph/badge.svg)](https://codecov.io/gh/kuddy-ai/wp-themes-kmax)
+
 # K-MAX WordPress 主题
 
 K-MAX 是一款深色 WordPress 技术博客主题，提供两种可切换的视觉风格：
@@ -48,6 +53,21 @@ zip -r kmax-theme.zip kmax
 ```
 
 压缩包根目录为 `kmax/`，可直接在 WordPress 后台上传安装。
+
+## 测试
+
+运行 PHPUnit 单元测试：
+
+```bash
+composer install --dev
+vendor/bin/phpunit
+```
+
+运行 PHP CodeSniffer 检查 WordPress 编码规范：
+
+```bash
+vendor/bin/phpcs --standard=phpcs.xml
+```
 
 ## 分支模型
 

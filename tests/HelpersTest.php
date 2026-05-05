@@ -1,0 +1,179 @@
+<?php
+
+declare(strict_types=1);
+
+use Brain\Monkey\Functions;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * @covers kmax_style2
+ * @covers kmax_category_tone
+ * @covers kmax_category_icon
+ * @covers kmax_reading_count
+ * @covers kmax_get_brand_name
+ * @covers kmax_get_brand_description
+ * @covers kmax_get_sidebar_bio
+ * @covers kmax_get_icp_number
+ */
+class HelpersTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        \Brain\Monkey\setUp();
+    }
+
+    protected function tearDown(): void
+    {
+        \Brain\Monkey\tearDown();
+        parent::tearDown();
+    }
+
+    // kmax_style2
+
+    public function test_style2_returns_true_when_theme_mod_is_style2(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('style2');
+        $this->assertTrue(kmax_style2());
+    }
+
+    public function test_style2_returns_false_for_default_mod(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('default');
+        $this->assertFalse(kmax_style2());
+    }
+
+    // kmax_category_tone
+
+    /**
+     * @dataProvider categoryToneProvider
+     */
+    public function test_category_tone_returns_expected_color(string $name, string $expected): void
+    {
+        $this->assertSame($expected, kmax_category_tone($name));
+    }
+
+    public static function categoryToneProvider(): array
+    {
+        return [
+            ['后端开发', 'green'],
+            ['数据库', 'orange'],
+            ['云计算', 'blue'],
+            ['安全', 'lime'],
+            ['开发工具', 'cyan'],
+            ['前端开发', 'sky'],
+            ['Linux', 'green'],
+            ['未知分类', 'green'],
+        ];
+    }
+
+    // kmax_category_icon
+
+    /**
+     * @dataProvider categoryIconProvider
+     */
+    public function test_category_icon_returns_expected_icon(string $name, string $expected): void
+    {
+        $this->assertSame($expected, kmax_category_icon($name));
+    }
+
+    public static function categoryIconProvider(): array
+    {
+        return [
+            ['后端开发', 'solar:server-square-linear'],
+            ['前端框架', 'solar:code-square-linear'],
+            ['数据库优化', 'solar:database-linear'],
+            ['MySQL 性能', 'solar:database-linear'],
+            ['Redis 缓存', 'solar:database-linear'],
+            ['云计算', 'solar:cloud-linear'],
+            ['安全加固', 'solar:shield-check-linear'],
+            ['开发工具', 'solar:widget-linear'],
+            ['Linux 教程', 'simple-icons:linux'],
+            ['Nginx 配置', 'simple-icons:nginx'],
+            ['Docker 部署', 'simple-icons:docker'],
+            ['Python 脚本', 'simple-icons:python'],
+            ['PHP 8', 'simple-icons:php'],
+            ['React 组件', 'simple-icons:react'],
+            ['WordPress 插件', 'simple-icons:wordpress'],
+            ['教程合集', 'solar:notebook-linear'],
+            ['运维指南', 'solar:settings-linear'],
+            ['默认分类', 'solar:folder-with-files-linear'],
+        ];
+    }
+
+    // kmax_reading_count
+
+    /**
+     * @dataProvider readingCountProvider
+     */
+    public function test_reading_count_returns_formatted_number(int $post_id, string $expected): void
+    {
+        Functions\when('absint')->alias('abs');
+        Functions\when('get_the_ID')->justReturn($post_id);
+        Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
+            return number_format($num, $decimals);
+        });
+        $this->assertSame($expected, kmax_reading_count($post_id));
+    }
+
+    public static function readingCountProvider(): array
+    {
+        return [
+            [1, '657'],
+            [0, '620'],
+        ];
+    }
+
+    // kmax_get_brand_name
+
+    public function test_get_brand_name_returns_default(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('Geek');
+        $this->assertSame('Geek', kmax_get_brand_name());
+    }
+
+    public function test_get_brand_name_returns_custom(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('MyBrand');
+        $this->assertSame('MyBrand', kmax_get_brand_name());
+    }
+
+    // kmax_get_brand_description
+
+    public function test_get_brand_description_returns_default(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('热爱技术、拥抱开源，构建更好的开发者社区。');
+        $this->assertSame('热爱技术、拥抱开源，构建更好的开发者社区。', kmax_get_brand_description());
+    }
+
+    // kmax_get_sidebar_bio
+
+    public function test_get_sidebar_bio_returns_default(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('专注于后端开发、云计算与系统设计，记录技术成长，分享实战经验。');
+        $this->assertSame('专注于后端开发、云计算与系统设计，记录技术成长，分享实战经验。', kmax_get_sidebar_bio());
+    }
+
+    // kmax_get_icp_number
+
+    public function test_get_icp_number_returns_theme_mod_when_set(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('京ICP备12345678号');
+        Functions\when('get_option')->justReturn('京ICP备00000000号');
+        $this->assertSame('京ICP备12345678号', kmax_get_icp_number());
+    }
+
+    public function test_get_icp_number_falls_back_to_option(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('');
+        Functions\when('get_option')->justReturn('京ICP备00000000号');
+        $this->assertSame('京ICP备00000000号', kmax_get_icp_number());
+    }
+
+    public function test_get_icp_number_returns_empty_when_both_unset(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('');
+        Functions\when('get_option')->justReturn('');
+        $this->assertSame('', kmax_get_icp_number());
+    }
+}
