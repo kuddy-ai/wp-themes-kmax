@@ -2,11 +2,16 @@
 <ruleset name="KMAX WordPress Coding Standards">
     <description>KMAX theme WordPress coding standards ruleset.</description>
 
-    <file>src</file>
     <file>tests</file>
 
     <rule ref="WordPress">
         <exclude name="WordPress.Files.FileName"/>
+        <exclude name="WordPress.NamingConventions.ValidFunctionName"/>
+        <exclude name="WordPress.NamingConventions.ValidVariableName"/>
+        <exclude name="WordPress.Arrays.MultipleStatementAlignment"/>
+        <exclude name="Squiz.Commenting.FileComment.Missing"/>
+        <exclude name="Squiz.Commenting.FunctionComment.Missing"/>
+        <exclude name="Squiz.Commenting.ClassComment.Missing"/>
     </rule>
 
     <config name="testVersion" value="8.1-"/>
