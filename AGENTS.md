@@ -84,3 +84,25 @@
 - 本地开发配置和脚本保留在仓库根目录。
 - 设计稿和项目说明文档保留在 `docs/`。
 - 打包产物如 `dist/*.zip` 不进入版本库。
+- Node.js 依赖使用 **pnpm** 管理，禁止使用 npm 或 yarn。
+- PHP 代码必须符合 `phpcs.xml` 中定义的 WordPress 编码规范。
+- JavaScript 代码必须符合 `eslint.config.mjs` 中定义的 ESLint 规范。
+
+## PHP 文件注释规范
+
+- 每个 PHP 文件必须包含完整的文件头注释块，格式如下：
+  ```php
+  /**
+   * 文件描述（简短说明文件用途）
+   *
+   * 详细描述（可选，补充说明文件功能或依赖）。
+   *
+   * @package KMAX
+   * @since x.x.x  （文件实际引入的版本号，通过 git 历史确定）
+   * @author Kuddy
+   * @link https://github.com/kuddy-on
+   */
+  ```
+- `@since` 版本必须与文件首次引入仓库的实际版本一致，不可随意填写。
+- 新增 PHP 文件时，`@since` 填写当前开发版本号。
+- 文件描述应简洁准确，避免冗余或空白。

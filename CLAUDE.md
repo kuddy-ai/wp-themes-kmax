@@ -47,6 +47,29 @@ docker compose -f dev/docker-compose.yml up -d
 # 默认账户信息：dev/notes/kmax-theme-dev.md
 ```
 
+### Node.js 依赖
+
+```bash
+# 安装依赖（使用 pnpm，禁止 npm/yarn）
+pnpm install
+
+# JS 代码格式检查
+pnpm run lint
+
+# JS 代码格式自动修复
+pnpm run lint:fix
+```
+
+### PHP 代码检查
+
+```bash
+# PHP 代码格式检查（通过 Docker）
+docker compose -f dev/docker-compose.yml run --rm -T tools bash -c "cd /app && vendor/bin/phpcs --standard=phpcs.xml src/"
+
+# PHP 代码格式自动修复
+composer phpcs:fix
+```
+
 ### PHP 语法检查
 
 ```bash
