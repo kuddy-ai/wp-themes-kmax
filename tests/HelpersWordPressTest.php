@@ -118,25 +118,43 @@ class HelpersWordPressTest extends TestCase
 
     public function test_page_link_by_template_returns_page_permalink(): void
     {
-        $page = new \stdClass();
-        $page->ID = 10;
-        Functions\when('get_pages')->justReturn([$page]);
+        // Set up mock posts for WP_Query.
+        $GLOBALS['kmax_test_query_posts'] = array( 10 );
+
+        Functions\when('wp_cache_get')->justReturn(false);  // Cache miss triggers query.
         Functions\when('get_permalink')->justReturn('https://example.com/articles');
+        Functions\when('wp_cache_set')->justReturn(true);
+
         $this->assertSame('https://example.com/articles', kmax_page_link_by_template('template-articles.php'));
+
+        unset($GLOBALS['kmax_test_query_posts']);
     }
 
     public function test_page_link_by_template_returns_fallback_when_no_page(): void
     {
-        Functions\when('get_pages')->justReturn([]);
-        Functions\when('home_url')->justReturn('https://example.com/');
+        // Empty posts for WP_Query.
+        $GLOBALS['kmax_test_query_posts'] = array();
+
+        Functions\when('wp_cache_get')->justReturn(false);
+        Functions\when('wp_cache_set')->justReturn(true);
+
         $this->assertSame('https://fallback.com/', kmax_page_link_by_template('missing.php', 'https://fallback.com/'));
+
+        unset($GLOBALS['kmax_test_query_posts']);
     }
 
     public function test_page_link_by_template_returns_home_when_no_page_and_no_fallback(): void
     {
-        Functions\when('get_pages')->justReturn([]);
+        // Empty posts for WP_Query.
+        $GLOBALS['kmax_test_query_posts'] = array();
+
+        Functions\when('wp_cache_get')->justReturn(false);
         Functions\when('home_url')->justReturn('https://example.com/');
+        Functions\when('wp_cache_set')->justReturn(true);
+
         $this->assertSame('https://example.com/', kmax_page_link_by_template('missing.php'));
+
+        unset($GLOBALS['kmax_test_query_posts']);
     }
 
     // kmax_primary_menu
