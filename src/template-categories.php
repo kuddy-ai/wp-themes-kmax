@@ -1,8 +1,16 @@
 <?php
 /**
  * Template Name: 全部分类
+ *
+ * 全部分类页面模板，显示所有分类的网格卡片。
+ *
+ * @package KMAX
+ * @since 0.2.0
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
  */
-get_header();
+
+get_header(); ?>
 ?>
 <main class="site-content">
 	<div class="wrap">

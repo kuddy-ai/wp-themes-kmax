@@ -1,4 +1,16 @@
-<?php get_header(); ?>
+<?php
+/**
+ * 404 错误页面模板
+ *
+ * 当访问不存在的页面时显示此模板。
+ *
+ * @package KMAX
+ * @since 0.1.0
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
+ */
+
+get_header(); ?>
 <main class="wrap layout">
 	<section class="page-shell">
 		<h1 class="single-title">404</h1>

@@ -1,4 +1,16 @@
-<?php get_header(); ?>
+<?php
+/**
+ * 单页模板
+ *
+ * 用于显示 WordPress 单页内容。
+ *
+ * @package KMAX
+ * @since 0.1.0
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
+ */
+
+get_header(); ?>
 <main class="wrap layout">
 	<section>
 		<?php

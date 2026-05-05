@@ -1,4 +1,15 @@
 <?php
+/**
+ * 文章卡片模板部分
+ *
+ * 用于在文章列表中显示单个文章的卡片预览。
+ *
+ * @package KMAX
+ * @since 0.1.0
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

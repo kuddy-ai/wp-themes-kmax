@@ -1,9 +1,24 @@
 <?php
+/**
+ * 资源加载模块
+ *
+ * 注册和加载主题的 CSS、JavaScript 和外部资源。
+ *
+ * @package KMAX
+ * @since 0.3.3
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * 注册和加载主题的前端资源.
+ *
+ * @since 0.1.0
+ */
 function kmax_assets(): void {
 	wp_enqueue_style( 'kmax-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
 	wp_enqueue_script(
@@ -24,7 +39,7 @@ function kmax_assets(): void {
 	add_filter(
 		'script_loader_tag',
 		static function ( $tag, $handle ) {
-			if ( $handle === 'iconify' ) {
+			if ( 'iconify' === $handle ) {
 				return str_replace(
 					" src='",
 					" integrity='sha384-Ok2uDHnWhbSMsjjXrs20mYHBe3BLztRYQuPMBhyLnjPNH7OqWdv/c8Bmv54yhfKR' crossorigin='anonymous' src='",

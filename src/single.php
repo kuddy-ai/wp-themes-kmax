@@ -1,4 +1,16 @@
-<?php get_header(); ?>
+<?php
+/**
+ * 单篇文章模板
+ *
+ * 显示文章详情、面包屑导航、作者信息、相关文章等。
+ *
+ * @package KMAX
+ * @since 0.1.0
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
+ */
+
+get_header(); ?>
 <main class="wrap layout">
 	<section class="single-main">
 		<?php
@@ -6,22 +18,24 @@
 			the_post();
 			?>
 			<?php
-			$post_id         = get_the_ID();
-			$category        = get_the_category( $post_id )[0] ?? null;
-			$tags            = get_the_tags( $post_id ) ?: array();
+			$current_post_id = get_the_ID();
+			$categories      = get_the_category( $current_post_id );
+			$category        = ! empty( $categories ) ? $categories[0] : null;
+			$tags_result     = get_the_tags( $current_post_id );
+			$post_tags       = false !== $tags_result ? $tags_result : array();
 			$plain_content   = wp_strip_all_tags( get_the_content() );
 			$char_count      = function_exists( 'mb_strlen' ) ? mb_strlen( $plain_content, 'UTF-8' ) : strlen( $plain_content );
 			$reading_minutes = max( 1, (int) ceil( $char_count / 500 ) );
 			$content         = apply_filters( 'the_content', get_the_content() );
 			$content         = preg_replace_callback(
 				'/<h([23])([^>]*)>(.*?)<\/h\1>/is',
-				static function ( $match ) {
-					if ( preg_match( '/\sid=["\'][^"\']+["\']/', $match[2] ) ) {
-						return $match[0];
+				static function ( $heading_match ) {
+					if ( preg_match( '/\sid=["\'][^"\']+["\']/', $heading_match[2] ) ) {
+						return $heading_match[0];
 					}
 
-					$id = sanitize_title( wp_strip_all_tags( $match[3] ) );
-					return '<h' . $match[1] . $match[2] . ' id="' . esc_attr( $id ) . '">' . $match[3] . '</h' . $match[1] . '>';
+					$id = sanitize_title( wp_strip_all_tags( $heading_match[3] ) );
+					return '<h' . $heading_match[1] . $heading_match[2] . ' id="' . esc_attr( $id ) . '">' . $heading_match[3] . '</h' . $heading_match[1] . '>';
 				},
 				$content
 			);
@@ -41,9 +55,9 @@
 					<span><?php echo esc_html( get_the_title() ); ?></span>
 				</nav>
 				<div class="single-meta">
-					<span class="meta-status"><?php echo esc_html( $category ? $category->name : kmax_category_label( $post_id ) ); ?></span>
+					<span class="meta-status"><?php echo esc_html( $category ? $category->name : kmax_category_label( $current_post_id ) ); ?></span>
 					<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>发布 <?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?></span>
-					<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span><?php echo esc_html( kmax_reading_count( $post_id ) ); ?> 阅读</span>
+					<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span><?php echo esc_html( kmax_reading_count( $current_post_id ) ); ?> 阅读</span>
 					<span class="meta-time"><span class="iconify" data-icon="solar:clock-circle-linear" aria-hidden="true"></span>约 <?php echo esc_html( $reading_minutes ); ?> 分钟阅读</span>
 				</div>
 				<h1 class="single-title"><?php the_title(); ?></h1>
@@ -58,9 +72,9 @@
 				</div>
 				<div class="single-footer-meta">
 					<span>标签：</span>
-					<?php if ( ! empty( $tags ) ) : ?>
-						<?php foreach ( $tags as $tag ) : ?>
-							<a href="<?php echo esc_url( get_tag_link( $tag ) ); ?>"><?php echo esc_html( $tag->name ); ?></a>
+					<?php if ( ! empty( $post_tags ) ) : ?>
+						<?php foreach ( $post_tags as $post_tag ) : ?>
+							<a href="<?php echo esc_url( get_tag_link( $post_tag ) ); ?>"><?php echo esc_html( $post_tag->name ); ?></a>
 						<?php endforeach; ?>
 					<?php else : ?>
 						<span>暂无标签</span>
@@ -95,8 +109,8 @@
 		<?php
 		$author_id    = (int) get_the_author_meta( 'ID' );
 		$related_args = array(
-			'post__not_in' => array( get_the_ID() ),
-			'posts_per_page' => 4,
+			'post__not_in'        => array( get_the_ID() ),
+			'posts_per_page'      => 4,
 			'ignore_sticky_posts' => true,
 		);
 		if ( $category ) {
@@ -125,8 +139,8 @@
 			</div>
 			<div class="author-stats">
 				<span><strong><?php echo esc_html( count_user_posts( $author_id ) ); ?></strong>文章</span>
-				<span><strong><?php echo esc_html( kmax_reading_count( $post_id ) ); ?></strong>阅读</span>
-				<span><strong><?php echo esc_html( number_format_i18n( get_comments_number( $post_id ) ) ); ?></strong>评论</span>
+				<span><strong><?php echo esc_html( kmax_reading_count( $current_post_id ) ); ?></strong>阅读</span>
+				<span><strong><?php echo esc_html( number_format_i18n( get_comments_number( $current_post_id ) ) ); ?></strong>评论</span>
 			</div>
 			<a class="author-home-link" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>">查看作者主页</a>
 		</section>
@@ -164,16 +178,16 @@
 				<?php
 				$cloud_tags = get_tags(
 					array(
-						'number' => 12,
+						'number'  => 12,
 						'orderby' => 'count',
-						'order' => 'DESC',
+						'order'   => 'DESC',
 					)
 				);
-				foreach ( $cloud_tags as $tag ) :
+				foreach ( $cloud_tags as $cloud_tag ) :
 					?>
-					<a href="<?php echo esc_url( get_tag_link( $tag ) ); ?>">
-						<?php echo esc_html( $tag->name ); ?>
-						<span><?php echo esc_html( $tag->count ); ?></span>
+					<a href="<?php echo esc_url( get_tag_link( $cloud_tag ) ); ?>">
+						<?php echo esc_html( $cloud_tag->name ); ?>
+						<span><?php echo esc_html( $cloud_tag->count ); ?></span>
 					</a>
 				<?php endforeach; ?>
 			</div>

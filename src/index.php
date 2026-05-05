@@ -1,7 +1,19 @@
-<?php get_header(); ?>
+<?php
+/**
+ * 主页/文章列表模板
+ *
+ * 显示博客首页或最新文章列表。
+ *
+ * @package KMAX
+ * @since 0.1.0
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
+ */
+
+get_header(); ?>
 <main class="wrap layout">
 	<section>
-		<h1 class="section-title"><?php echo is_home() ? '最新文章' : wp_get_document_title(); ?></h1>
+		<h1 class="section-title"><?php echo esc_html( is_home() ? '最新文章' : wp_get_document_title() ); ?></h1>
 		<?php if ( have_posts() ) : ?>
 			<div class="post-list">
 				<?php
@@ -14,7 +26,7 @@
 			<?php
 			the_posts_pagination(
 				array(
-					'mid_size' => 2,
+					'mid_size'  => 2,
 					'prev_text' => '上一页',
 					'next_text' => '下一页',
 				)

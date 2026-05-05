@@ -1,17 +1,25 @@
 <?php
 /**
  * Template Name: 全部文章
+ *
+ * 全部文章页面模板，显示所有文章的索引列表。
+ *
+ * @package KMAX
+ * @since 0.2.0
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
  */
+
 get_header();
 
 $posts_query = new WP_Query(
 	array(
-		'post_type' => 'post',
-		'post_status' => 'publish',
-		'posts_per_page' => -1,
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => -1,
 		'ignore_sticky_posts' => true,
-		'orderby' => 'date',
-		'order' => 'DESC',
+		'orderby'             => 'date',
+		'order'               => 'DESC',
 	)
 );
 ?>

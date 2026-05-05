@@ -1,19 +1,40 @@
 <?php
+/**
+ * 侧边栏模板
+ *
+ * 显示博客统计、热门分类、标签云和最近热文。
+ *
+ * @package KMAX
+ * @since 0.1.0
+ * @author Kuddy
+ * @link https://github.com/kuddy-on
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $categories     = kmax_category_counts();
 $post_count     = (int) ( wp_count_posts()->publish ?? 0 );
-$category_count = wp_count_terms( 'category', array( 'hide_empty' => true ) );
-$tag_count      = wp_count_terms( 'post_tag', array( 'hide_empty' => true ) );
+$category_count = wp_count_terms(
+	array(
+		'taxonomy'   => 'category',
+		'hide_empty' => true,
+	)
+);
+$tag_count      = wp_count_terms(
+	array(
+		'taxonomy'   => 'post_tag',
+		'hide_empty' => true,
+	)
+);
 $category_count = is_wp_error( $category_count ) ? 0 : (int) $category_count;
 $tag_count      = is_wp_error( $tag_count ) ? 0 : (int) $tag_count;
 $popular        = new WP_Query(
 	array(
-		'posts_per_page' => 5,
+		'posts_per_page'      => 5,
 		'ignore_sticky_posts' => true,
-		'orderby' => 'date',
-		'order' => 'DESC',
+		'orderby'             => 'date',
+		'order'               => 'DESC',
 	)
 );
 ?>
@@ -84,13 +105,13 @@ if __name__ == <span class="code-green">"__main__"</span>:
 			<?php
 			$tags = get_tags(
 				array(
-					'number' => 16,
+					'number'  => 16,
 					'orderby' => 'count',
-					'order' => 'DESC',
+					'order'   => 'DESC',
 				)
 			);
-			foreach ( $tags as $tag ) {
-				printf( '<a href="%s">%s</a>', esc_url( get_tag_link( $tag ) ), esc_html( $tag->name ) );
+			foreach ( $tags as $sidebar_tag ) {
+				printf( '<a href="%s">%s</a>', esc_url( get_tag_link( $sidebar_tag ) ), esc_html( $sidebar_tag->name ) );
 			}
 			?>
 		</div>
