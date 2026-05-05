@@ -35,8 +35,12 @@ jobs:
         if: ${{ steps.release.outputs.pr }}
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ fromJson(steps.release.outputs.pr).number }}
-        run: gh pr merge "$PR_NUMBER" --squash --auto
+          PR_OUTPUT: ${{ steps.release.outputs.pr }}
+        run: |
+          pr_number=$(echo "$PR_OUTPUT" | jq -r '.number // empty')
+          if [ -n "$pr_number" ]; then
+            gh pr merge "$pr_number" --squash --auto
+          fi
 
       # 3 打包 src/ 为 zip
       - name: Prepare theme zip
