@@ -12,15 +12,18 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      # 强制所有 JavaScript Actions 使用 Node.js 24
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
     steps:
-      # 1️⃣ 检出仓库，fetch 全部历史
+      # 1 检出仓库，fetch 全部历史
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      # 2️⃣ 运行 release-please 生成或更新 CHANGELOG
+      # 2 运行 release-please 生成或更新 CHANGELOG
       - name: Run release-please
         id: release
         uses: googleapis/release-please-action@v4
@@ -33,15 +36,15 @@ jobs:
           github-graphql-url: https://api.github.com/graphql
           fork: false
           include-component-in-tag: false
-          include-v-in-tag: false
           skip-github-pull-request: true
           skip-github-release: false
           changelog-host: https://github.com
           versioning-strategy: default
+          skip-labeling: false
 
-      # 3️⃣ 打包 src/ 为 zip
+      # 3 打包 src/ 为 zip
       - name: Prepare theme zip
-        if: ${{ steps.release.outputs.release_created }}
+        if: ${{ steps.release.outputs.tag_name }}
         env:
           THEME_SLUG: kmax
           TAG_NAME: ${{ steps.release.outputs.tag_name }}
@@ -57,9 +60,9 @@ jobs:
           cd dist
           zip -r "${THEME_SLUG}-${TAG_NAME}.zip" "${THEME_SLUG}"
 
-      # 4️⃣ 上传 zip 到 GitHub Release
+      # 4 上传 zip 到 GitHub Release
       - name: Upload theme zip to GitHub Release
-        if: ${{ steps.release.outputs.release_created }}
+        if: ${{ steps.release.outputs.tag_name }}
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.release.outputs.tag_name }}
