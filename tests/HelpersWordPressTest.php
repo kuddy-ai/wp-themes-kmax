@@ -118,6 +118,14 @@ class HelpersWordPressTest extends TestCase
 
     // kmax_page_link_by_template
 
+    public function test_page_link_by_template_returns_cached_link(): void
+    {
+        // Cache hit - should return cached value without query.
+        Functions\when('wp_cache_get')->justReturn('https://cached.example.com/articles');
+
+        $this->assertSame('https://cached.example.com/articles', kmax_page_link_by_template('template-articles.php'));
+    }
+
     public function test_page_link_by_template_returns_page_permalink(): void
     {
         // Set up mock posts for WP_Query.
