@@ -88,6 +88,24 @@ class HelpersWordPressTest extends TestCase
         $this->assertSame($expected, kmax_thumb_word(1));
     }
 
+    public function test_thumb_word_returns_empty_when_meta_is_whitespace(): void
+    {
+        Functions\when('get_post_meta')->justReturn('   ');
+        Functions\when('get_the_title')->justReturn('Some Title');
+        Functions\when('get_the_ID')->justReturn(1);
+        // Whitespace keyword is trimmed and treated as empty, falls back to title.
+        $this->assertSame('WEB', kmax_thumb_word(1));
+    }
+
+    public function test_thumb_word_handles_non_string_meta(): void
+    {
+        Functions\when('get_post_meta')->justReturn(null);
+        Functions\when('get_the_title')->justReturn('Some Title');
+        Functions\when('get_the_ID')->justReturn(1);
+        // Non-string meta falls back to title keywords.
+        $this->assertSame('WEB', kmax_thumb_word(1));
+    }
+
     public static function thumbWordProvider(): array
     {
         return [
