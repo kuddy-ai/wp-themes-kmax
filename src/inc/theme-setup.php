@@ -46,7 +46,9 @@ function kmax_random_post_redirect(): void {
 	// Verify nonce for security.
 	if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'kmax_random' ) ) {
 		wp_safe_redirect( home_url( '/' ) );
-		exit;
+		if ( ! defined( 'KMAX_TESTING' ) || ! KMAX_TESTING ) {
+			exit;
+		} return;
 	}
 
 	$random = get_posts(
@@ -62,11 +64,14 @@ function kmax_random_post_redirect(): void {
 
 	if ( ! empty( $random ) ) {
 		wp_safe_redirect( get_permalink( $random[0] ) );
-		exit;
+		if ( ! defined( 'KMAX_TESTING' ) || ! KMAX_TESTING ) {
+			exit;
+		} return;
 	}
 
 	wp_safe_redirect( home_url( '/' ) );
-	exit;
+	if ( ! defined( 'KMAX_TESTING' ) || ! KMAX_TESTING ) {
+		exit; }
 }
 add_action( 'template_redirect', 'kmax_random_post_redirect' );
 
