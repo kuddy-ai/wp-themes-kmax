@@ -323,4 +323,8 @@ function kmax_clear_page_link_cache( int $post_id ): void {
 		wp_cache_delete( 'kmax_page_link_' . sanitize_key( $template ), 'kmax' );
 	}
 }
-add_action( 'save_post_page', 'kmax_clear_page_link_cache' );
+
+// Register hook only in non-testing environment (Brain\Monkey needs Patchwork to run first).
+if ( ! defined( 'KMAX_TESTING' ) || ! KMAX_TESTING ) {
+	add_action( 'save_post_page', 'kmax_clear_page_link_cache' );
+}
