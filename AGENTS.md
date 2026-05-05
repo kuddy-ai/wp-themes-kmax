@@ -70,7 +70,7 @@
 - 发布工作流位于 `.github/workflows/release.yml`。
 - `CHANGELOG.md` 保留在仓库根目录，并应通过 PR 进入 `main`。
 - PR 工作流位于 `.github/workflows/changelog.yml`，用于根据提交记录更新 `CHANGELOG.md`。
-- 发布工作流会读取仓库中的 `CHANGELOG.md`，打包 `themes/kmax/` 为 `kmax-theme.zip`，并创建 GitHub Release。
+- 发布工作流会读取仓库中的 `CHANGELOG.md`，打包 `src/` 为 `kmax-theme.zip`，并创建 GitHub Release。
 - Release 名称只使用版本号。
 - 版本号使用 `major.minor.patch`：
   - breaking change 增加 `major`，并重置 `minor`、`patch`。
@@ -80,7 +80,7 @@
 
 ## 项目内容规范
 
-- WordPress 主题源码位于 `themes/kmax/`。
+- WordPress 主题源码位于 `src/`。
 - 本地开发配置和脚本保留在仓库根目录。
 - 设计稿和项目说明文档保留在 `docs/`。
 - 打包产物如 `dist/*.zip` 不进入版本库。
