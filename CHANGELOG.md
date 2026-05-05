@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.13](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.12...0.3.13) (2026-05-05)
+
+
+### Features
+
+* **ui:** 首页文章卡片使用 iconify 图标显示日期和阅读量 ([#66](https://github.com/kuddy-ai/wp-themes-kmax/issues/66)) ([4ec0116](https://github.com/kuddy-ai/wp-themes-kmax/commit/4ec0116dc6121087e084d07f3062aa6b32ebe5ce))
+
 ## [0.3.12](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.11...0.3.12) (2026-05-05)
 
 
