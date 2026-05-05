@@ -2,7 +2,7 @@
 <ruleset name="KMAX WordPress Coding Standards">
     <description>KMAX theme WordPress coding standards ruleset.</description>
 
-    <file>tests</file>
+    <file>src</file>
 
     <rule ref="WordPress">
         <exclude name="WordPress.Files.FileName"/>
