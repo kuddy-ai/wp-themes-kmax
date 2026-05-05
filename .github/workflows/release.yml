@@ -22,15 +22,38 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Validate release automation token
+        env:
+          RELEASE_PLEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+        run: |
+          if [ -z "$RELEASE_PLEASE_TOKEN" ]; then
+            echo "::error::Please configure RELEASE_PLEASE_TOKEN so release-please PRs and auto-merge events can trigger follow-up workflows."
+            exit 1
+          fi
+
       # 2 运行 release-please 生成或更新 CHANGELOG
       - name: Run release-please
         id: release
         uses: googleapis/release-please-action@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           config-file: .github/release-please.json
           manifest-file: .github/.release-please-manifest.json
           target-branch: main
+
+      - name: Enable auto-merge for release PR
+        if: ${{ steps.release.outputs.pr }}
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          PR_OUTPUT: ${{ steps.release.outputs.pr }}
+        run: |
+          pr_number=$(echo "$PR_OUTPUT" | jq -r '.number // empty')
+          if [ -z "$pr_number" ]; then
+            echo "No release PR number found, skipping auto-merge."
+            exit 0
+          fi
+
+          gh pr merge "$pr_number" --squash --auto
 
       # 3 打包 src/ 为 zip
       - name: Prepare theme zip
