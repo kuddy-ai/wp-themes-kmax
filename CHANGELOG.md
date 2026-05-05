@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.4](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.3...0.3.4) (2026-05-05)
+
+
+### Bug Fixes
+
+* **ci:** 发布 release tag 命名修复 ([838681a](https://github.com/kuddy-ai/wp-themes-kmax/commit/838681aaaf9f3bf781ca35c8d1beeab7d52e740f))
+* **ci:** 发布 release-please 流程修复 ([0b1cb22](https://github.com/kuddy-ai/wp-themes-kmax/commit/0b1cb2216507e6787a6e71dc82267f977179ebb4))
+
+
+### Miscellaneous Chores
+
+* **ci:** release-please 直接创建 release，跳过 PR 流程 ([628c896](https://github.com/kuddy-ai/wp-themes-kmax/commit/628c8966c05bdb3369120a736aa0407ad321d76d))
+* **ci:** 优化 release workflow 条件和 Node.js 环境 ([#31](https://github.com/kuddy-ai/wp-themes-kmax/issues/31)) ([3b17f1c](https://github.com/kuddy-ai/wp-themes-kmax/commit/3b17f1c2dc70da003a1a44d14e4c85466a515588))
+* **ci:** 合并 release workflow 为单 job，改用 softprops/action-gh-release ([5547ddb](https://github.com/kuddy-ai/wp-themes-kmax/commit/5547ddb565afee78cb5b00e4b9b3162315c1e9cb))
+* **repo:** 添加 uv.lock 到版本控制 ([bc68551](https://github.com/kuddy-ai/wp-themes-kmax/commit/bc6855163be70dde9dddeae98169e0fcd5f36016))
+
 ## [0.3.3](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.2...0.3.3) (2026-05-05)
 
 ### Bug Fixes
