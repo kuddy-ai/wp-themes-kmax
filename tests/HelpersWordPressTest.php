@@ -14,6 +14,8 @@ use PHPUnit\Framework\TestCase;
  * @covers kmax_primary_menu
  * @covers kmax_category_counts
  * @covers kmax_page_link_by_template
+ * @covers kmax_render_menu
+ * @covers kmax_clear_page_link_cache
  */
 class HelpersWordPressTest extends TestCase
 {
@@ -169,5 +171,82 @@ class HelpersWordPressTest extends TestCase
         $this->assertSame('primary', $called_with['theme_location']);
         $this->assertFalse($called_with['container']);
         $this->assertSame('', $called_with['menu_class']);
+    }
+
+    // kmax_render_menu
+
+    public function test_render_menu_outputs_message_when_menu_id_empty(): void
+    {
+        Functions\when('esc_attr')->alias('htmlspecialchars');
+
+        $this->expectOutputString('<div class="test-class"><span class="muted">请在 外观 → 自定义 中选择菜单。</span></div>');
+        kmax_render_menu(0, 'test-class');
+    }
+
+    public function test_render_menu_outputs_message_when_menu_not_found(): void
+    {
+        Functions\when('wp_get_nav_menus')->justReturn([]);
+        Functions\when('esc_attr')->alias('htmlspecialchars');
+
+        $this->expectOutputString('<div class="test-class"><span class="muted">所选菜单不存在，请重新选择。</span></div>');
+        kmax_render_menu(999, 'test-class');
+    }
+
+    public function test_render_menu_calls_wp_nav_menu_when_menu_exists(): void
+    {
+        $menu = new \stdClass();
+        $menu->term_id = 5;
+
+        $called = false;
+        Functions\when('wp_get_nav_menus')->justReturn([$menu]);
+        Functions\when('wp_nav_menu')->alias(function ($args) use (&$called) {
+            $called = true;
+            echo 'Menu output';
+        });
+        Functions\when('esc_attr')->alias('htmlspecialchars');
+
+        $this->expectOutputString('Menu output');
+        kmax_render_menu(5, 'test-class');
+        $this->assertTrue($called);
+    }
+
+    // kmax_clear_page_link_cache
+
+    public function test_clear_page_link_cache_skips_non_page_post_type(): void
+    {
+        Functions\when('get_post_type')->justReturn('post');
+
+        kmax_clear_page_link_cache(42);
+        // Early return for non-page - no error means success.
+        $this->assertTrue(true);
+    }
+
+    public function test_clear_page_link_cache_deletes_cache_for_page(): void
+    {
+        Functions\when('get_post_type')->justReturn('page');
+        Functions\when('get_post_meta')->justReturn('template-articles.php');
+
+        $cache_deleted = false;
+        Functions\when('wp_cache_delete')->alias(function ($key, $group) use (&$cache_deleted) {
+            $cache_deleted = true;
+        });
+
+        kmax_clear_page_link_cache(42);
+        $this->assertTrue($cache_deleted);
+    }
+
+    public function test_clear_page_link_cache_skips_when_no_template(): void
+    {
+        Functions\when('get_post_type')->justReturn('page');
+        Functions\when('get_post_meta')->justReturn('');
+
+        $cache_deleted = false;
+        Functions\when('wp_cache_delete')->alias(function () use (&$cache_deleted) {
+            $cache_deleted = true;
+        });
+
+        kmax_clear_page_link_cache(42);
+        // Should not call wp_cache_delete when template is empty.
+        $this->assertFalse($cache_deleted);
     }
 }
