@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.8](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.7...0.3.8) (2026-05-05)
+
+
+### Bug Fixes
+
+* **ci:** 删除 release workflow auto-merge 步骤并添加手动触发 ([#49](https://github.com/kuddy-ai/wp-themes-kmax/issues/49)) ([af65795](https://github.com/kuddy-ai/wp-themes-kmax/commit/af65795a90650b34ea700d1c652838365599ad98)), closes [#48](https://github.com/kuddy-ai/wp-themes-kmax/issues/48)
+
 ## [0.3.7](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.6...0.3.7) (2026-05-05)
 
 
