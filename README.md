@@ -12,7 +12,9 @@
 K-MAX 是一款深色 WordPress 技术博客主题，提供两种可切换的视觉风格：
 
 - 极客绿（Geek Green）
-- 霓虹紫（Neon Purple）
+- 霅虹紫（Neon Purple）
+
+**👉 [在线 Demo 预览](https://kuddy-ai.github.io/wp-themes-kmax/)**
 
 视觉风格由 WordPress 自定义器控制：
 
@@ -21,9 +23,8 @@ K-MAX 是一款深色 WordPress 技术博客主题，提供两种可切换的视
 ## 项目结构
 
 - `src/` — WordPress 主题源码
-- `docs/` — 用户文档、安装说明、配置说明与设计资料
-- `docs/design/` — 视觉参考、设计规范与页面方案
-- `docs/screenshots/` — 主题截图与效果图
+- `assets/design/` — 设计稿和视觉参考
+- `demo/` — GitHub Pages 静态 Demo 展示
 - `dev/` — 本地开发环境、开发脚本与开发笔记
 - `dev/docker-compose.yml` — 本地 WordPress 开发环境
 - `dev/scripts/` — 本地开发辅助脚本
