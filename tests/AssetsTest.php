@@ -12,6 +12,7 @@ use PHPUnit\Framework\TestCase;
  * This test exercises the function but doesn't test the filter callback.
  *
  * @covers kmax_assets
+ * @covers kmax_preload_resources
  */
 class AssetsTest extends TestCase
 {
@@ -126,5 +127,27 @@ class AssetsTest extends TestCase
         $this->assertSame('https://code.iconify.design/3/3.1.1/iconify.min.js', $iconify_args['src']);
         $this->assertSame('3.1.1', $iconify_args['version']);
         $this->assertTrue($iconify_args['footer']);
+    }
+
+    // kmax_preload_resources
+
+    public function test_preload_resources_outputs_preconnect_link(): void
+    {
+        ob_start();
+        kmax_preload_resources();
+        $output = ob_get_clean();
+
+        $this->assertStringContainsString('rel="preconnect"', $output);
+        $this->assertStringContainsString('https://code.iconify.design', $output);
+    }
+
+    public function test_preload_resources_outputs_dns_prefetch_link(): void
+    {
+        ob_start();
+        kmax_preload_resources();
+        $output = ob_get_clean();
+
+        $this->assertStringContainsString('rel="dns-prefetch"', $output);
+        $this->assertStringContainsString('https://code.iconify.design', $output);
     }
 }

@@ -14,6 +14,7 @@ use PHPUnit\Framework\TestCase;
  * @covers kmax_get_brand_description
  * @covers kmax_get_sidebar_bio
  * @covers kmax_get_icp_number
+ * @covers kmax_get_visit_count
  */
 class HelpersTest extends TestCase
 {
@@ -179,5 +180,19 @@ class HelpersTest extends TestCase
         Functions\when('get_theme_mod')->justReturn('');
         Functions\when('get_option')->justReturn('');
         $this->assertSame('', kmax_get_icp_number());
+    }
+
+    // kmax_get_visit_count
+
+    public function test_get_visit_count_returns_custom_value(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('12800');
+        $this->assertSame('12800', kmax_get_visit_count());
+    }
+
+    public function test_get_visit_count_returns_empty_string_when_unset(): void
+    {
+        Functions\when('get_theme_mod')->justReturn('');
+        $this->assertSame('', kmax_get_visit_count());
     }
 }
