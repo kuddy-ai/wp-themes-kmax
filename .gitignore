@@ -9,7 +9,6 @@
 vendor/
 .phpunit.cache/
 coverage/
-composer.lock
 
 # Python / uv
 .venv/
