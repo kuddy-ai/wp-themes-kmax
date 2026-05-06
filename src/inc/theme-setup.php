@@ -30,6 +30,10 @@ function kmax_setup(): void {
 			'primary' => __( 'Primary Navigation', 'kmax' ),
 		)
 	);
+
+	// 注册自定义图片尺寸.
+	add_image_size( 'kmax-card', 400, 300, true );
+	add_image_size( 'kmax-sidebar', 150, 150, true );
 }
 add_action( 'after_setup_theme', 'kmax_setup' );
 
