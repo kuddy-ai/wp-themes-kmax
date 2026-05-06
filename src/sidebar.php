@@ -3,6 +3,7 @@
  * 侧边栏模板
  *
  * 显示博客统计、热门分类、标签云和最近热文。
+ * 支持 Widget 区域，用户可在后台自定义。
  *
  * @package KMAX
  * @since 0.1.0
@@ -13,6 +14,18 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+// 如果用户添加了 Widget，则显示 Widget 区域.
+if ( is_active_sidebar( 'sidebar-1' ) ) :
+	?>
+<aside class="sidebar">
+	<?php dynamic_sidebar( 'sidebar-1' ); ?>
+</aside>
+	<?php
+	return;
+endif;
+
+// 否则显示默认硬编码内容.
 $categories     = kmax_category_counts();
 $post_count     = (int) ( wp_count_posts()->publish ?? 0 );
 $category_count = kmax_safe_term_count( 'category' );
