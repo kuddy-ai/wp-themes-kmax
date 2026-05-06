@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.17](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.16...0.3.17) (2026-05-06)
+
+
+### Features
+
+* **issue-69:** 移除文章详情页封面图显示 ([#82](https://github.com/kuddy-ai/wp-themes-kmax/issues/82)) ([9e77a9c](https://github.com/kuddy-ai/wp-themes-kmax/commit/9e77a9c2bd82c30eef265607bc57a7ae2772ada5))
+
 ## [0.3.16](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.15...0.3.16) (2026-05-06)
 
 
