@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-blue.svg)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-8.0%2B-purple.svg)](https://www.php.net/)
-[![Latest Release](https://img.shields.io/github/v/release/kuddy-ai/wp-themes-kmax?include_prereleases)](https://github.com/kuddy-ai/wp-themes-kmax/releases)
+[![Latest Release](https://img.shields.io/github/release/kuddy-ai/wp-themes-kmax?include_prereleases)](https://github.com/kuddy-ai/wp-themes-kmax/releases)
 
 # K-MAX WordPress 主题
 
