@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.21](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.20...0.3.21) (2026-05-06)
+
+
+### Bug Fixes
+
+* **issue-87:** 修复侧边栏硬编码访问量 ([#100](https://github.com/kuddy-ai/wp-themes-kmax/issues/100)) ([b969ea5](https://github.com/kuddy-ai/wp-themes-kmax/commit/b969ea5882e718063f09129e39a7f6bb7bc6d46d))
+
 ## [0.3.20](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.19...0.3.20) (2026-05-06)
 
 
