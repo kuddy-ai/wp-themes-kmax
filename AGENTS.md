@@ -118,6 +118,69 @@
 - Repository Rules 要求：所有改动必须通过 PR，禁止直接推送 main
 - 开发完成后必须回到 main 目录并同步最新代码
 
+## Worktree 测试覆盖度开发流程
+
+用于并行开发多个测试覆盖分支，每个分支独立处理未覆盖的代码行。
+
+### 流程概述
+
+```
+main → worktree checkout → 分析覆盖率 → 创建独立分支 → 开发测试 → PR → 合并回 main
+```
+
+### 具体步骤
+
+1. **创建 worktree**
+   ```bash
+   # 从 main 分支创建新的 worktree
+   git worktree add .claude/worktrees/coverage-<issue-id> main
+   ```
+
+2. **分析覆盖率**
+   ```bash
+   # 运行覆盖率测试，生成报告
+   docker compose -f dev/docker-compose.yml run --rm -T tools bash -c "cd /app && vendor/bin/phpunit --coverage-html coverage/"
+   
+   # 查看未覆盖的行
+   # 打开 coverage/index.html 或查看覆盖率输出
+   ```
+
+3. **创建独立分支**
+   ```bash
+   # 在 worktree 目录中创建新分支
+   cd .claude/worktrees/coverage-<issue-id>
+   git checkout -b test/issue-<N>-<desc>
+   ```
+
+4. **开发测试代码**
+   - 针对未覆盖的代码行编写测试
+   - 分支命名：`test/issue-N-desc`（N 为 Issue 编号）
+   - 每个 worktree/分支只处理一个覆盖区域
+
+5. **提交并创建 PR**
+   ```bash
+   git add .
+   git commit -m "test(scope): 为 <模块名> 添加测试覆盖"
+   git push origin test/issue-<N>-<desc>
+   gh pr create --title "test(issue-N): <描述>" --body "..."
+   ```
+
+6. **合并后清理**
+   ```bash
+   # PR 合并后，清理 worktree
+   git worktree remove .claude/worktrees/coverage-<issue-id>
+   # 删除本地分支
+   git branch -d test/issue-<N>-<desc>
+   ```
+
+### 开发规范
+
+- **分支命名**：`test/issue-N-desc`（测试覆盖分支）
+- **Worktree 目录**：`.claude/worktrees/`（已在 `.gitignore` 中排除）
+- **单分支单任务**：每个 worktree/分支只处理一个覆盖区域，避免冲突
+- **基准分支**：所有测试覆盖分支基于 `main` 创建
+- **合并目标**：直接合并到 `main`（快速发布）
+
 ## 发布规范
 
 - PR 合并进入 `main` 后，由 GitHub Actions 自动发布。
@@ -134,7 +197,7 @@
 
 - WordPress 主题源码位于 `src/`。
 - 本地开发配置和脚本保留在仓库根目录。
-- 设计稿和项目说明文档保留在 `docs/`。
+- 设计稿保留在 `assets/design/`。
 - 打包产物如 `dist/*.zip` 不进入版本库。
 - Node.js 依赖使用 **pnpm** 管理，禁止使用 npm 或 yarn。
 - PHP 代码必须符合 `phpcs.xml` 中定义的 WordPress 编码规范。

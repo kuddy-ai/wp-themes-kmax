@@ -12,7 +12,7 @@ KMAX 是一款深色技术博客 WordPress 主题，采用霓虹青/紫色配色
 |------|------|
 | 主题源码 | `src/` |
 | 构建产物 | `dist/kmax-theme.zip` |
-| 文档 | `docs/` |
+| 设计稿 | `assets/design/` |
 | 本地开发环境 | `dev/docker-compose.yml` |
 | 发布工作流 | `.github/workflows/release.yml` |
 | release-please 配置 | `.github/release-please.json` |
