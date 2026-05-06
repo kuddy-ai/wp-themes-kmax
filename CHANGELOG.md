@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.28](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.27...0.3.28) (2026-05-06)
+
+
+### Documentation
+
+* 添加 Worktree 开发规范到 CLAUDE.md 和 AGENTS.md ([#118](https://github.com/kuddy-ai/wp-themes-kmax/issues/118)) ([366ca05](https://github.com/kuddy-ai/wp-themes-kmax/commit/366ca0546fd33cd9242f35949ed1cff10ce6b949))
+
 ## [0.3.27](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.26...0.3.27) (2026-05-06)
 
 
