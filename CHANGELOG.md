@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.29](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.28...0.3.29) (2026-05-06)
+
+
+### Features
+
+* **issue-122:** 禁用 Codecov PR 评论通知 ([#123](https://github.com/kuddy-ai/wp-themes-kmax/issues/123)) ([4267bdb](https://github.com/kuddy-ai/wp-themes-kmax/commit/4267bdb66a4ec9dda715f0dab4e98d0ff4bf26fc))
+
 ## [0.3.28](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.27...0.3.28) (2026-05-06)
 
 
