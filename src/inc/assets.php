@@ -53,3 +53,15 @@ function kmax_assets(): void {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'kmax_assets' );
+
+/**
+ * 添加资源预加载提示.
+ *
+ * @since 0.3.20
+ */
+function kmax_preload_resources(): void {
+	// Iconify CDN preconnect.
+	echo '<link rel="preconnect" href="https://code.iconify.design">';
+	echo '<link rel="dns-prefetch" href="https://code.iconify.design">';
+}
+add_action( 'wp_head', 'kmax_preload_resources', 1 );
