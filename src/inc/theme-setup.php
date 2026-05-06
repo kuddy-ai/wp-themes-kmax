@@ -199,3 +199,47 @@ function kmax_auto_setup_archive_pages(): void {
 	set_theme_mod( 'nav_menu_locations', $locations );
 }
 add_action( 'after_switch_theme', 'kmax_auto_setup_archive_pages' );
+
+/**
+ * 注册 Widget 区域.
+ *
+ * @since 0.3.18
+ */
+function kmax_widgets_init(): void {
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'Sidebar', 'kmax' ),
+			'id'            => 'sidebar-1',
+			'description'   => esc_html__( 'Add widgets here to appear in your sidebar.', 'kmax' ),
+			'before_widget' => '<section class="widget-card widget-pad">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h3 class="widget-title">',
+			'after_title'   => '</h3>',
+		)
+	);
+
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'Footer Navigation', 'kmax' ),
+			'id'            => 'footer-nav',
+			'description'   => esc_html__( 'Add navigation links for the footer.', 'kmax' ),
+			'before_widget' => '<div class="footer-links">',
+			'after_widget'  => '</div>',
+			'before_title'  => '<h3 class="footer-title">',
+			'after_title'   => '</h3>',
+		)
+	);
+
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'Footer Links', 'kmax' ),
+			'id'            => 'footer-links',
+			'description'   => esc_html__( 'Add友情链接 for the footer.', 'kmax' ),
+			'before_widget' => '<div class="footer-links">',
+			'after_widget'  => '</div>',
+			'before_title'  => '<h3 class="footer-title">',
+			'after_title'   => '</h3>',
+		)
+	);
+}
+add_action( 'widgets_init', 'kmax_widgets_init' );
