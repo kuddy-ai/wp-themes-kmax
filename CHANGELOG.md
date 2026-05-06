@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.37](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.36...0.3.37) (2026-05-06)
+
+
+### Bug Fixes
+
+* **issue-154:** 修改 Release Badge 为不带 v 前缀的版本号 ([#155](https://github.com/kuddy-ai/wp-themes-kmax/issues/155)) ([48e47e5](https://github.com/kuddy-ai/wp-themes-kmax/commit/48e47e5f5d30fa3b73c35354da4ffbc8affcc9c8))
+
 ## [0.3.36](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.35...0.3.36) (2026-05-06)
 
 
