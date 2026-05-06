@@ -87,7 +87,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div>
 	<div class="wrap copyright">
-		© <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?><?php esc_html_e( '版权所有.', 'kmax' ); ?><
+		© <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?><?php esc_html_e( '版权所有.', 'kmax' ); ?>
 		<?php
 		$icp = kmax_get_icp_number();
 		if ( ! empty( $icp ) ) {
