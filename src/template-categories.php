@@ -11,7 +11,6 @@
  */
 
 get_header(); ?>
-?>
 <main id="main-content" class="site-content">
 	<div class="wrap">
 		<div class="archive-page">
