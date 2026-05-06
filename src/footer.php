@@ -27,23 +27,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php kmax_render_social_links(); ?>
 		</div>
 		<div>
-			<h3 class="footer-title">导航</h3>
+			<h3 class="footer-title"><?php esc_html_e( '导航', 'kmax' ); ?></h3>
 			<?php kmax_render_menu( (int) get_theme_mod( 'footer_menu', 0 ), 'footer-links' ); ?>
 		</div>
 		<div>
-			<h3 class="footer-title">友情链接</h3>
+			<h3 class="footer-title"><?php esc_html_e( '友情链接', 'kmax' ); ?></h3>
 			<?php kmax_render_menu( (int) get_theme_mod( 'links_menu', 0 ), 'footer-links' ); ?>
 		</div>
 		<div>
 			<h3 class="footer-title"><?php echo esc_html( kmax_get_brand_name() ); ?> 终端</h3>
 			<div class="terminal-widgets">
 				<div class="terminal-random">
-					<div class="term-label">今日命令</div>
+					<div class="term-label"><?php esc_html_e( '今日命令', 'kmax' ); ?></div>
 					<div class="term-content" id="term-random-cmd">
 						<code class="term-prompt">$ journalctl -xe</code>
 						<p class="term-desc">当服务挂掉时，先问问日志怎么说。</p>
 					</div>
-					<button type="button" class="term-swap" onclick="swapRandomCommand()">[ 换一条 ]</button>
+					<button type="button" class="term-swap" onclick="swapRandomCommand()"><?php esc_html_e( '[ 换一条 ]', 'kmax' ); ?></button>
 				</div>
 				<div class="terminal-status">
 					<div class="term-label"><?php echo esc_html( kmax_get_brand_name() ); ?> NODE</div>
@@ -73,21 +73,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</div>
 				</div>
 				<div class="terminal-egg">
-					<div class="term-label">终端</div>
+					<div class="term-label"><?php esc_html_e( '终端', 'kmax' ); ?></div>
 					<div class="term-output" id="term-output">
 						<div class="term-line"><span class="term-cyan"><?php echo esc_html( kmax_get_brand_name() ); ?> Terminal</span></div>
 						<div class="term-line term-muted">type <span class="term-cyan">help</span> 开始摸鱼</div>
 					</div>
 					<form class="term-input-row" onsubmit="return handleTerminal(event)">
 						<span class="term-prompt-sign">&gt;</span>
-						<input type="text" id="term-input" placeholder="输入命令..." autocomplete="off" spellcheck="false">
+						<input type="text" id="term-input" placeholder="<?php esc_attr_e( '输入命令...', 'kmax' ); ?>" autocomplete="off" spellcheck="false">
 					</form>
 				</div>
 			</div>
 		</div>
 	</div>
 	<div class="wrap copyright">
-		© <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. 版权所有.
+		© <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?><?php esc_html_e( '版权所有.', 'kmax' ); ?><
 		<?php
 		$icp = kmax_get_icp_number();
 		if ( ! empty( $icp ) ) {

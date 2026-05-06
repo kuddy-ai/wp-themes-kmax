@@ -36,26 +36,26 @@ $popular        = new WP_Query(
 		<div class="stats">
 			<a class="stat" href="<?php echo esc_url( kmax_page_link_by_template( 'template-articles.php', home_url( '/' ) ) ); ?>">
 				<span class="stat-icon iconify" data-icon="solar:document-text-linear" aria-hidden="true"></span>
-				<strong><?php echo esc_html( $post_count ); ?></strong><span>文章</span>
+				<strong><?php echo esc_html( $post_count ); ?></strong><span><?php esc_html_e( '文章', 'kmax' ); ?></span>
 			</a>
 			<a class="stat" href="<?php echo esc_url( kmax_page_link_by_template( 'template-categories.php', home_url( '/' ) ) ); ?>">
 				<span class="stat-icon iconify" data-icon="solar:folder-with-files-linear" aria-hidden="true"></span>
-				<strong><?php echo esc_html( $category_count ); ?></strong><span>分类</span>
+				<strong><?php echo esc_html( $category_count ); ?></strong><span><?php esc_html_e( '分类', 'kmax' ); ?></span>
 			</a>
 			<a class="stat" href="<?php echo esc_url( kmax_page_link_by_template( 'template-tags.php', home_url( '/' ) ) ); ?>">
 				<span class="stat-icon iconify" data-icon="solar:tag-linear" aria-hidden="true"></span>
-				<strong><?php echo esc_html( $tag_count ); ?></strong><span>标签</span>
+				<strong><?php echo esc_html( $tag_count ); ?></strong><span><?php esc_html_e( '标签', 'kmax' ); ?></span>
 			</a>
 			<div class="stat">
 				<span class="stat-icon iconify" data-icon="solar:chart-square-linear" aria-hidden="true"></span>
-				<strong>32.6k</strong><span>访问</span>
+				<strong>32.6k</strong><span><?php esc_html_e( '访问', 'kmax' ); ?></span>
 			</div>
 		</div>
 		<?php kmax_render_social_links(); ?>
 	</section>
 
 	<section class="widget-card widget-pad">
-		<h3 class="widget-title">代码片段</h3>
+		<h3 class="widget-title"><?php esc_html_e( '代码片段', 'kmax' ); ?></h3>
 		<div class="code-box">
 			<div class="code-head">
 				<span class="dot red"></span>
@@ -73,7 +73,7 @@ if __name__ == <span class="code-green">"__main__"</span>:
 	</section>
 
 	<section class="widget-card widget-pad">
-		<h3 class="widget-title">热门分类</h3>
+		<h3 class="widget-title"><?php esc_html_e( '热门分类', 'kmax' ); ?></h3>
 		<ul class="cat-list">
 			<?php foreach ( $categories as $category ) : ?>
 				<li class="tone-<?php echo esc_attr( kmax_category_tone( $category->name ) ); ?>">
@@ -88,7 +88,7 @@ if __name__ == <span class="code-green">"__main__"</span>:
 	</section>
 
 	<section class="widget-card widget-pad">
-		<h3 class="widget-title">热门标签</h3>
+		<h3 class="widget-title"><?php esc_html_e( '热门标签', 'kmax' ); ?></h3>
 		<div class="tags">
 			<?php
 			$tags = get_tags(
@@ -106,7 +106,7 @@ if __name__ == <span class="code-green">"__main__"</span>:
 	</section>
 
 	<section class="widget-card widget-pad">
-		<h3 class="widget-title">最近热文</h3>
+		<h3 class="widget-title"><?php esc_html_e( '最近热文', 'kmax' ); ?></h3>
 		<ol class="rank-list">
 			<?php
 			$i = 1;
@@ -118,7 +118,7 @@ if __name__ == <span class="code-green">"__main__"</span>:
 						<span class="rank-num"><?php echo esc_html( $i++ ); ?></span>
 						<span class="rank-copy">
 							<span class="rank-title"><?php the_title(); ?></span>
-							<span class="rank-meta"><?php echo esc_html( kmax_reading_count() ); ?> 阅读</span>
+							<span class="rank-meta"><?php echo esc_html( kmax_reading_count() ); ?><?php esc_html_e( '阅读', 'kmax' ); ?></span>
 						</span>
 					</a>
 				</li>

@@ -32,10 +32,10 @@ get_header(); ?>
 			$next_post       = get_next_post();
 			?>
 			<article <?php post_class( 'single-shell' ); ?>>
-				<nav class="single-breadcrumb" aria-label="当前位置">
-					<a href="<?php echo esc_url( home_url( '/' ) ); ?>">首页</a>
+				<nav class="single-breadcrumb" aria-label="<?php esc_attr_e( '当前位置', 'kmax' ); ?>">
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( '首页', 'kmax' ); ?></a>
 					<span>></span>
-					<span>文章</span>
+					<span><?php esc_html_e( '文章', 'kmax' ); ?></span>
 					<?php if ( $category ) : ?>
 						<span>></span>
 						<a href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category->name ); ?></a>
@@ -45,9 +45,9 @@ get_header(); ?>
 				</nav>
 				<div class="single-meta">
 					<span class="meta-status"><?php echo esc_html( $category ? $category->name : kmax_category_label( $current_post_id ) ); ?></span>
-					<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>发布 <?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?></span>
-					<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span><?php echo esc_html( kmax_reading_count( $current_post_id ) ); ?> 阅读</span>
-					<span class="meta-time"><span class="iconify" data-icon="solar:clock-circle-linear" aria-hidden="true"></span>约 <?php echo esc_html( $reading_minutes ); ?> 分钟阅读</span>
+					<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span><?php esc_html_e( '发布', 'kmax' ); ?> <?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?></span>
+					<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span><?php echo esc_html( kmax_reading_count( $current_post_id ) ); ?><?php esc_html_e( '阅读', 'kmax' ); ?></span>
+					<span class="meta-time"><span class="iconify" data-icon="solar:clock-circle-linear" aria-hidden="true"></span><?php esc_html_e( '约', 'kmax' ); ?> <?php echo esc_html( $reading_minutes ); ?><?php esc_html_e( '分钟阅读', 'kmax' ); ?></span>
 				</div>
 				<h1 class="single-title"><?php the_title(); ?></h1>
 				<?php if ( has_excerpt() ) : ?>
@@ -57,28 +57,28 @@ get_header(); ?>
 					<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 				<div class="single-footer-meta">
-					<span>标签：</span>
+					<span><?php esc_html_e( '标签：', 'kmax' ); ?></span>
 					<?php if ( ! empty( $post_tags ) ) : ?>
 						<?php foreach ( $post_tags as $post_tag ) : ?>
 							<a href="<?php echo esc_url( get_tag_link( $post_tag ) ); ?>"><?php echo esc_html( $post_tag->name ); ?></a>
 						<?php endforeach; ?>
 					<?php else : ?>
-						<span>暂无标签</span>
+						<span><?php esc_html_e( '暂无标签', 'kmax' ); ?></span>
 					<?php endif; ?>
 				</div>
 				<?php wp_link_pages(); ?>
 			</article>
 			<?php if ( $previous_post || $next_post ) : ?>
-				<nav class="single-post-nav" aria-label="文章导航">
+				<nav class="single-post-nav" aria-label="<?php esc_attr_e( '文章导航', 'kmax' ); ?>">
 					<?php if ( $previous_post ) : ?>
 						<a class="single-post-nav-card" href="<?php echo esc_url( get_permalink( $previous_post ) ); ?>">
-							<span>上一篇</span>
+							<span><?php esc_html_e( '上一篇', 'kmax' ); ?></span>
 							<strong><?php echo esc_html( get_the_title( $previous_post ) ); ?></strong>
 						</a>
 					<?php endif; ?>
 					<?php if ( $next_post ) : ?>
 						<a class="single-post-nav-card is-next" href="<?php echo esc_url( get_permalink( $next_post ) ); ?>">
-							<span>下一篇</span>
+							<span><?php esc_html_e( '下一篇', 'kmax' ); ?></span>
 							<strong><?php echo esc_html( get_the_title( $next_post ) ); ?></strong>
 						</a>
 					<?php endif; ?>
@@ -105,17 +105,17 @@ get_header(); ?>
 		$related_posts = new WP_Query( $related_args );
 		?>
 		<section class="single-side-card article-facts">
-			<h3>文章信息</h3>
+			<h3><?php esc_html_e( '文章信息', 'kmax' ); ?></h3>
 			<dl>
-				<div><dt>发布于</dt><dd><?php echo esc_html( get_the_date( 'Y-m-d H:i' ) ); ?></dd></div>
-				<div><dt>最后更新</dt><dd><?php echo esc_html( get_the_modified_date( 'Y-m-d H:i' ) ); ?></dd></div>
-				<div><dt>字数统计</dt><dd>约 <?php echo esc_html( number_format_i18n( $char_count ) ); ?> 字</dd></div>
-				<div><dt>阅读时长</dt><dd><?php echo esc_html( $reading_minutes ); ?> 分钟</dd></div>
-				<div><dt>分类</dt><dd><?php echo esc_html( $category ? $category->name : kmax_category_label() ); ?></dd></div>
+				<div><dt><?php esc_html_e( '发布于', 'kmax' ); ?></dt><dd><?php echo esc_html( get_the_date( 'Y-m-d H:i' ) ); ?></dd></div>
+				<div><dt><?php esc_html_e( '最后更新', 'kmax' ); ?></dt><dd><?php echo esc_html( get_the_modified_date( 'Y-m-d H:i' ) ); ?></dd></div>
+				<div><dt><?php esc_html_e( '字数统计', 'kmax' ); ?></dt><dd><?php esc_html_e( '约', 'kmax' ); ?> <?php echo esc_html( number_format_i18n( $char_count ) ); ?><?php esc_html_e( '字', 'kmax' ); ?></dd></div>
+				<div><dt><?php esc_html_e( '阅读时长', 'kmax' ); ?></dt><dd><?php echo esc_html( $reading_minutes ); ?><?php esc_html_e( '分钟', 'kmax' ); ?></dd></div>
+				<div><dt><?php esc_html_e( '分类', 'kmax' ); ?></dt><dd><?php echo esc_html( $category ? $category->name : kmax_category_label() ); ?></dd></div>
 			</dl>
 		</section>
 		<section class="single-side-card author-card">
-			<h3>作者</h3>
+			<h3><?php esc_html_e( '作者', 'kmax' ); ?></h3>
 			<div class="author-card-head">
 				<?php echo get_avatar( $author_id, 64 ); ?>
 				<div>
@@ -124,15 +124,15 @@ get_header(); ?>
 				</div>
 			</div>
 			<div class="author-stats">
-				<span><strong><?php echo esc_html( count_user_posts( $author_id ) ); ?></strong>文章</span>
+				<span><strong><?php echo esc_html( count_user_posts( $author_id ) ); ?></strong><?php esc_html_e( '文章', 'kmax' ); ?></span>
 				<span><strong><?php echo esc_html( kmax_reading_count( $current_post_id ) ); ?></strong>阅读</span>
-				<span><strong><?php echo esc_html( number_format_i18n( get_comments_number( $current_post_id ) ) ); ?></strong>评论</span>
+				<span><strong><?php echo esc_html( number_format_i18n( get_comments_number( $current_post_id ) ) ); ?></strong><?php esc_html_e( '评论', 'kmax' ); ?></span>
 			</div>
-			<a class="author-home-link" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>">查看作者主页</a>
+			<a class="author-home-link" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>"><?php esc_html_e( '查看作者主页', 'kmax' ); ?></a>
 		</section>
 		<?php if ( $related_posts->have_posts() ) : ?>
 			<section class="single-side-card related-card">
-				<h3>相关文章</h3>
+				<h3><?php esc_html_e( '相关文章', 'kmax' ); ?></h3>
 				<div class="related-list">
 					<?php
 					while ( $related_posts->have_posts() ) :
@@ -148,7 +148,7 @@ get_header(); ?>
 							</span>
 							<span>
 								<strong><?php echo esc_html( get_the_title() ); ?></strong>
-								<small><?php echo esc_html( kmax_reading_count( get_the_ID() ) ); ?> 阅读</small>
+								<small><?php echo esc_html( kmax_reading_count( get_the_ID() ) ); ?><?php esc_html_e( '阅读', 'kmax' ); ?></small>
 							</span>
 						</a>
 						<?php
@@ -159,7 +159,7 @@ get_header(); ?>
 			</section>
 		<?php endif; ?>
 		<section class="single-side-card tag-cloud-card">
-			<h3>标签云</h3>
+			<h3><?php esc_html_e( '标签云', 'kmax' ); ?></h3>
 			<div class="single-tag-cloud">
 				<?php
 				$cloud_tags = get_tags(
