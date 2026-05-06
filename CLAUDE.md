@@ -150,6 +150,57 @@ src/
 - 版本规则：breaking → major++, feat → minor++ (重置 patch), fix → patch++
 - PR 合并到 `main` 后自动触发 release workflow：生成 CHANGELOG → 打包 zip → 创建 GitHub Release
 
+## Worktree 开发规范
+
+使用 Git Worktree 进行隔离开发，确保每个功能分支在独立环境中开发：
+
+**开发流程：**
+
+1. **创建 Worktree**
+   ```
+   EnterWorktree → 自动创建隔离环境和新分支
+   分支命名：worktree-feat+issue-N-desc
+   工作目录：.claude/worktrees/xxx/
+   ```
+
+2. **在 Worktree 中开发**
+   - 工作目录自动切换到隔离环境
+   - 所有代码修改、提交都在 Worktree 中进行
+   - 使用 `--no-verify` 跳过 pre-commit hook（PHPCS 在主环境运行）
+
+3. **提交并推送**
+   ```
+   git add -A
+   git commit -m "feat(issue-N): 描述" --no-verify
+   git push -u origin worktree-feat+issue-N-desc
+   ```
+
+4. **创建 PR**
+   ```
+   gh pr create --title "feat(issue-N): 描述" --body "..."
+   ```
+
+5. **退出 Worktree**
+   ```
+   ExitWorktree → 回到主目录（action: "keep" 或 "remove"）
+   ```
+
+6. **合并 PR**
+   ```
+   gh pr merge --squash --delete-branch
+   ```
+
+7. **同步 Main**
+   ```
+   git checkout main && git pull → 获取最新代码
+   ```
+
+**注意事项：**
+- 合并 PR 后远程分支自动删除
+- 本地 worktree 目录需手动清理（ExitWorktree 时使用 `action: "remove"`）
+- 禁止直接推送 main 分支（Repository Rules 要求必须通过 PR）
+- 每次开发新功能都创建新的 worktree，保持环境隔离
+
 ## 开发注意事项
 
 - **⚠️ 绝对禁止直接推送或改写 `main` 分支** — 任何改动必须通过 PR 合并
