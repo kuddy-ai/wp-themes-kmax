@@ -148,3 +148,37 @@ function kmax_safe_term_count( string $taxonomy ): int {
 	);
 	return is_wp_error( $count ) ? 0 : (int) $count;
 }
+
+/**
+ * 自定义密码保护文章的输入表单。
+ *
+ * @since 0.3.24
+ *
+ * @return string 密码表单 HTML.
+ */
+function kmax_password_form(): string {
+	$label = 'pwbox-' . get_the_ID();
+	return sprintf(
+		'<form class="post-password-form" action="%s" method="post">
+			<div class="password-form-icon">
+				<span class="iconify" data-icon="solar:lock-keyhole-linear" aria-hidden="true"></span>
+			</div>
+			<p class="password-form-title">%s</p>
+			<p class="password-form-desc">%s</p>
+			<div class="password-form-input-group">
+				<label for="%s" class="screen-reader-text">%s</label>
+				<input type="password" name="post_password" id="%s" placeholder="%s" required>
+				<button type="submit" class="password-form-submit">%s</button>
+			</div>
+		</form>',
+		esc_url( site_url( 'wp-login.php?action=postpass', 'login_post' ) ),
+		esc_html__( '此文章已加密', 'kmax' ),
+		esc_html__( '请输入密码以查看内容', 'kmax' ),
+		esc_attr( $label ),
+		esc_html__( '密码', 'kmax' ),
+		esc_attr( $label ),
+		esc_attr__( '输入密码', 'kmax' ),
+		esc_html__( '确认', 'kmax' )
+	);
+}
+add_filter( 'the_password_form', 'kmax_password_form' );
