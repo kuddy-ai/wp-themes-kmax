@@ -55,31 +55,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<div class="htop-row">
 							<span class="htop-col htop-name">Uptime</span>
 							<span class="htop-col htop-val">
-								<?php
-								$first_post_date = wp_cache_get( 'kmax_first_post_date', 'kmax' );
-
-								if ( false === $first_post_date ) {
-									$first_post = get_posts(
-										array(
-											'post_type'   => 'post',
-											'post_status' => 'publish',
-											'posts_per_page' => 1,
-											'orderby'     => 'date',
-											'order'       => 'ASC',
-											'fields'      => 'post_date',
-										)
-									);
-
-									$first_post_date = ! empty( $first_post ) ? $first_post[0]->post_date : null;
-									wp_cache_set( 'kmax_first_post_date', $first_post_date, 'kmax', DAY_IN_SECONDS );
-								}
-
-								if ( $first_post_date ) {
-									echo esc_html( (string) ceil( ( time() - strtotime( $first_post_date ) ) / 86400 ) );
-								} else {
-									echo '???';
-								}
-								?>
+								<?php echo esc_html( kmax_get_site_uptime_days() ); ?>
 							d</span>
 						</div>
 						<div class="htop-row">

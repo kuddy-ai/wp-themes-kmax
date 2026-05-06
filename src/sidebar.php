@@ -15,20 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 $categories     = kmax_category_counts();
 $post_count     = (int) ( wp_count_posts()->publish ?? 0 );
-$category_count = wp_count_terms(
-	array(
-		'taxonomy'   => 'category',
-		'hide_empty' => true,
-	)
-);
-$tag_count      = wp_count_terms(
-	array(
-		'taxonomy'   => 'post_tag',
-		'hide_empty' => true,
-	)
-);
-$category_count = is_wp_error( $category_count ) ? 0 : (int) $category_count;
-$tag_count      = is_wp_error( $tag_count ) ? 0 : (int) $tag_count;
+$category_count = kmax_safe_term_count( 'category' );
+$tag_count      = kmax_safe_term_count( 'post_tag' );
 $popular        = new WP_Query(
 	array(
 		'posts_per_page'      => 5,

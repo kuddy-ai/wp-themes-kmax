@@ -24,21 +24,10 @@ get_header(); ?>
 			$tags_result     = get_the_tags( $current_post_id );
 			$post_tags       = false !== $tags_result ? $tags_result : array();
 			$plain_content   = wp_strip_all_tags( get_the_content() );
-			$char_count      = function_exists( 'mb_strlen' ) ? mb_strlen( $plain_content, 'UTF-8' ) : strlen( $plain_content );
-			$reading_minutes = max( 1, (int) ceil( $char_count / 500 ) );
+			$char_count      = kmax_get_char_count( $plain_content );
+			$reading_minutes = kmax_estimate_reading_minutes( $plain_content );
 			$content         = apply_filters( 'the_content', get_the_content() );
-			$content         = preg_replace_callback(
-				'/<h([23])([^>]*)>(.*?)<\/h\1>/is',
-				static function ( $heading_match ) {
-					if ( preg_match( '/\sid=["\'][^"\']+["\']/', $heading_match[2] ) ) {
-						return $heading_match[0];
-					}
-
-					$id = sanitize_title( wp_strip_all_tags( $heading_match[3] ) );
-					return '<h' . $heading_match[1] . $heading_match[2] . ' id="' . esc_attr( $id ) . '">' . $heading_match[3] . '</h' . $heading_match[1] . '>';
-				},
-				$content
-			);
+			$content         = kmax_add_heading_ids( $content );
 			$previous_post   = get_previous_post();
 			$next_post       = get_next_post();
 			?>
