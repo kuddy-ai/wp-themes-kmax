@@ -11,7 +11,7 @@
  */
 
 get_header(); ?>
-<main class="wrap layout">
+<main id="main-content" class="wrap layout">
 	<section>
 		<h1 class="section-title"><?php the_archive_title(); ?></h1>
 		<?php if ( have_posts() ) : ?>

@@ -12,7 +12,7 @@
 
 get_header();
 ?>
-<main class="site-content">
+<main id="main-content" class="site-content">
 	<div class="wrap">
 		<div class="archive-page">
 			<h1 class="archive-title">全部标签</h1>

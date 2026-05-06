@@ -23,7 +23,7 @@ $posts_query = new WP_Query(
 	)
 );
 ?>
-<main class="site-content">
+<main id="main-content" class="site-content">
 	<div class="wrap">
 		<div class="archive-page">
 			<h1 class="archive-title">全部文章</h1>

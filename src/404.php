@@ -11,7 +11,7 @@
  */
 
 get_header(); ?>
-<main class="wrap layout">
+<main id="main-content" class="wrap layout">
 	<section class="page-shell">
 		<h1 class="single-title">404</h1>
 		<p>页面不存在，可能已经迁移或删除。</p>
