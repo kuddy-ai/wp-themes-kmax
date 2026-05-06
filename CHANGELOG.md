@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.38](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.37...0.3.38) (2026-05-06)
+
+
+### Bug Fixes
+
+* **issue-157:** 删除 footer.php 版权声明多余的 &lt; 字符 ([#158](https://github.com/kuddy-ai/wp-themes-kmax/issues/158)) ([b444936](https://github.com/kuddy-ai/wp-themes-kmax/commit/b444936a6907fa658526c0759b0f11e32cb79775))
+
 ## [0.3.37](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.36...0.3.37) (2026-05-06)
 
 
