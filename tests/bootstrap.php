@@ -71,6 +71,9 @@ if ( ! function_exists( 'add_filter' ) ) {
 if ( ! function_exists( 'add_action' ) ) {
 	function add_action( $hook, $callback, $priority = 10, $accepted_args = 1 ) {}
 }
+if ( ! function_exists( 'add_image_size' ) ) {
+	function add_image_size( $name, $width = 0, $height = 0, $crop = false ) {}
+}
 
 // Load source files so test functions are available.
 require_once __DIR__ . '/../src/inc/helpers.php';
