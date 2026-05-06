@@ -79,3 +79,39 @@ jobs:
 
       - name: Run PHP CodeSniffer
         run: vendor/bin/phpcs --standard=phpcs.xml
+
+  security-audit:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    if: "${{ github.event_name != 'pull_request' || !contains(github.event.pull_request.title, 'chore(main): release') }}"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Run Composer audit
+        run: composer audit --no-dev
+        continue-on-error: true
+
+      - name: Install Node.js dependencies
+        run: pnpm install
+
+      - name: Run npm audit
+        run: pnpm audit
+        continue-on-error: true
