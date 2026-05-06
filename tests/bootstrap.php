@@ -74,6 +74,12 @@ if ( ! function_exists( 'add_action' ) ) {
 if ( ! function_exists( 'add_image_size' ) ) {
 	function add_image_size( $name, $width = 0, $height = 0, $crop = false ) {}
 }
+if ( ! function_exists( 'register_block_pattern' ) ) {
+	function register_block_pattern( $name, $args = array() ) {}
+}
+if ( ! function_exists( 'register_block_pattern_category' ) ) {
+	function register_block_pattern_category( $name, $args = array() ) {}
+}
 
 // Load source files so test functions are available.
 require_once __DIR__ . '/../src/inc/helpers.php';
@@ -83,3 +89,4 @@ require_once __DIR__ . '/../src/inc/avatars.php';
 require_once __DIR__ . '/../src/inc/customizer.php';
 require_once __DIR__ . '/../src/inc/theme-setup.php';
 require_once __DIR__ . '/../src/inc/assets.php';
+require_once __DIR__ . '/../src/inc/block-patterns.php';
