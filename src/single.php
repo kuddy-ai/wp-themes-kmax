@@ -66,7 +66,18 @@ get_header(); ?>
 						<span><?php esc_html_e( '暂无标签', 'kmax' ); ?></span>
 					<?php endif; ?>
 				</div>
-				<?php wp_link_pages(); ?>
+				<?php
+					wp_link_pages(
+						array(
+							'before'         => '<div class="page-links">' . esc_html__( '分页：', 'kmax' ),
+							'after'          => '</div>',
+							'link_before'    => '<span class="page-link">',
+							'link_after'     => '</span>',
+							'next_or_number' => 'number',
+							'separator'      => ' ',
+						)
+					);
+				?>
 			</article>
 			<?php if ( $previous_post || $next_post ) : ?>
 				<nav class="single-post-nav" aria-label="<?php esc_attr_e( '文章导航', 'kmax' ); ?>">

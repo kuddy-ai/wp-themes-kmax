@@ -1236,6 +1236,35 @@ code, kbd, samp { font-family: var(--mono); }
 	color: var(--cyan);
 }
 
+/* 文章分页样式 */
+.page-links {
+	margin-top: 24px;
+	padding: 16px 0;
+	border-top: 1px solid var(--line);
+	font-size: 14px;
+}
+
+.page-links .page-link {
+	display: inline-block;
+	padding: 4px 12px;
+	margin-right: 8px;
+	border-radius: var(--radius);
+	background: var(--panel-solid);
+	color: var(--soft);
+	transition: all 0.2s ease;
+}
+
+.page-links .page-link:hover {
+	background: var(--panel-soft);
+	color: var(--cyan);
+}
+
+.page-links .page-link.current {
+	background: var(--cyan);
+	color: var(--bg);
+	font-weight: 600;
+}
+
 .nav-links,
 .post-navigation,
 .single-post-nav {
