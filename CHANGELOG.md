@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.15](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.14...0.3.15) (2026-05-06)
+
+
+### Features
+
+* **issue-77:** 优化覆盖率配置，提取模板逻辑到函数 ([#78](https://github.com/kuddy-ai/wp-themes-kmax/issues/78)) ([3b06b70](https://github.com/kuddy-ai/wp-themes-kmax/commit/3b06b7028e7ba57773a846663db0541b37429954))
+
 ## [0.3.14](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.13...0.3.14) (2026-05-05)
 
 
