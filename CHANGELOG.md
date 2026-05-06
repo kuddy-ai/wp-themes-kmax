@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.16](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.15...0.3.16) (2026-05-06)
+
+
+### Bug Fixes
+
+* **issue-70:** 发布流程自动更新 style.css 版本号 ([#80](https://github.com/kuddy-ai/wp-themes-kmax/issues/80)) ([cef535d](https://github.com/kuddy-ai/wp-themes-kmax/commit/cef535d32c0301230ed790b4dd2faeb5995f41eb))
+
 ## [0.3.15](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.14...0.3.15) (2026-05-06)
 
 
