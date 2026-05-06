@@ -53,6 +53,9 @@ jobs:
           THEME_SLUG: kmax
           TAG_NAME: ${{ steps.release.outputs.tag_name }}
         run: |
+          # 更新 style.css 版本号
+          sed -i "s/^Version: .*/Version: ${TAG_NAME#v}/" src/style.css
+
           mkdir -p dist
           rsync -av src/ "dist/${THEME_SLUG}/" \
             --exclude ".git" \
