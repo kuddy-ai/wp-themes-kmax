@@ -59,10 +59,15 @@ $popular        = new WP_Query(
 				<span class="stat-icon iconify" data-icon="solar:tag-linear" aria-hidden="true"></span>
 				<strong><?php echo esc_html( $tag_count ); ?></strong><span><?php esc_html_e( '标签', 'kmax' ); ?></span>
 			</a>
+			<?php
+			$visit_count = kmax_get_visit_count();
+			if ( ! empty( $visit_count ) ) :
+				?>
 			<div class="stat">
 				<span class="stat-icon iconify" data-icon="solar:chart-square-linear" aria-hidden="true"></span>
-				<strong>32.6k</strong><span><?php esc_html_e( '访问', 'kmax' ); ?></span>
+				<strong><?php echo esc_html( $visit_count ); ?></strong><span><?php esc_html_e( '访问', 'kmax' ); ?></span>
 			</div>
+			<?php endif; ?>
 		</div>
 		<?php kmax_render_social_links(); ?>
 	</section>

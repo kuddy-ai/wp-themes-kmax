@@ -291,6 +291,17 @@ function kmax_get_sidebar_bio(): string {
 }
 
 /**
+ * 获取访问量设置值.
+ *
+ * @since 0.3.19
+ *
+ * @return string 访问量，未设置时返回空字符串.
+ */
+function kmax_get_visit_count(): string {
+	return get_theme_mod( 'visit_count', '' );
+}
+
+/**
  * 获取 ICP 备案号.
  *
  * @since 0.1.0

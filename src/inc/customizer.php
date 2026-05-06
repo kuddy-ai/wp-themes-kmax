@@ -199,6 +199,25 @@ function kmax_customize_register( $wp_customize ): void {
 	);
 
 	$wp_customize->add_setting(
+		'visit_count',
+		array(
+			'default'           => '',
+			'transport'         => 'refresh',
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+
+	$wp_customize->add_control(
+		'visit_count',
+		array(
+			'label'       => __( '访问量', 'kmax' ),
+			'section'     => 'kmax_social',
+			'type'        => 'text',
+			'description' => __( '显示在侧边栏统计卡片中的访问量（如 "32.6k"）。留空则不显示。', 'kmax' ),
+		)
+	);
+
+	$wp_customize->add_setting(
 		'social_links',
 		array(
 			'default'           => array(),
