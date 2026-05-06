@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.25](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.24...0.3.25) (2026-05-06)
+
+
+### Features
+
+* **issue-91:** 增强主题可访问性 ([#108](https://github.com/kuddy-ai/wp-themes-kmax/issues/108)) ([8319118](https://github.com/kuddy-ai/wp-themes-kmax/commit/8319118a81311d514d503eceb47ba7305d68f2b1))
+
 ## [0.3.24](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.23...0.3.24) (2026-05-06)
 
 
