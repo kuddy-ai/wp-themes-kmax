@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.22](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.21...0.3.22) (2026-05-06)
+
+
+### Features
+
+* **issue-88:** 添加资源预加载优化 ([#102](https://github.com/kuddy-ai/wp-themes-kmax/issues/102)) ([b44e632](https://github.com/kuddy-ai/wp-themes-kmax/commit/b44e632ea72a729de313e0c25c10a55d23e5ede0))
+
 ## [0.3.21](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.20...0.3.21) (2026-05-06)
 
 
