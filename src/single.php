@@ -141,7 +141,7 @@ get_header(); ?>
 						<a class="related-item" href="<?php the_permalink(); ?>">
 							<span class="related-thumb tone-<?php echo esc_attr( kmax_post_category_tone( get_the_ID() ) ); ?>">
 								<?php if ( has_post_thumbnail() ) : ?>
-									<?php the_post_thumbnail( 'thumbnail' ); ?>
+									<?php the_post_thumbnail( 'thumbnail', array( 'loading' => 'lazy' ) ); ?>
 								<?php else : ?>
 									<span><?php echo esc_html( kmax_thumb_word( get_the_ID() ) ); ?></span>
 								<?php endif; ?>

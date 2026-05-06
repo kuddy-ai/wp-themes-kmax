@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<a class="thumb tone-<?php echo esc_attr( kmax_post_category_tone() ); ?>" href="<?php the_permalink(); ?>" aria-label="<?php the_title_attribute(); ?>">
 		<span class="post-badge tone-<?php echo esc_attr( kmax_post_category_tone() ); ?>"><?php echo esc_html( kmax_category_label() ); ?></span>
 		<?php if ( has_post_thumbnail() ) : ?>
-			<?php the_post_thumbnail( 'medium_large' ); ?>
+			<?php the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy' ) ); ?>
 		<?php else : ?>
 			<span class="thumb-fallback"><?php echo esc_html( kmax_thumb_word() ); ?></span>
 		<?php endif; ?>
