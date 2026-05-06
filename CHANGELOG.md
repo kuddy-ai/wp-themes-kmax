@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.24](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.23...0.3.24) (2026-05-06)
+
+
+### Features
+
+* **issue-90:** 优化文章分页样式 ([#106](https://github.com/kuddy-ai/wp-themes-kmax/issues/106)) ([27a6429](https://github.com/kuddy-ai/wp-themes-kmax/commit/27a6429e4263188065798298ef4583d3709fcbee))
+
 ## [0.3.23](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.22...0.3.23) (2026-05-06)
 
 
