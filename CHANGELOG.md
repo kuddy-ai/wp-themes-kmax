@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.26](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.25...0.3.26) (2026-05-06)
+
+
+### Features
+
+* **issue-92:** 添加密码保护文章样式 ([#110](https://github.com/kuddy-ai/wp-themes-kmax/issues/110)) ([dd45fcd](https://github.com/kuddy-ai/wp-themes-kmax/commit/dd45fcd30efba5f44ee88166bf25e2b738a1b1dd))
+
 ## [0.3.25](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.24...0.3.25) (2026-05-06)
 
 
