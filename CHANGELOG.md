@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.19](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.18...0.3.19) (2026-05-06)
+
+
+### Features
+
+* **issue-85:** 添加 Widget 区域支持 ([#96](https://github.com/kuddy-ai/wp-themes-kmax/issues/96)) ([189e552](https://github.com/kuddy-ai/wp-themes-kmax/commit/189e5522cb6e4bbb96e169622966c955ff37bbd4))
+
 ## [0.3.18](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.17...0.3.18) (2026-05-06)
 
 
