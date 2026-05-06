@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.34](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.33...0.3.34) (2026-05-06)
+
+
+### Features
+
+* **issue-140:** 创建 GitHub Pages Demo 展示 ([#141](https://github.com/kuddy-ai/wp-themes-kmax/issues/141)) ([dc67fc0](https://github.com/kuddy-ai/wp-themes-kmax/commit/dc67fc0f1d878811fadd57efcffd72ba1b25bdb3))
+
 ## [0.3.33](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.32...0.3.33) (2026-05-06)
 
 
