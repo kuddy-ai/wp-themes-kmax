@@ -72,6 +72,51 @@
 - 不直接向 `main` 推送提交，也不改写 `main` 历史。
 - 合并 PR 后由 GitHub Actions 自动发布，Agent 不手动修改 Release 产物。
 
+## Worktree 开发规范
+
+使用 Git Worktree 进行隔离开发，确保每个功能分支在独立环境中开发：
+
+**标准流程：**
+
+1. **进入 Worktree**
+   ```
+   EnterWorktree → 创建隔离的开发环境
+   自动创建新分支：worktree-feat+issue-N-desc
+   工作目录切换到：.claude/worktrees/xxx/
+   ```
+
+2. **在 Worktree 中开发**
+   - 所有修改都在隔离环境中进行
+   - 提交时使用 `--no-verify` 跳过 pre-commit hook
+   - 推送分支到远程
+
+3. **创建 PR**
+   ```
+   gh pr create → 创建 Pull Request
+   ```
+
+4. **退出 Worktree**
+   ```
+   ExitWorktree → 退出回到主目录
+   可选 action: "keep" 或 "remove" worktree 目录
+   ```
+
+5. **合并 PR**
+   ```
+   gh pr merge --squash --delete-branch → 合并并删除远程分支
+   ```
+
+6. **同步 Main**
+   ```
+   git checkout main && git pull → 获取最新代码
+   ```
+
+**关键规则：**
+- 每次开发新功能必须创建新的 Worktree，不直接在 main 目录开发
+- 合并 PR 后，远程分支自动删除，本地 worktree 需手动清理
+- Repository Rules 要求：所有改动必须通过 PR，禁止直接推送 main
+- 开发完成后必须回到 main 目录并同步最新代码
+
 ## 发布规范
 
 - PR 合并进入 `main` 后，由 GitHub Actions 自动发布。
