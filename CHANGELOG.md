@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.30](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.29...0.3.30) (2026-05-06)
+
+
+### Documentation
+
+* 添加 Issue Milestone 关联规范到 AGENTS.md ([#129](https://github.com/kuddy-ai/wp-themes-kmax/issues/129)) ([d89d9e8](https://github.com/kuddy-ai/wp-themes-kmax/commit/d89d9e84c8dabd638a72968329ba68a232f94feb))
+
 ## [0.3.29](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.28...0.3.29) (2026-05-06)
 
 
