@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.27](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.26...0.3.27) (2026-05-06)
+
+
+### Features
+
+* **issue-93:** 添加 Block Patterns 支持 ([#113](https://github.com/kuddy-ai/wp-themes-kmax/issues/113)) ([569d9ab](https://github.com/kuddy-ai/wp-themes-kmax/commit/569d9ab74e23522bf6c30e63718a4191086d0cc2))
+
 ## [0.3.26](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.25...0.3.26) (2026-05-06)
 
 
