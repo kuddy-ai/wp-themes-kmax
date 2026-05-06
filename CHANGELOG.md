@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.20](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.19...0.3.20) (2026-05-06)
+
+
+### Features
+
+* **issue-86:** 图片添加懒加载属性 ([#98](https://github.com/kuddy-ai/wp-themes-kmax/issues/98)) ([d70da8a](https://github.com/kuddy-ai/wp-themes-kmax/commit/d70da8a61151a194439ea72ef022c06fc5e85ba3))
+
 ## [0.3.19](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.18...0.3.19) (2026-05-06)
 
 
