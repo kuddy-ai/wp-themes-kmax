@@ -22,3 +22,4 @@ require get_template_directory() . '/inc/social-links.php';
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/avatars.php';
 require get_template_directory() . '/inc/template-functions.php';
+require get_template_directory() . '/inc/block-patterns.php';
