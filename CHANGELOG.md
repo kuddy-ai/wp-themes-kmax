@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.31](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.30...0.3.31) (2026-05-06)
+
+
+### Features
+
+* **issue-128:** 添加 commitlint 和依赖安全检查 ([#130](https://github.com/kuddy-ai/wp-themes-kmax/issues/130)) ([09483df](https://github.com/kuddy-ai/wp-themes-kmax/commit/09483df4e78de8fe480a19f157f4c493296b27c9))
+
 ## [0.3.30](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.29...0.3.30) (2026-05-06)
 
 
