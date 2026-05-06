@@ -12,6 +12,7 @@ use PHPUnit\Framework\TestCase;
  * @covers kmax_get_random_post_url
  * @covers kmax_get_site_uptime_days
  * @covers kmax_safe_term_count
+ * @covers kmax_password_form
  */
 class TemplateFunctionsTest extends TestCase
 {
@@ -233,5 +234,53 @@ class TemplateFunctionsTest extends TestCase
         Functions\when('is_wp_error')->justReturn(true);
 
         $this->assertSame(0, kmax_safe_term_count('category'));
+    }
+
+    // kmax_password_form
+
+    private function setupPasswordFormMocks(): void
+    {
+        Functions\when('get_the_ID')->justReturn(123);
+        Functions\when('site_url')->justReturn('https://example.com/wp-login.php?action=postpass');
+        Functions\when('esc_url')->alias(function ($url) { return $url; });
+        Functions\when('esc_html__')->alias(function ($text, $domain = 'default') { return $text; });
+        Functions\when('esc_attr')->alias(function ($text) { return $text; });
+        Functions\when('esc_attr__')->alias(function ($text, $domain = 'default') { return $text; });
+    }
+
+    public function test_password_form_outputs_form_element(): void
+    {
+        $this->setupPasswordFormMocks();
+
+        $output = kmax_password_form();
+        $this->assertStringContainsString('<form', $output);
+        $this->assertStringContainsString('post-password-form', $output);
+    }
+
+    public function test_password_form_contains_password_input(): void
+    {
+        $this->setupPasswordFormMocks();
+
+        $output = kmax_password_form();
+        $this->assertStringContainsString('type="password"', $output);
+        $this->assertStringContainsString('name="post_password"', $output);
+    }
+
+    public function test_password_form_contains_iconify_icon(): void
+    {
+        $this->setupPasswordFormMocks();
+
+        $output = kmax_password_form();
+        $this->assertStringContainsString('iconify', $output);
+        $this->assertStringContainsString('solar:lock-keyhole-linear', $output);
+    }
+
+    public function test_password_form_contains_submit_button(): void
+    {
+        $this->setupPasswordFormMocks();
+
+        $output = kmax_password_form();
+        $this->assertStringContainsString('button', $output);
+        $this->assertStringContainsString('type="submit"', $output);
     }
 }
