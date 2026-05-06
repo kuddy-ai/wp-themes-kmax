@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.18](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.17...0.3.18) (2026-05-06)
+
+
+### Features
+
+* **issue-84:** 添加国际化支持 (i18n) ([#94](https://github.com/kuddy-ai/wp-themes-kmax/issues/94)) ([1bcdd81](https://github.com/kuddy-ai/wp-themes-kmax/commit/1bcdd81aefc3722a376fedc35cacff0be076babf))
+
 ## [0.3.17](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.16...0.3.17) (2026-05-06)
 
 
