@@ -20,8 +20,8 @@ ignore:
   - "src/template-tags.php"
   - "src/template-parts/*.php"
 
-comment:
-  layout: false
+# 完全禁用 PR 评论
+comment: false
 
 github_checks:
   annotations: false
