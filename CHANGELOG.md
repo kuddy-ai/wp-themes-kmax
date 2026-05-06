@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.35](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.34...0.3.35) (2026-05-06)
+
+
+### Features
+
+* **issue-145:** 将 Demo 移动到 docs 目录用于 GitHub Pages 部署 ([#148](https://github.com/kuddy-ai/wp-themes-kmax/issues/148)) ([c420a12](https://github.com/kuddy-ai/wp-themes-kmax/commit/c420a1266b53113b0f238963f606dec1a53124e7))
+* **issue-150:** 在 README 添加 Demo 预览链接 ([#151](https://github.com/kuddy-ai/wp-themes-kmax/issues/151)) ([c9867e3](https://github.com/kuddy-ai/wp-themes-kmax/commit/c9867e3861d18612a2286ddf4eddf6073cb8c1fd))
+
+
+### Bug Fixes
+
+* **issue-143:** 移除 README 中 404 的 Demo 预览链接 ([#144](https://github.com/kuddy-ai/wp-themes-kmax/issues/144)) ([b1180e4](https://github.com/kuddy-ai/wp-themes-kmax/commit/b1180e4610d8e497bee4185c4b59678b2dae2de1))
+* **issue-146:** 添加 CI ESLint job 并将 composer.lock 纳入版本控制 ([#149](https://github.com/kuddy-ai/wp-themes-kmax/issues/149)) ([14676c7](https://github.com/kuddy-ai/wp-themes-kmax/commit/14676c709c679a0b0606ee8d84e45abf5115a7d8))
+
 ## [0.3.34](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.33...0.3.34) (2026-05-06)
 
 
