@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.23](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.22...0.3.23) (2026-05-06)
+
+
+### Features
+
+* **issue-89:** 注册自定义图片尺寸 ([#104](https://github.com/kuddy-ai/wp-themes-kmax/issues/104)) ([02417a6](https://github.com/kuddy-ai/wp-themes-kmax/commit/02417a6b5633d31d91baa4386fd1e960dca867f1))
+
 ## [0.3.22](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.21...0.3.22) (2026-05-06)
 
 
