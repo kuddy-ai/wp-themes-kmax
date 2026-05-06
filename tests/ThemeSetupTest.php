@@ -12,6 +12,7 @@ use PHPUnit\Framework\TestCase;
  * @covers kmax_excerpt_more
  * @covers kmax_setup
  * @covers kmax_random_post_redirect
+ * @covers kmax_widgets_init
  */
 class ThemeSetupTest extends TestCase
 {
@@ -186,5 +187,60 @@ class ThemeSetupTest extends TestCase
         $this->assertSame('https://example.com/', $redirected);
 
         unset($_GET['kmax_random'], $_GET['_wpnonce']);
+    }
+
+    // kmax_widgets_init
+
+    public function test_widgets_init_registers_three_sidebars(): void
+    {
+        $sidebars_registered = [];
+        Functions\when('register_sidebar')->alias(function ($args) use (&$sidebars_registered) {
+            $sidebars_registered[$args['id']] = $args;
+        });
+        Functions\when('esc_html__')->alias(function ($text, $domain = 'default') {
+            return $text;
+        });
+
+        kmax_widgets_init();
+
+        $this->assertCount(3, $sidebars_registered);
+        $this->assertArrayHasKey('sidebar-1', $sidebars_registered);
+        $this->assertArrayHasKey('footer-nav', $sidebars_registered);
+        $this->assertArrayHasKey('footer-links', $sidebars_registered);
+    }
+
+    public function test_widgets_init_sidebar_1_has_correct_args(): void
+    {
+        $sidebars_registered = [];
+        Functions\when('register_sidebar')->alias(function ($args) use (&$sidebars_registered) {
+            $sidebars_registered[$args['id']] = $args;
+        });
+        Functions\when('esc_html__')->alias(function ($text, $domain = 'default') {
+            return $text;
+        });
+
+        kmax_widgets_init();
+
+        $sidebar = $sidebars_registered['sidebar-1'];
+        $this->assertSame('Sidebar', $sidebar['name']);
+        $this->assertSame('<section class="widget-card widget-pad">', $sidebar['before_widget']);
+        $this->assertSame('</section>', $sidebar['after_widget']);
+    }
+
+    public function test_widgets_init_footer_nav_has_correct_args(): void
+    {
+        $sidebars_registered = [];
+        Functions\when('register_sidebar')->alias(function ($args) use (&$sidebars_registered) {
+            $sidebars_registered[$args['id']] = $args;
+        });
+        Functions\when('esc_html__')->alias(function ($text, $domain = 'default') {
+            return $text;
+        });
+
+        kmax_widgets_init();
+
+        $sidebar = $sidebars_registered['footer-nav'];
+        $this->assertSame('Footer Navigation', $sidebar['name']);
+        $this->assertSame('<div class="footer-links">', $sidebar['before_widget']);
     }
 }

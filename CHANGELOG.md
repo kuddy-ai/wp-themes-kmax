@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.3.29](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.28...0.3.29) (2026-05-06)
+
+
+### Features
+
+* **issue-122:** 禁用 Codecov PR 评论通知 ([#123](https://github.com/kuddy-ai/wp-themes-kmax/issues/123)) ([4267bdb](https://github.com/kuddy-ai/wp-themes-kmax/commit/4267bdb66a4ec9dda715f0dab4e98d0ff4bf26fc))
+
+## [0.3.28](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.27...0.3.28) (2026-05-06)
+
+
+### Documentation
+
+* 添加 Worktree 开发规范到 CLAUDE.md 和 AGENTS.md ([#118](https://github.com/kuddy-ai/wp-themes-kmax/issues/118)) ([366ca05](https://github.com/kuddy-ai/wp-themes-kmax/commit/366ca0546fd33cd9242f35949ed1cff10ce6b949))
+
+## [0.3.27](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.26...0.3.27) (2026-05-06)
+
+
+### Features
+
+* **issue-93:** 添加 Block Patterns 支持 ([#113](https://github.com/kuddy-ai/wp-themes-kmax/issues/113)) ([569d9ab](https://github.com/kuddy-ai/wp-themes-kmax/commit/569d9ab74e23522bf6c30e63718a4191086d0cc2))
+
 ## [0.3.26](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.25...0.3.26) (2026-05-06)
 
 
