@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
  * @covers kmax_excerpt_length
  * @covers kmax_excerpt_more
  * @covers kmax_setup
+ * @covers kmax_random_post_redirect
  */
 class ThemeSetupTest extends TestCase
 {
@@ -119,5 +120,71 @@ class ThemeSetupTest extends TestCase
 
         $this->assertArrayHasKey('primary', $menus_registered);
         $this->assertSame('Primary Navigation', $menus_registered['primary']);
+    }
+
+    // kmax_random_post_redirect
+
+    public function test_random_post_redirect_returns_early_when_no_query_param(): void
+    {
+        unset($_GET['kmax_random']);
+
+        kmax_random_post_redirect();
+        $this->assertTrue(true);
+    }
+
+    public function test_random_post_redirect_redirects_to_home_on_invalid_nonce(): void
+    {
+        $_GET['kmax_random'] = '1';
+        $_GET['_wpnonce'] = 'invalid_nonce';
+
+        $redirected = false;
+        Functions\when('wp_verify_nonce')->justReturn(false);
+        Functions\when('wp_safe_redirect')->alias(function ($url) use (&$redirected) {
+            $redirected = $url;
+        });
+        Functions\when('home_url')->justReturn('https://example.com/');
+
+        kmax_random_post_redirect();
+        $this->assertSame('https://example.com/', $redirected);
+
+        unset($_GET['kmax_random'], $_GET['_wpnonce']);
+    }
+
+    public function test_random_post_redirect_redirects_to_random_post(): void
+    {
+        $_GET['kmax_random'] = '1';
+        $_GET['_wpnonce'] = 'valid_nonce';
+
+        $redirected = false;
+        Functions\when('wp_verify_nonce')->justReturn(true);
+        Functions\when('get_posts')->justReturn([42]);
+        Functions\when('get_permalink')->justReturn('https://example.com/post/42');
+        Functions\when('wp_safe_redirect')->alias(function ($url) use (&$redirected) {
+            $redirected = $url;
+        });
+
+        kmax_random_post_redirect();
+        $this->assertSame('https://example.com/post/42', $redirected);
+
+        unset($_GET['kmax_random'], $_GET['_wpnonce']);
+    }
+
+    public function test_random_post_redirect_redirects_to_home_when_no_posts(): void
+    {
+        $_GET['kmax_random'] = '1';
+        $_GET['_wpnonce'] = 'valid_nonce';
+
+        $redirected = false;
+        Functions\when('wp_verify_nonce')->justReturn(true);
+        Functions\when('get_posts')->justReturn([]);
+        Functions\when('home_url')->justReturn('https://example.com/');
+        Functions\when('wp_safe_redirect')->alias(function ($url) use (&$redirected) {
+            $redirected = $url;
+        });
+
+        kmax_random_post_redirect();
+        $this->assertSame('https://example.com/', $redirected);
+
+        unset($_GET['kmax_random'], $_GET['_wpnonce']);
     }
 }
