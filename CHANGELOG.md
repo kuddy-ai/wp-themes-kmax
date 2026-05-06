@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.39](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.38...0.3.39) (2026-05-06)
+
+
+### Bug Fixes
+
+* **issue-159:** 删除 template-categories.php 重复的 PHP 结束标签 ([#161](https://github.com/kuddy-ai/wp-themes-kmax/issues/161)) ([f2483de](https://github.com/kuddy-ai/wp-themes-kmax/commit/f2483de82633f4f4f4675228a541035cf11576f0))
+
 ## [0.3.38](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.37...0.3.38) (2026-05-06)
 
 
