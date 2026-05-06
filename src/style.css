@@ -1158,23 +1158,6 @@ code, kbd, samp { font-family: var(--mono); }
 	line-height: 1.9;
 }
 
-.single-cover {
-	width: 100%;
-	margin: 24px 0 28px;
-	overflow: hidden;
-	border: 1px solid rgba(38, 225, 132, 0.42);
-	border-radius: 6px;
-	background: rgba(6, 17, 29, 0.8);
-}
-
-.single-cover img {
-	width: 100%;
-	height: auto;
-	max-height: 320px;
-	object-fit: cover;
-	display: block;
-}
-
 .entry-content img {
 	width: auto;
 	max-width: 100%;
