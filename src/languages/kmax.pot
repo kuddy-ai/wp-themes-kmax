@@ -1,0 +1,212 @@
+# Copyright (C) 2026 Kuddy
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: KMAX 0.3.17\n"
+"Report-Msgid-Bugs-To: https://github.com/kuddy-ai/wp-themes-kmax/issues\n"
+"POT-Creation-Date: 2026-05-06 08:30+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: kmax\n"
+
+#: src/single.php
+msgid "首页"
+msgstr ""
+
+#: src/single.php
+msgid "文章"
+msgstr ""
+
+#: src/single.php
+msgid "发布"
+msgstr ""
+
+#: src/single.php
+msgid "阅读"
+msgstr ""
+
+#: src/single.php
+msgid "约"
+msgstr ""
+
+#: src/single.php
+msgid "分钟阅读"
+msgstr ""
+
+#: src/single.php
+msgid "标签："
+msgstr ""
+
+#: src/single.php
+msgid "暂无标签"
+msgstr ""
+
+#: src/single.php
+msgid "上一篇"
+msgstr ""
+
+#: src/single.php
+msgid "下一篇"
+msgstr ""
+
+#: src/single.php
+msgid "文章信息"
+msgstr ""
+
+#: src/single.php
+msgid "发布于"
+msgstr ""
+
+#: src/single.php
+msgid "最后更新"
+msgstr ""
+
+#: src/single.php
+msgid "字数统计"
+msgstr ""
+
+#: src/single.php
+msgid "字"
+msgstr ""
+
+#: src/single.php
+msgid "阅读时长"
+msgstr ""
+
+#: src/single.php
+msgid "分钟"
+msgstr ""
+
+#: src/single.php
+msgid "分类"
+msgstr ""
+
+#: src/single.php
+msgid "作者"
+msgstr ""
+
+#: src/single.php
+msgid "评论"
+msgstr ""
+
+#: src/single.php
+msgid "查看作者主页"
+msgstr ""
+
+#: src/single.php
+msgid "相关文章"
+msgstr ""
+
+#: src/single.php
+msgid "标签云"
+msgstr ""
+
+#: src/single.php
+msgid "当前位置"
+msgstr ""
+
+#: src/single.php
+msgid "文章导航"
+msgstr ""
+
+#: src/sidebar.php
+msgid "文章"
+msgstr ""
+
+#: src/sidebar.php
+msgid "分类"
+msgstr ""
+
+#: src/sidebar.php
+msgid "标签"
+msgstr ""
+
+#: src/sidebar.php
+msgid "访问"
+msgstr ""
+
+#: src/sidebar.php
+msgid "代码片段"
+msgstr ""
+
+#: src/sidebar.php
+msgid "热门分类"
+msgstr ""
+
+#: src/sidebar.php
+msgid "热门标签"
+msgstr ""
+
+#: src/sidebar.php
+msgid "最近热文"
+msgstr ""
+
+#: src/header.php
+msgid "快捷入口"
+msgstr ""
+
+#: src/header.php
+msgid "随机文章"
+msgstr ""
+
+#: src/header.php
+msgid "RSS"
+msgstr ""
+
+#: src/header.php
+msgid "搜索"
+msgstr ""
+
+#: src/header.php
+msgid "搜索文章"
+msgstr ""
+
+#: src/header.php
+msgid "搜索技术文章..."
+msgstr ""
+
+#: src/header.php
+msgid "主导航"
+msgstr ""
+
+#: src/footer.php
+msgid "导航"
+msgstr ""
+
+#: src/footer.php
+msgid "友情链接"
+msgstr ""
+
+#: src/footer.php
+msgid "终端"
+msgstr ""
+
+#: src/footer.php
+msgid "今日命令"
+msgstr ""
+
+#: src/footer.php
+msgid "[ 换一条 ]"
+msgstr ""
+
+#: src/footer.php
+msgid "开始摸鱼"
+msgstr ""
+
+#: src/footer.php
+msgid "输入命令..."
+msgstr ""
+
+#: src/footer.php
+msgid "版权所有."
+msgstr ""
+
+#: src/404.php
+msgid "返回首页 →"
+msgstr ""

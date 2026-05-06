@@ -33,11 +33,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<nav class="topbar-actions" aria-label="<?php esc_attr_e( '快捷入口', 'kmax' ); ?>">
 			<a href="<?php echo esc_url( kmax_get_random_post_url() ); ?>">
 				<span class="iconify" data-icon="solar:shuffle-linear" aria-hidden="true"></span>
-				<span>随机文章</span>
+				<span><?php esc_html_e( '随机文章', 'kmax' ); ?></span>
 			</a>
 			<a href="<?php echo esc_url( get_feed_link() ); ?>">
 				<span class="iconify" data-icon="lucide:rss" aria-hidden="true"></span>
-				<span>RSS</span>
+				<span><?php esc_html_e( 'RSS', 'kmax' ); ?></span>
 			</a>
 		</nav>
 	</div>
@@ -50,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</span>
 			<span><?php bloginfo( 'name' ); ?></span>
 		</a>
-		<nav class="main-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'kmax' ); ?>">
+		<nav class="main-nav" aria-label="<?php esc_attr_e( '主导航', 'kmax' ); ?>">
 			<?php kmax_primary_menu(); ?>
 		</nav>
 		<form class="header-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
