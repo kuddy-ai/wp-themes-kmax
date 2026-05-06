@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.36](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.35...0.3.36) (2026-05-06)
+
+
+### Bug Fixes
+
+* **issue-137:** 禁用 Codecov PR 评论，只在 main 分支报告覆盖率 ([#152](https://github.com/kuddy-ai/wp-themes-kmax/issues/152)) ([c6de0a7](https://github.com/kuddy-ai/wp-themes-kmax/commit/c6de0a7c2a131a53990ee5b018f6ad5713b25b48))
+
 ## [0.3.35](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.34...0.3.35) (2026-05-06)
 
 
