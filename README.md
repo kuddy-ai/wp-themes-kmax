@@ -22,7 +22,7 @@ K-MAX 是一款深色 WordPress 技术博客主题，提供两种可切换的视
 
 - `src/` — WordPress 主题源码
 - `assets/design/` — 设计稿和视觉参考
-- `demo/` — GitHub Pages 静态 Demo 展示
+- `docs/` — GitHub Pages 静态 Demo 展示
 - `dev/` — 本地开发环境、开发脚本与开发笔记
 - `dev/docker-compose.yml` — 本地 WordPress 开发环境
 - `dev/scripts/` — 本地开发辅助脚本
