@@ -22,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 </head>
 <body <?php body_class( kmax_style2() ? 'theme-purple' : 'theme-green' ); ?>>
 <?php wp_body_open(); ?>
+<a class="skip-link screen-reader-text" href="#main-content"><?php esc_html_e( '跳转到主要内容', 'kmax' ); ?></a>
 <div class="topbar">
 	<div class="wrap topbar-inner">
 		<div>

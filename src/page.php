@@ -11,7 +11,7 @@
  */
 
 get_header(); ?>
-<main class="wrap layout">
+<main id="main-content" class="wrap layout">
 	<section>
 		<?php
 		while ( have_posts() ) :
