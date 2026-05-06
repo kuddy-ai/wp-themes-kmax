@@ -31,19 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		?>
 			</div>
 		<nav class="topbar-actions" aria-label="<?php esc_attr_e( '快捷入口', 'kmax' ); ?>">
-			<a href="
-			<?php
-			echo esc_url(
-				add_query_arg(
-					array(
-						'kmax_random' => '1',
-						'_wpnonce'    => wp_create_nonce( 'kmax_random' ),
-					),
-					home_url( '/' )
-				)
-			);
-			?>
-			">
+			<a href="<?php echo esc_url( kmax_get_random_post_url() ); ?>">
 				<span class="iconify" data-icon="solar:shuffle-linear" aria-hidden="true"></span>
 				<span>随机文章</span>
 			</a>

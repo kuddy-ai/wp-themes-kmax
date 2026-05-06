@@ -16,7 +16,7 @@
 
     <source>
         <include>
-            <directory suffix=".php">src/inc</directory>
+            <directory suffix=".php">src</directory>
         </include>
     </source>
 

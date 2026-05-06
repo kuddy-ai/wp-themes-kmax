@@ -1,0 +1,28 @@
+coverage:
+  range: 50..90
+  round: down
+  precision: 2
+
+ignore:
+  # 模板文件中的 HTML 输出和 WordPress 循环难以单元测试
+  - "src/header.php"
+  - "src/footer.php"
+  - "src/sidebar.php"
+  - "src/index.php"
+  - "src/archive.php"
+  - "src/single.php"
+  - "src/page.php"
+  - "src/search.php"
+  - "src/404.php"
+  - "src/comments.php"
+  - "src/template-articles.php"
+  - "src/template-categories.php"
+  - "src/template-tags.php"
+  - "src/template-parts/*.php"
+
+comment:
+  layout: "header, diff, files"
+  behavior: new
+
+github_checks:
+  annotations: false
