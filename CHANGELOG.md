@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.32](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.31...0.3.32) (2026-05-06)
+
+
+### Documentation
+
+* **issue-133:** 调整 docs 目录结构和内容合并 ([#134](https://github.com/kuddy-ai/wp-themes-kmax/issues/134)) ([0647b9b](https://github.com/kuddy-ai/wp-themes-kmax/commit/0647b9b5fb61f40702c7dc01cfa21d0f88fb2ce5))
+
 ## [0.3.31](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.30...0.3.31) (2026-05-06)
 
 
