@@ -21,8 +21,7 @@ ignore:
   - "src/template-parts/*.php"
 
 comment:
-  layout: "header, diff, files"
-  behavior: new
+  layout: false
 
 github_checks:
   annotations: false
