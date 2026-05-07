@@ -143,39 +143,43 @@ function removeWpInlineStyles(html) {
  * 转换链接为相对链接
  */
 function convertLinks(html) {
-  // 首页链接
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/"?/g, 'href="index.html');
+  // 首页链接 (支持 127.0.0.1 和 localhost，保留结尾引号)
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/"/g, 'href="index.html"');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088"/g, 'href="index.html"');
 
   // 文章链接 (包含日期格式或 slug)
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/\d{4}\/\d{2}\/\d{2}\/[^"]+\/"/g, 'href="post.html"');
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/[^"=]+(?<!\.(jpg|png|gif|css|js|svg))\/"/g, 'href="post.html"');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/\d{4}\/\d{2}\/\d{2}\/[^"]+\/"/g, 'href="post.html"');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/[^"=]+(?<!\.(jpg|png|gif|css|js|svg))\/"/g, 'href="post.html"');
 
   // 分类链接
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/category\/[^"]+\/?"/g, 'href="archive.html"');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/category\/[^"]+\/?"/g, 'href="archive.html"');
 
   // 标签链接
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/tag\/[^"]+\/?"/g, 'href="archive.html"');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/tag\/[^"]+\/?"/g, 'href="archive.html"');
 
   // 作者链接
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/author\/[^"]+\/?"/g, 'href="index.html"');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/author\/[^"]+\/?"/g, 'href="index.html"');
 
   // 归档链接
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/(archives|articles|categories|tags)\/?"/g, 'href="archive.html"');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/(archives|articles|categories|tags)\/?"/g, 'href="archive.html"');
 
   // 搜索链接
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/\?s=[^"]+"/g, 'href="index.html"');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/\?s=[^"]+"/g, 'href="index.html"');
 
   // 移除 wp-content/uploads 图片链接
-  html = html.replace(/src="http:\/\/127\.0\.0\.1:8088\/wp-content\/uploads\/[^"]+"/g, 'src="assets/logo.png"');
+  html = html.replace(/src="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-content\/uploads\/[^"]+"/g, 'src="assets/logo.png"');
   html = html.replace(/srcset="[^"]*wp-content\/uploads[^"]*"/g, '');
 
+  // 转换主题资源 URL (logo.png 等)
+  html = html.replace(/src="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-content\/themes\/kmax\/assets\/[^"]+"/g, 'src="assets/logo.png"');
+
   // 移除 REST API 和 admin 相关链接
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/wp-json[^"]+"/g, '');
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/wp-admin[^"]+"/g, '');
-  html = html.replace(/href="http:\/\/127\.0\.0\.1:8088\/wp-login[^"]+"/g, '');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-json[^"]+"/g, '');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-admin[^"]+"/g, '');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-login[^"]+"/g, '');
 
   // 移除 action 属性
-  html = html.replace(/action="http:\/\/127\.0\.0\.1:8088[^"]+"/g, 'action="#"');
+  html = html.replace(/action="http:\/\/(127\.0\.0\.1|localhost):8088[^"]+"/g, 'action="#"');
 
   return html;
 }
