@@ -1,253 +1,538 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en-US">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>KMAX Theme Demo - 深色技术博客主题</title>
-	<link rel="stylesheet" href="style.css">
-	<style>
-		/* Demo 专用样式 */
-		.theme-toggle {
-			position: fixed;
-			top: 80px;
-			right: 24px;
-			z-index: 100;
-			display: flex;
-			gap: 8px;
-			background: var(--panel);
-			padding: 12px;
-			border-radius: var(--radius);
-			border: 1px solid var(--line);
-		}
-		.theme-toggle button {
-			padding: 8px 16px;
-			border: none;
-			border-radius: 4px;
-			cursor: pointer;
-			font-family: var(--font);
-			font-size: 13px;
-			transition: all 0.2s;
-		}
-		.theme-toggle .btn-green {
-			background: var(--green);
-			color: var(--bg);
-		}
-		.theme-toggle .btn-purple {
-			background: transparent;
-			color: var(--soft);
-			border: 1px solid var(--line);
-		}
-		.theme-toggle .btn-purple.active {
-			background: #a855f7;
-			color: white;
-		}
-		.demo-badge {
-			position: fixed;
-			bottom: 24px;
-			right: 24px;
-			background: var(--panel);
-			padding: 8px 16px;
-			border-radius: var(--radius);
-			border: 1px solid var(--line);
-			font-size: 12px;
-			color: var(--muted);
-		}
-		.demo-badge a {
-			color: var(--cyan);
-		}
-	</style>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>K-MAX &#8211; 分享技术 · 探索极限 · Code is Art</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel="preconnect" href="https://code.iconify.design"><link rel="dns-prefetch" href="https://code.iconify.design"><link rel='dns-prefetch' href='//code.iconify.design' />
+<link rel="alternate" type="application/rss+xml" title="K-MAX &raquo; Feed" href="index.htmlfeed" />
+<link rel="alternate" type="application/rss+xml" title="K-MAX &raquo; Comments Feed" href="index.htmlcomments/feed" />
+
+<link rel="https://api.w.org/" href="index.htmlwp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="index.htmlxmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.9.4" />
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-	<!-- 顶部导航栏 -->
-	<header class="topbar">
-		<div class="wrap topbar-inner">
-			<div class="brand">
-				<a href="index.html" class="logo">
-					<span class="logo-text">K-MAX</span>
-					<span class="logo-tag">深色技术博客主题</span>
-				</a>
-			</div>
-			<nav class="main-nav">
-				<a href="index.html">首页</a>
-				<a href="post.html">文章</a>
-				<a href="archive.html">归档</a>
-				<a href="https://github.com/kuddy-ai/wp-themes-kmax" target="_blank">GitHub</a>
-			</nav>
-			<div class="search">
-				<form action="search.html" method="get">
-					<input type="search" name="q" placeholder="搜索...">
-				</form>
-			</div>
+<body class="home blog wp-theme-kmax theme-green">
+<a class="skip-link screen-reader-text" href="#main-content">跳转到主要内容</a>
+<div class="topbar">
+	<div class="wrap topbar-inner">
+		<div>
+		分享技术 · 探索极限 · Code is Art			</div>
+		<nav class="topbar-actions" aria-label="快捷入口">
+			<a href="index.html?kmax_random=1&#038;_wpnonce=d6923d521e">
+				<span class="iconify" data-icon="solar:shuffle-linear" aria-hidden="true"></span>
+				<span>随机文章</span>
+			</a>
+			<a href="index.htmlfeed">
+				<span class="iconify" data-icon="lucide:rss" aria-hidden="true"></span>
+				<span>RSS</span>
+			</a>
+		</nav>
+	</div>
+</div>
+<header class="site-header">
+	<div class="wrap header-inner">
+		<a class="brand" href="index.html>
+			<span class="brand-mark">
+				<img src="http://127.0.0.1:8088/wp-content/themes/kmax/assets/logo.png" alt="K-MAX">
+			</span>
+			<span>K-MAX</span>
+		</a>
+		<nav class="main-nav" aria-label="主导航">
+			<ul id="menu-k-max-%e4%b8%bb%e5%af%bc%e8%88%aa" class=""><li id="menu-item-5" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5"><a href="http://localhost:8088/">首页</a></li>
+<li id="menu-item-6" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6"><a href="http://localhost:8088/about">关于</a></li>
+<li id="menu-item-7" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7"><a href="http://localhost:8088/archives/category/backend">文章</a></li>
+<li id="menu-item-8" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8"><a href="http://localhost:8088/archives/category/code">代码库</a></li>
+<li id="menu-item-9" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9"><a href="http://localhost:8088/archives/category/tutorial">教程</a></li>
+<li id="menu-item-10" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-10"><a href="http://localhost:8088/resources">资源导航</a></li>
+</ul>		</nav>
+		<form class="header-search" role="search" method="get" action="#">
+			<label class="screen-reader-text" for="header-search-field">Search</label>
+			<input id="header-search-field" type="search" name="s" value="" placeholder="搜索文章">
+			<button type="submit" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+		</form>
+	</div>
+</header>
+<main id="main-content" class="wrap layout">
+	<section>
+		<h1 class="section-title">最新文章</h1>
+					<div class="post-list">
+									<article class="post-card post-1 post type-post status-publish format-standard hentry category-uncategorized">
+	<a class="thumb tone-green" href="index.htmlarchives/hello-world.html" aria-label="Hello world!">
+		<span class="post-badge tone-green">Uncategorized</span>
+					<span class="thumb-fallback">WEB</span>
+			</a>
+	<div class="post-body">
+		<div class="meta">
+			<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>2026-05-05</span>
+			<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span>657</span>
 		</div>
-	</header>
-
-	<!-- 主体内容 -->
-	<main class="main-content">
-		<div class="wrap main-grid">
-			<!-- 文章列表 -->
-			<div class="articles">
-				<article class="card">
-					<a href="post.html" class="card-link">
-						<div class="card-thumb">
-							<div class="thumb-placeholder">📝</div>
-						</div>
-						<div class="card-body">
-							<div class="card-meta">
-								<span class="date">2026-05-06</span>
-								<span class="category">技术</span>
+		<h2 class="post-title"><a href="index.htmlarchives/hello-world.html">Hello world!</a></h2>
+		<p class="excerpt">Welcome to WordPress. This is your first post. Edit or delete it, then start writing!</p>
+		<a class="read-more" href="index.htmlarchives/hello-world.html">阅读全文 →</a>
+	</div>
+</article>
+									<article class="post-card post-11 post type-post status-publish format-standard hentry category-2 tag-api tag-django tag-python">
+	<a class="thumb tone-green" href="index.htmlarchives/django-%e6%97%a5%e5%b8%b8%e8%9e%8d%e5%90%88%e5%bc%80%e5%8f%91%e5%ae%9e%e8%b7%b5.html" aria-label="Django 日常融合开发实践">
+		<span class="post-badge tone-green">后端开发</span>
+					<span class="thumb-fallback">django</span>
+			</a>
+	<div class="post-body">
+		<div class="meta">
+			<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>2024-06-02</span>
+			<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span>1.0k</span>
+		</div>
+		<h2 class="post-title"><a href="index.htmlarchives/django-%e6%97%a5%e5%b8%b8%e8%9e%8d%e5%90%88%e5%bc%80%e5%8f%91%e5%ae%9e%e8%b7%b5.html">Django 日常融合开发实践</a></h2>
+		<p class="excerpt">分享在实际项目中如何把规范、模块和第三方服务整合起来，提升开发效率与代码质量。 def build_service(request): return {&quot;status&quot;: &quot;ready&quot;, &quot;stack&quot;: [&quot;django&quot;, &quot;mysql&quot;, &quot;redis&quot;]} 这篇文章演示了服务拆分、配置管理、缓存策略和接口边界。</p>
+		<a class="read-more" href="index.htmlarchives/django-%e6%97%a5%e5%b8%b8%e8%9e%8d%e5%90%88%e5%bc%80%e5%8f%91%e5%ae%9e%e8%b7%b5.html">阅读全文 →</a>
+	</div>
+</article>
+									<article class="post-card post-12 post type-post status-publish format-standard hentry category-3 tag-docker tag-mysql">
+	<a class="thumb tone-orange" href="index.htmlarchives/mysql-5-7-%e5%8d%87%e7%ba%a7%e5%88%b0-mysql-8-0.html" aria-label="MySQL 5.7 升级到 MySQL 8.0">
+		<span class="post-badge tone-orange">数据库</span>
+					<span class="thumb-fallback">MySQL</span>
+			</a>
+	<div class="post-body">
+		<div class="meta">
+			<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>2024-05-31</span>
+			<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span>1.1k</span>
+		</div>
+		<h2 class="post-title"><a href="index.htmlarchives/mysql-5-7-%e5%8d%87%e7%ba%a7%e5%88%b0-mysql-8-0.html">MySQL 5.7 升级到 MySQL 8.0</a></h2>
+		<p class="excerpt">记录一次从 MySQL 5.7 升级到 MySQL 8.0 过程中的踩坑与解决方案，附详细命令与注意事项。 升级前先完整备份数据，并在测试环境验证字符集、权限和 SQL mode。</p>
+		<a class="read-more" href="index.htmlarchives/mysql-5-7-%e5%8d%87%e7%ba%a7%e5%88%b0-mysql-8-0.html">阅读全文 →</a>
+	</div>
+</article>
+									<article class="post-card post-13 post type-post status-publish format-standard hentry category-4 tag-aws tag-nginx tag-17">
+	<a class="thumb tone-blue" href="index.htmlarchives/%e4%bb%8e%e8%85%be%e8%ae%af%e4%ba%91%e8%bf%81%e7%a7%bb%e5%88%b0%e9%98%bf%e9%87%8c%e4%ba%91.html" aria-label="从腾讯云迁移到阿里云">
+		<span class="post-badge tone-blue">云计算</span>
+					<span class="thumb-fallback">WEB</span>
+			</a>
+	<div class="post-body">
+		<div class="meta">
+			<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>2024-05-28</span>
+			<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span>1.1k</span>
+		</div>
+		<h2 class="post-title"><a href="index.htmlarchives/%e4%bb%8e%e8%85%be%e8%ae%af%e4%ba%91%e8%bf%81%e7%a7%bb%e5%88%b0%e9%98%bf%e9%87%8c%e4%ba%91.html">从腾讯云迁移到阿里云</a></h2>
+		<p class="excerpt">记录从腾讯云迁移到阿里云的完整流程，包括网络、存储与服务配置等实战经验。</p>
+		<a class="read-more" href="index.htmlarchives/%e4%bb%8e%e8%85%be%e8%ae%af%e4%ba%91%e8%bf%81%e7%a7%bb%e5%88%b0%e9%98%bf%e9%87%8c%e4%ba%91.html">阅读全文 →</a>
+	</div>
+</article>
+									<article class="post-card post-14 post type-post status-publish format-standard hentry category-5 tag-django tag-nginx tag-22">
+	<a class="thumb tone-lime" href="index.htmlarchives/django-%e7%94%9f%e4%ba%a7%e7%8e%af%e5%a2%83%e4%b8%ad%e7%9a%84%e5%ae%89%e5%85%a8%e8%ae%be%e7%bd%ae.html" aria-label="Django 生产环境中的安全设置">
+		<span class="post-badge tone-lime">安全</span>
+					<span class="thumb-fallback">django</span>
+			</a>
+	<div class="post-body">
+		<div class="meta">
+			<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>2024-05-25</span>
+			<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span>1.1k</span>
+		</div>
+		<h2 class="post-title"><a href="index.htmlarchives/django-%e7%94%9f%e4%ba%a7%e7%8e%af%e5%a2%83%e4%b8%ad%e7%9a%84%e5%ae%89%e5%85%a8%e8%ae%be%e7%bd%ae.html">Django 生产环境中的安全设置</a></h2>
+		<p class="excerpt">分享 Django 在生产环境中必须关注的安全点与最佳实践，守护你的 Web 应用。 关闭 DEBUG 配置 ALLOWED_HOSTS 启用 HTTPS</p>
+		<a class="read-more" href="index.htmlarchives/django-%e7%94%9f%e4%ba%a7%e7%8e%af%e5%a2%83%e4%b8%ad%e7%9a%84%e5%ae%89%e5%85%a8%e8%ae%be%e7%bd%ae.html">阅读全文 →</a>
+	</div>
+</article>
+									<article class="post-card post-15 post type-post status-publish format-standard hentry category-2 tag-django tag-python">
+	<a class="thumb tone-green" href="index.htmlarchives/django-%e8%b0%83%e8%af%95-debug.html" aria-label="Django 调试 debug">
+		<span class="post-badge tone-green">后端开发</span>
+					<span class="thumb-fallback">django</span>
+			</a>
+	<div class="post-body">
+		<div class="meta">
+			<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>2024-05-22</span>
+			<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span>1.2k</span>
+		</div>
+		<h2 class="post-title"><a href="index.htmlarchives/django-%e8%b0%83%e8%af%95-debug.html">Django 调试 debug</a></h2>
+		<p class="excerpt">掌握 Django Debug Toolbar 的各种用法，让你调试更高效。</p>
+		<a class="read-more" href="index.htmlarchives/django-%e8%b0%83%e8%af%95-debug.html">阅读全文 →</a>
+	</div>
+</article>
+									<article class="post-card post-16 post type-post status-publish format-standard hentry category-3 tag-redis tag-23">
+	<a class="thumb tone-orange" href="index.htmlarchives/redis-%e7%9a%84%e7%ad%96%e7%95%a5%e6%8c%81%e4%b9%85%e5%8c%96%ef%bc%9ardb-%e4%b8%8e-aof.html" aria-label="Redis 的策略持久化：RDB 与 AOF">
+		<span class="post-badge tone-orange">数据库</span>
+					<span class="thumb-fallback">redis</span>
+			</a>
+	<div class="post-body">
+		<div class="meta">
+			<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>2024-05-20</span>
+			<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span>1.2k</span>
+		</div>
+		<h2 class="post-title"><a href="index.htmlarchives/redis-%e7%9a%84%e7%ad%96%e7%95%a5%e6%8c%81%e4%b9%85%e5%8c%96%ef%bc%9ardb-%e4%b8%8e-aof.html">Redis 的策略持久化：RDB 与 AOF</a></h2>
+		<p class="excerpt">深入理解 Redis 的两种持久化机制：RDB 与 AOF 的原理、区别、适用场景与配置建议。</p>
+		<a class="read-more" href="index.htmlarchives/redis-%e7%9a%84%e7%ad%96%e7%95%a5%e6%8c%81%e4%b9%85%e5%8c%96%ef%bc%9ardb-%e4%b8%8e-aof.html">阅读全文 →</a>
+	</div>
+</article>
+									<article class="post-card post-17 post type-post status-publish format-standard hentry category-8 tag-python">
+	<a class="thumb tone-cyan" href="index.htmlarchives/python-3-10-%e6%96%b0%e7%89%b9%e6%80%a7%e4%bb%8b%e7%bb%8d.html" aria-label="Python 3.10 新特性介绍">
+		<span class="post-badge tone-cyan">开发工具</span>
+					<span class="thumb-fallback">Python</span>
+			</a>
+	<div class="post-body">
+		<div class="meta">
+			<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>2024-05-18</span>
+			<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span>1.2k</span>
+		</div>
+		<h2 class="post-title"><a href="index.htmlarchives/python-3-10-%e6%96%b0%e7%89%b9%e6%80%a7%e4%bb%8b%e7%bb%8d.html">Python 3.10 新特性介绍</a></h2>
+		<p class="excerpt">帮你快速了解 Python 3.10 的亮点新特性，提升开发效率。</p>
+		<a class="read-more" href="index.htmlarchives/python-3-10-%e6%96%b0%e7%89%b9%e6%80%a7%e4%bb%8b%e7%bb%8d.html">阅读全文 →</a>
+	</div>
+</article>
+									<article class="post-card post-18 post type-post status-publish format-standard hentry category-3 tag-api tag-redis tag-23">
+	<a class="thumb tone-orange" href="index.htmlarchives/%e4%bd%bf%e7%94%a8-redis-%e5%ae%9e%e7%8e%b0%e9%ab%98%e5%b9%b6%e5%8f%91%e5%88%86%e5%b8%83%e5%bc%8f%e9%99%90%e6%b5%81%e7%9a%84%e6%80%9d%e8%b7%af.html" aria-label="使用 Redis 实现高并发分布式限流的思路">
+		<span class="post-badge tone-orange">数据库</span>
+					<span class="thumb-fallback">redis</span>
+			</a>
+	<div class="post-body">
+		<div class="meta">
+			<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>2024-05-15</span>
+			<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span>1.3k</span>
+		</div>
+		<h2 class="post-title"><a href="index.htmlarchives/%e4%bd%bf%e7%94%a8-redis-%e5%ae%9e%e7%8e%b0%e9%ab%98%e5%b9%b6%e5%8f%91%e5%88%86%e5%b8%83%e5%bc%8f%e9%99%90%e6%b5%81%e7%9a%84%e6%80%9d%e8%b7%af.html">使用 Redis 实现高并发分布式限流的思路</a></h2>
+		<p class="excerpt">一文带你从原理到实现，设计一个高性能、可扩展的分布式限流组件。</p>
+		<a class="read-more" href="index.htmlarchives/%e4%bd%bf%e7%94%a8-redis-%e5%ae%9e%e7%8e%b0%e9%ab%98%e5%b9%b6%e5%8f%91%e5%88%86%e5%b8%83%e5%bc%8f%e9%99%90%e6%b5%81%e7%9a%84%e6%80%9d%e8%b7%af.html">阅读全文 →</a>
+	</div>
+</article>
+									<article class="post-card post-19 post type-post status-publish format-standard hentry category-linux tag-linux tag-shell">
+	<a class="thumb tone-green" href="index.htmlarchives/%e5%9c%a8-centos-%e4%b8%8a%e4%bd%bf%e7%94%a8-u-%e7%9b%98%e5%ae%89%e8%a3%85-minimal-%e7%89%88%e6%9c%ac%e7%9a%84-centos-7-3-1611.html" aria-label="在 CentOS 上使用 U 盘安装 MINIMAL 版本的 CentOS 7.3 1611">
+		<span class="post-badge tone-green">Linux</span>
+					<span class="thumb-fallback">Linux</span>
+			</a>
+	<div class="post-body">
+		<div class="meta">
+			<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span>2024-05-12</span>
+			<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span>1.3k</span>
+		</div>
+		<h2 class="post-title"><a href="index.htmlarchives/%e5%9c%a8-centos-%e4%b8%8a%e4%bd%bf%e7%94%a8-u-%e7%9b%98%e5%ae%89%e8%a3%85-minimal-%e7%89%88%e6%9c%ac%e7%9a%84-centos-7-3-1611.html">在 CentOS 上使用 U 盘安装 MINIMAL 版本的 CentOS 7.3 1611</a></h2>
+		<p class="excerpt">手把手教你在 CentOS 上使用 U 盘安装 Minimal 版本系统，明确高效，适合服务器环境。</p>
+		<a class="read-more" href="index.htmlarchives/%e5%9c%a8-centos-%e4%b8%8a%e4%bd%bf%e7%94%a8-u-%e7%9b%98%e5%ae%89%e8%a3%85-minimal-%e7%89%88%e6%9c%ac%e7%9a%84-centos-7-3-1611.html">阅读全文 →</a>
+	</div>
+</article>
 							</div>
-							<h2 class="card-title">WordPress 主题开发最佳实践</h2>
-							<p class="card-excerpt">本文介绍 WordPress 主题开发的核心概念和最佳实践，包括主题结构、模板层次、自定义器集成等内容...</p>
-						</div>
-					</a>
-				</article>
+			
+	<nav class="navigation pagination" aria-label="Posts pagination">
+		<h2 class="screen-reader-text">Posts pagination</h2>
+		<div class="nav-links"><span aria-current="page" class="page-numbers current">1</span>
+<a class="page-numbers" href="index.htmlpage/2">2</a>
+<a class="next page-numbers" href="index.htmlpage/2">下一页</a></div>
+	</nav>			</section>
+	<aside class="sidebar">
+	<section class="widget-card profile">
+		<div class="profile-logo">
+			<img src="http://127.0.0.1:8088/wp-content/themes/kmax/assets/logo.png" alt="K-MAX">
+		</div>
+		<h2>K-MAX</h2>
+		<p>专注于后端开发、云计算与系统设计，记录技术成长，分享实战经验。</p>
+		<div class="stats">
+			<a class="stat" href="index.htmlarticles">
+				<span class="stat-icon iconify" data-icon="solar:document-text-linear" aria-hidden="true"></span>
+				<strong>11</strong><span>文章</span>
+			</a>
+			<a class="stat" href="index.htmlcategories">
+				<span class="stat-icon iconify" data-icon="solar:folder-with-files-linear" aria-hidden="true"></span>
+				<strong>8</strong><span>分类</span>
+			</a>
+			<a class="stat" href="index.htmltags">
+				<span class="stat-icon iconify" data-icon="solar:tag-linear" aria-hidden="true"></span>
+				<strong>14</strong><span>标签</span>
+			</a>
+					</div>
+			</section>
 
-				<article class="card">
-					<a href="post.html" class="card-link">
-						<div class="card-thumb">
-							<div class="thumb-placeholder">🚀</div>
-						</div>
-						<div class="card-body">
-							<div class="card-meta">
-								<span class="date">2026-05-05</span>
-								<span class="category">前端</span>
-							</div>
-							<h2 class="card-title">CSS 变量实现主题切换</h2>
-							<p class="card-excerpt">使用 CSS 自定义属性（变量）实现深色/浅色主题切换，支持动态调整配色方案...</p>
-						</div>
-					</a>
-				</article>
-
-				<article class="card">
-					<a href="post.html" class="card-link">
-						<div class="card-thumb">
-							<div class="thumb-placeholder">⚡</div>
-						</div>
-						<div class="card-body">
-							<div class="card-meta">
-								<span class="date">2026-05-04</span>
-								<span class="category">性能</span>
-							</div>
-							<h2 class="card-title">优化 WordPress 加载速度</h2>
-							<p class="card-excerpt">从数据库查询、资源加载、缓存策略三个方面优化 WordPress 站点性能...</p>
-						</div>
-					</a>
-				</article>
-
-				<article class="card">
-					<a href="post.html" class="card-link">
-						<div class="card-thumb">
-							<div class="thumb-placeholder">🎨</div>
-						</div>
-						<div class="card-body">
-							<div class="card-meta">
-								<span class="date">2026-05-03</span>
-								<span class="category">设计</span>
-							</div>
-							<h2 class="card-title">深色主题设计指南</h2>
-							<p class="card-excerpt">深色主题不只是反转颜色，需要考虑对比度、可读性、视觉层次等多个维度...</p>
-						</div>
-					</a>
-				</article>
+	<section class="widget-card widget-pad">
+		<h3 class="widget-title">代码片段</h3>
+		<div class="code-box">
+			<div class="code-head">
+				<span class="dot red"></span>
+				<span class="dot yellow"></span>
+				<span class="dot green"></span>
 			</div>
+			<pre><code><span class="code-cyan">def</span> <span class="code-yellow">hello_world</span>():
+	message = <span class="code-green">"Hello, Geek!"</span>
+	for char in message:
+		print(char, end=<span class="code-green">""</span>)
 
-			<!-- 侧边栏 -->
-			<aside class="sidebar">
-				<div class="widget">
-					<h3 class="widget-title">关于主题</h3>
-					<div class="widget-content">
-						<p>KMAX 是一款专为技术开发者设计的深色博客主题，采用霓虹青配色方案，支持双风格切换。</p>
-						<p><a href="https://github.com/kuddy-ai/wp-themes-kmax">GitHub 仓库</a></p>
+if __name__ == <span class="code-green">"__main__"</span>:
+	hello_world()</code></pre>
+		</div>
+	</section>
+
+	<section class="widget-card widget-pad">
+		<h3 class="widget-title">热门分类</h3>
+		<ul class="cat-list">
+							<li class="tone-orange">
+					<a href="index.htmlarchives/category/%e6%95%b0%e6%8d%ae%e5%ba%93">
+						<span class="cat-icon iconify" data-icon="solar:database-linear" aria-hidden="true"></span>
+						<span class="cat-name">数据库</span>
+						<span class="pill-count">3</span>
+					</a>
+				</li>
+							<li class="tone-green">
+					<a href="index.htmlarchives/category/%e5%90%8e%e7%ab%af%e5%bc%80%e5%8f%91">
+						<span class="cat-icon iconify" data-icon="solar:server-square-linear" aria-hidden="true"></span>
+						<span class="cat-name">后端开发</span>
+						<span class="pill-count">2</span>
+					</a>
+				</li>
+							<li class="tone-green">
+					<a href="index.htmlarchives/category/uncategorized">
+						<span class="cat-icon iconify" data-icon="solar:folder-with-files-linear" aria-hidden="true"></span>
+						<span class="cat-name">Uncategorized</span>
+						<span class="pill-count">1</span>
+					</a>
+				</li>
+							<li class="tone-blue">
+					<a href="index.htmlarchives/category/%e4%ba%91%e8%ae%a1%e7%ae%97">
+						<span class="cat-icon iconify" data-icon="solar:cloud-linear" aria-hidden="true"></span>
+						<span class="cat-name">云计算</span>
+						<span class="pill-count">1</span>
+					</a>
+				</li>
+							<li class="tone-lime">
+					<a href="index.htmlarchives/category/%e5%ae%89%e5%85%a8">
+						<span class="cat-icon iconify" data-icon="solar:shield-check-linear" aria-hidden="true"></span>
+						<span class="cat-name">安全</span>
+						<span class="pill-count">1</span>
+					</a>
+				</li>
+							<li class="tone-green">
+					<a href="index.htmlarchives/category/linux">
+						<span class="cat-icon iconify" data-icon="simple-icons:linux" aria-hidden="true"></span>
+						<span class="cat-name">Linux</span>
+						<span class="pill-count">1</span>
+					</a>
+				</li>
+							<li class="tone-sky">
+					<a href="index.htmlarchives/category/%e5%89%8d%e7%ab%af%e5%bc%80%e5%8f%91">
+						<span class="cat-icon iconify" data-icon="solar:code-square-linear" aria-hidden="true"></span>
+						<span class="cat-name">前端开发</span>
+						<span class="pill-count">1</span>
+					</a>
+				</li>
+					</ul>
+	</section>
+
+	<section class="widget-card widget-pad">
+		<h3 class="widget-title">热门标签</h3>
+		<div class="tags">
+			<a href="index.htmlarchives/tag/django">Django</a><a href="index.htmlarchives/tag/python">Python</a><a href="index.htmlarchives/tag/api">API</a><a href="index.htmlarchives/tag/redis">Redis</a><a href="index.htmlarchives/tag/nginx">Nginx</a><a href="index.htmlarchives/tag/%e6%80%a7%e8%83%bd%e4%bc%98%e5%8c%96">性能优化</a><a href="index.htmlarchives/tag/mysql">MySQL</a><a href="index.htmlarchives/tag/linux">Linux</a><a href="index.htmlarchives/tag/docker">Docker</a><a href="index.htmlarchives/tag/aws">AWS</a><a href="index.htmlarchives/tag/%e9%98%bf%e9%87%8c%e4%ba%91">阿里云</a><a href="index.htmlarchives/tag/shell">Shell</a><a href="index.htmlarchives/tag/%e5%89%8d%e7%ab%af">前端</a><a href="index.htmlarchives/tag/%e5%ae%89%e5%85%a8">安全</a>		</div>
+	</section>
+
+	<section class="widget-card widget-pad">
+		<h3 class="widget-title">最近热文</h3>
+		<ol class="rank-list">
+							<li>
+					<a class="rank-link" href="index.htmlarchives/hello-world.html">
+						<span class="rank-num">1</span>
+						<span class="rank-copy">
+							<span class="rank-title">Hello world!</span>
+							<span class="rank-meta">657阅读</span>
+						</span>
+					</a>
+				</li>
+										<li>
+					<a class="rank-link" href="index.htmlarchives/django-%e6%97%a5%e5%b8%b8%e8%9e%8d%e5%90%88%e5%bc%80%e5%8f%91%e5%ae%9e%e8%b7%b5.html">
+						<span class="rank-num">2</span>
+						<span class="rank-copy">
+							<span class="rank-title">Django 日常融合开发实践</span>
+							<span class="rank-meta">1.0k阅读</span>
+						</span>
+					</a>
+				</li>
+										<li>
+					<a class="rank-link" href="index.htmlarchives/mysql-5-7-%e5%8d%87%e7%ba%a7%e5%88%b0-mysql-8-0.html">
+						<span class="rank-num">3</span>
+						<span class="rank-copy">
+							<span class="rank-title">MySQL 5.7 升级到 MySQL 8.0</span>
+							<span class="rank-meta">1.1k阅读</span>
+						</span>
+					</a>
+				</li>
+										<li>
+					<a class="rank-link" href="index.htmlarchives/%e4%bb%8e%e8%85%be%e8%ae%af%e4%ba%91%e8%bf%81%e7%a7%bb%e5%88%b0%e9%98%bf%e9%87%8c%e4%ba%91.html">
+						<span class="rank-num">4</span>
+						<span class="rank-copy">
+							<span class="rank-title">从腾讯云迁移到阿里云</span>
+							<span class="rank-meta">1.1k阅读</span>
+						</span>
+					</a>
+				</li>
+										<li>
+					<a class="rank-link" href="index.htmlarchives/django-%e7%94%9f%e4%ba%a7%e7%8e%af%e5%a2%83%e4%b8%ad%e7%9a%84%e5%ae%89%e5%85%a8%e8%ae%be%e7%bd%ae.html">
+						<span class="rank-num">5</span>
+						<span class="rank-copy">
+							<span class="rank-title">Django 生产环境中的安全设置</span>
+							<span class="rank-meta">1.1k阅读</span>
+						</span>
+					</a>
+				</li>
+								</ol>
+	</section>
+</aside>
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-grid">
+		<div>
+			<a class="brand footer-brand" href="index.html>
+				<span class="brand-mark">
+					<img src="http://127.0.0.1:8088/wp-content/themes/kmax/assets/logo.png" alt="K-MAX">
+				</span>
+				<span>K-MAX</span>
+			</a>
+			<p>热爱技术、拥抱开源，构建更好的开发者社区。</p>
+					</div>
+		<div>
+			<h3 class="footer-title">导航</h3>
+			<div class="footer-links"><span class="muted">请在 外观 → 自定义 中选择菜单。</span></div>		</div>
+		<div>
+			<h3 class="footer-title">友情链接</h3>
+			<div class="footer-links"><span class="muted">请在 外观 → 自定义 中选择菜单。</span></div>		</div>
+		<div>
+			<h3 class="footer-title">Geek 终端</h3>
+			<div class="terminal-widgets">
+				<div class="terminal-random">
+					<div class="term-label">今日命令</div>
+					<div class="term-content" id="term-random-cmd">
+						<code class="term-prompt">$ journalctl -xe</code>
+						<p class="term-desc">当服务挂掉时，先问问日志怎么说。</p>
+					</div>
+					<button type="button" class="term-swap" onclick="swapRandomCommand()">[ 换一条 ]</button>
+				</div>
+				<div class="terminal-status">
+					<div class="term-label">Geek NODE</div>
+					<div class="term-htop">
+						<div class="htop-header">
+							<span class="htop-col htop-name">TASK</span>
+							<span class="htop-col htop-val">VALUE</span>
+						</div>
+						<div class="htop-row">
+							<span class="htop-col htop-name">Uptime</span>
+							<span class="htop-col htop-val">
+								727							d</span>
+						</div>
+						<div class="htop-row">
+							<span class="htop-col htop-name">Coffee</span>
+							<span class="htop-col htop-val">99%</span>
+						</div>
+						<div class="htop-row">
+							<span class="htop-col htop-name">Bugs</span>
+							<span class="htop-col htop-val">999+</span>
+						</div>
+						<div class="htop-row">
+							<span class="htop-col htop-name">Mood</span>
+							<span class="htop-col htop-val term-blink">compiling...</span>
+						</div>
 					</div>
 				</div>
-
-				<div class="widget">
-					<h3 class="widget-title">主题特性</h3>
-					<ul class="widget-list">
-						<li>✨ 深色主题设计</li>
-						<li>🎯 霓虹青配色</li>
-						<li>🌓 双风格切换</li>
-						<li>📱 响应式布局</li>
-						<li>🔍 搜索功能</li>
-						<li>🏷️ 分类标签</li>
-					</ul>
-				</div>
-
-				<div class="widget">
-					<h3 class="widget-title">分类</h3>
-					<ul class="widget-list">
-						<li><a href="archive.html">技术 (12)</a></li>
-						<li><a href="archive.html">前端 (8)</a></li>
-						<li><a href="archive.html">性能 (5)</a></li>
-						<li><a href="archive.html">设计 (3)</a></li>
-					</ul>
-				</div>
-
-				<div class="widget">
-					<h3 class="widget-title">访问统计</h3>
-					<div class="stats">
-						<span class="stat-item">文章 <strong>30</strong> 篇</span>
-						<span class="stat-item">分类 <strong>4</strong> 个</span>
-						<span class="stat-item">访问 <strong>12,800</strong></span>
+				<div class="terminal-egg">
+					<div class="term-label">终端</div>
+					<div class="term-output" id="term-output">
+						<div class="term-line"><span class="term-cyan">Geek Terminal</span></div>
+						<div class="term-line term-muted">type <span class="term-cyan">help</span> 开始摸鱼</div>
 					</div>
+					<form class="term-input-row" onsubmit="return handleTerminal(event)">
+						<span class="term-prompt-sign">&gt;</span>
+						<input type="text" id="term-input" placeholder="输入命令..." autocomplete="off" spellcheck="false">
+					</form>
 				</div>
-			</aside>
-		</div>
-	</main>
-
-	<!-- 页脚 -->
-	<footer class="footer">
-		<div class="wrap footer-inner">
-			<div class="footer-brand">
-				<span class="brand-name">K-MAX</span>
-				<span class="brand-desc">深色技术博客主题</span>
-			</div>
-			<div class="footer-links">
-				<a href="https://github.com/kuddy-ai/wp-themes-kmax">GitHub</a>
-				<a href="https://wordpress.org">WordPress</a>
-			</div>
-			<div class="footer-copy">
-				© 2026 Kuddy. Theme Demo.
 			</div>
 		</div>
-	</footer>
-
-	<!-- 风格切换按钮 -->
-	<div class="theme-toggle">
-		<button class="btn-green active" onclick="setTheme('green')">极客绿</button>
-		<button class="btn-purple" onclick="setTheme('purple')">霓虹紫</button>
 	</div>
+	<div class="wrap copyright">
+		© 2026 K-MAX版权所有.			</div>
+</footer>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/kmax/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script src="http://127.0.0.1:8088/wp-content/themes/kmax/assets/js/kmax.js?ver=0.3.14" id="kmax-cover-tone-js"></script>
+<script src="https://code.iconify.design/3/3.1.1/iconify.min.js?ver=3.1.1" id="iconify-js"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"http://127.0.0.1:8088/wp-includes/js/wp-emoji-release.min.js?ver=6.9.4"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+const a=JSON.parse(document.getElementById("wp-emoji-settings").textContent),o=(window._wpemojiSettings=a,"wpEmojiSettingsSupports"),s=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const a=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===a[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,a){let r;const o=(r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),s=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(e=>{s[e]=t(o,e,n,a)}),s}function r(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}a.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(s),u.toString(),c.toString(),p.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"});const r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=e=>{i(n=e.data),r.terminate(),t(n)})}catch(e){}i(n=f(s,u,c,p))}t(n)}).then(e=>{for(const n in e)a.supports[n]=e[n],a.supports.everything=a.supports.everything&&a.supports[n],"flag"!==n&&(a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&a.supports[n]);var t;a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&!a.supports.flag,a.supports.everything||((t=a.source||{}).concatemoji?r(t.concatemoji):t.wpemoji&&t.twemoji&&(r(t.twemoji),r(t.wpemoji)))});
+//# sourceURL=http://127.0.0.1:8088/wp-includes/js/wp-emoji-loader.min.js
+</script>
 
-	<!-- Demo 标识 -->
-	<div class="demo-badge">
-		这是静态 Demo | <a href="https://github.com/kuddy-ai/wp-themes-kmax">查看源码</a>
-	</div>
+<style>
+.theme-toggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  display: flex;
+  gap: 8px;
+  background: rgba(6, 17, 29, 0.9);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.theme-toggle button {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: all 0.2s;
+}
+.theme-toggle button.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--bg);
+}
+.theme-toggle button:hover:not(.active) {
+  border-color: var(--cyan);
+}
+.demo-badge {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 1000;
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(6, 17, 29, 0.9);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.demo-badge a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+.demo-badge a:hover {
+  color: var(--green);
+}
+</style>
+<div class="theme-toggle">
+  <button class="btn-green active" onclick="setTheme('green')">极客绿</button>
+  <button class="btn-purple" onclick="setTheme('purple')">霓虹紫</button>
+</div>
+<div class="demo-badge">
+  这是静态 Demo | <a href="https://github.com/kuddy-ai/wp-themes-kmax">查看源码</a>
+</div>
+<script>
+(function() {
+  function setTheme(theme) {
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('.theme-toggle button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    if (theme === 'purple') {
+      root.classList.add('theme-purple');
+      buttons[1].classList.add('active');
+    } else {
+      root.classList.remove('theme-purple');
+      buttons[0].classList.add('active');
+    }
+    localStorage.setItem('kmax-theme', theme);
+  }
+  window.setTheme = setTheme;
+  const savedTheme = localStorage.getItem('kmax-theme');
+  if (savedTheme) setTheme(savedTheme);
+})();
+</script>
 
-	<script>
-		function setTheme(theme) {
-			const root = document.documentElement;
-			const buttons = document.querySelectorAll('.theme-toggle button');
-
-			buttons.forEach(btn => btn.classList.remove('active'));
-
-			if (theme === 'purple') {
-				root.style.setProperty('--green', '#a855f7');
-				root.style.setProperty('--cyan', '#c084fc');
-				buttons[1].classList.add('active');
-			} else {
-				root.style.setProperty('--green', '#26e184');
-				root.style.setProperty('--cyan', '#13d7e6');
-				buttons[0].classList.add('active');
-			}
-
-			localStorage.setItem('kmax-theme', theme);
-		}
-
-		// 加载保存的主题
-		const savedTheme = localStorage.getItem('kmax-theme');
-		if (savedTheme) {
-			setTheme(savedTheme);
-		}
-	</script>
 </body>
 </html>
