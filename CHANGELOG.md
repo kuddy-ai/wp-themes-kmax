@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.41](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.40...0.3.41) (2026-05-07)
+
+
+### Bug Fixes
+
+* **demo:** 修复 Demo 生成脚本的 URL 转换问题 ([#170](https://github.com/kuddy-ai/wp-themes-kmax/issues/170)) ([10b2d6a](https://github.com/kuddy-ai/wp-themes-kmax/commit/10b2d6a6805761bc5ed8c4820d63573108c09285)), closes [#169](https://github.com/kuddy-ai/wp-themes-kmax/issues/169)
+
+
+### Documentation
+
+* **claude:** 明确 commit scope 应为功能点而非 issue 编号 ([#171](https://github.com/kuddy-ai/wp-themes-kmax/issues/171)) ([3d20b45](https://github.com/kuddy-ai/wp-themes-kmax/commit/3d20b45ffce3ec0f6ab01722e2b7fa1428d78094))
+
 ## [0.3.40](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.39...0.3.40) (2026-05-07)
 
 
