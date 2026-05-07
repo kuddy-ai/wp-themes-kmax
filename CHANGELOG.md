@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.42](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.41...0.3.42) (2026-05-07)
+
+
+### Bug Fixes
+
+* **demo:** 修复首页链接正则并添加 assets 同步 ([#174](https://github.com/kuddy-ai/wp-themes-kmax/issues/174)) ([c6af8d5](https://github.com/kuddy-ai/wp-themes-kmax/commit/c6af8d5beb31a64367d495ae0a5f399454b078c1)), closes [#173](https://github.com/kuddy-ai/wp-themes-kmax/issues/173)
+
 ## [0.3.41](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.40...0.3.41) (2026-05-07)
 
 
