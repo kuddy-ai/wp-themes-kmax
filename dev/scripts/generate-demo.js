@@ -143,9 +143,8 @@ function removeWpInlineStyles(html) {
  * 转换链接为相对链接
  */
 function convertLinks(html) {
-  // 首页链接 (支持 127.0.0.1 和 localhost，保留结尾引号)
-  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/"/g, 'href="index.html"');
-  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088"/g, 'href="index.html"');
+  // 首页链接 (精确匹配站点根路径，支持 127.0.0.1 和 localhost)
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/?"/g, 'href="index.html"');
 
   // 文章链接 (包含日期格式或 slug)
   html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/\d{4}\/\d{2}\/\d{2}\/[^"]+\/"/g, 'href="post.html"');
@@ -236,6 +235,32 @@ function syncStyleCss() {
 }
 
 /**
+ * 同步 assets 目录
+ */
+function syncAssets() {
+  const srcAssets = path.join(SRC_DIR, 'assets');
+  const docsAssets = path.join(DOCS_DIR, 'assets');
+
+  if (fs.existsSync(srcAssets)) {
+    // 确保 docs/assets 目录存在
+    if (!fs.existsSync(docsAssets)) {
+      fs.mkdirSync(docsAssets, { recursive: true });
+    }
+
+    // 复制所有文件
+    const files = fs.readdirSync(srcAssets);
+    for (const file of files) {
+      const srcFile = path.join(srcAssets, file);
+      const docsFile = path.join(docsAssets, file);
+      if (fs.statSync(srcFile).isFile()) {
+        fs.copyFileSync(srcFile, docsFile);
+      }
+    }
+    console.log('✓ 已同步 assets 目录');
+  }
+}
+
+/**
  * 主函数
  */
 function generateDemo() {
@@ -246,8 +271,9 @@ function generateDemo() {
     fs.mkdirSync(DOCS_DIR, { recursive: true });
   }
 
-  // 同步 style.css
+  // 同步静态资源
   syncStyleCss();
+  syncAssets();
 
   for (const pageConfig of PAGES) {
     console.log(`📄 正在获取: ${pageConfig.name} (${pageConfig.url})`);
