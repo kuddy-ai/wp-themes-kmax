@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.40](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.39...0.3.40) (2026-05-07)
+
+
+### Features
+
+* **issue-164:** 添加 Demo 自动生成脚本，从 WordPress 输出同步 Demo 文件 ([#167](https://github.com/kuddy-ai/wp-themes-kmax/issues/167)) ([80d4880](https://github.com/kuddy-ai/wp-themes-kmax/commit/80d4880bf4446a9ac9f318808f9511596997b963))
+
 ## [0.3.39](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.38...0.3.39) (2026-05-06)
 
 
