@@ -42,8 +42,10 @@ feat 分支 → PR → main（直接发布）
 
 - 格式：`type(scope): 中文摘要`
 - 类型：`feat` `fix` `perf` `docs` `refactor` `test` `chore`
+- scope：功能点或模块名称（如 `demo`、`customizer`、`footer`），**禁止使用 issue 编号**
 - 类型和作用域用英文，摘要用中文
 - 禁止添加 `Co-Authored-By` 行
+- 示例：`fix(demo): 修复 URL 转换问题`、`feat(customizer): 添加社交链接控件`
 
 ## Issue 规范
 
