@@ -146,36 +146,89 @@ function convertLinks(html) {
   // 首页链接 (精确匹配站点根路径，支持 127.0.0.1 和 localhost)
   html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/?"/g, 'href="index.html"');
 
-  // 文章链接 (包含日期格式或 slug)
-  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/\d{4}\/\d{2}\/\d{2}\/[^"]+\/"/g, 'href="post.html"');
-  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/[^"=]+(?<!\.(jpg|png|gif|css|js|svg))\/"/g, 'href="post.html"');
+  // 文章链接 - archives/slug.html 格式（包含 URL encoded 中文）
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/archives\/[^"]+\.html[^"]*"/g, 'href="post.html"');
 
-  // 分类链接
-  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/category\/[^"]+\/?"/g, 'href="archive.html"');
+  // 文章链接 - 日期格式
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/\d{4}\/\d{2}\/\d{2}\/[^"]+"/g, 'href="post.html"');
 
-  // 标签链接
-  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/tag\/[^"]+\/?"/g, 'href="archive.html"');
+  // 分类链接 - archives/category/slug 格式
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/archives\/category\/[^"]+"/g, 'href="archive.html"');
 
-  // 作者链接
-  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/author\/[^"]+\/?"/g, 'href="index.html"');
+  // 分类链接 - category/slug 格式
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/category\/[^"]+"/g, 'href="archive.html"');
+
+  // 标签链接 - archives/tag/slug 格式
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/archives\/tag\/[^"]+"/g, 'href="archive.html"');
+
+  // 标签链接 - tag/slug 格式
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/tag\/[^"]+"/g, 'href="archive.html"');
+
+  // 作者链接 - archives/author/slug 格式
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/archives\/author\/[^"]+"/g, 'href="index.html"');
+
+  // 作者链接 - author/slug 格式
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/author\/[^"]+"/g, 'href="index.html"');
 
   // 归档链接
   html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/(archives|articles|categories|tags)\/?"/g, 'href="archive.html"');
 
+  // 分页链接
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/page\/\d+[^"]*"/g, 'href="index.html"');
+
   // 搜索链接
   html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/\?s=[^"]+"/g, 'href="index.html"');
+
+  // Feed 链接（RSS 不适用于静态页面）
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/feed[^"]*"/g, '');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/comments\/feed[^"]*"/g, '');
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/[^"]*\/feed[^"]*"/g, '');
+
+  // 移除 RSS link 标签
+  html = html.replace(/<link rel=["']alternate["'] type=["']application\/rss\+xml["'][^>]*>/gi, '');
+
+  // 移除 EditURI (xmlrpc.php)
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/xmlrpc\.php[^"]*"/g, '');
+  html = html.replace(/<link rel=["']EditURI["'][^>]*>/gi, '');
+
+  // 移除 canonical 链接
+  html = html.replace(/<link rel=["']canonical["'][^>]*>/gi, '');
+
+  // 移除评论 replytocom 链接
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/[^"]*\?replytocom=\d+[^"]*"/g, 'href="post.html#comments"');
 
   // 移除 wp-content/uploads 图片链接
   html = html.replace(/src="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-content\/uploads\/[^"]+"/g, 'src="assets/logo.png"');
   html = html.replace(/srcset="[^"]*wp-content\/uploads[^"]*"/g, '');
 
   // 转换主题资源 URL (logo.png 等)
-  html = html.replace(/src="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-content\/themes\/kmax\/assets\/[^"]+"/g, 'src="assets/logo.png"');
+  html = html.replace(/src="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-content\/themes\/kmax\/assets\/logo\.png[^"]*"/g, 'src="assets/logo.png"');
+
+  // 转换 kmax.js 脚本链接
+  html = html.replace(/src="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-content\/themes\/kmax\/assets\/js\/kmax\.js[^"]*"/g, 'src="assets/js/kmax.js"');
 
   // 移除 REST API 和 admin 相关链接
   html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-json[^"]+"/g, '');
   html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-admin[^"]+"/g, '');
   html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/wp-login[^"]+"/g, '');
+
+  // 移除 oembed 链接
+  html = html.replace(/<link rel=["']alternate["'] title=["']oEmbed[^>]*>/gi, '');
+
+  // 移除 shortlink
+  html = html.replace(/<link rel=["']shortlink["'][^>]*>/gi, '');
+
+  // 移除 emoji JSON URL（替换为空字符串）
+  html = html.replace(/"concatemoji":"http:\/\/(127\.0\.0\.1|localhost):8088[^"]*"/g, '"concatemoji":""');
+
+  // 移除 sourceURL 注释
+  html = html.replace(/\/\/# sourceURL=http:\/\/(127\.0\.0\.1|localhost):8088[^\n]*\n/g, '');
+
+  // 移除 rel='shortlink' href 属性
+  html = html.replace(/href='http:\/\/(127\.0\.0\.1|localhost):8088\/\?p=[^']+'/g, '');
+
+  // 移除随机文章链接
+  html = html.replace(/href="http:\/\/(127\.0\.0\.1|localhost):8088\/\?kmax_random[^"]+"/g, 'href="post.html"');
 
   // 移除 action 属性
   html = html.replace(/action="http:\/\/(127\.0\.0\.1|localhost):8088[^"]+"/g, 'action="#"');
@@ -235,27 +288,30 @@ function syncStyleCss() {
 }
 
 /**
- * 同步 assets 目录
+ * 同步 assets 目录（递归复制）
  */
 function syncAssets() {
   const srcAssets = path.join(SRC_DIR, 'assets');
   const docsAssets = path.join(DOCS_DIR, 'assets');
 
   if (fs.existsSync(srcAssets)) {
-    // 确保 docs/assets 目录存在
-    if (!fs.existsSync(docsAssets)) {
-      fs.mkdirSync(docsAssets, { recursive: true });
-    }
-
-    // 复制所有文件
-    const files = fs.readdirSync(srcAssets);
-    for (const file of files) {
-      const srcFile = path.join(srcAssets, file);
-      const docsFile = path.join(docsAssets, file);
-      if (fs.statSync(srcFile).isFile()) {
-        fs.copyFileSync(srcFile, docsFile);
+    // 递归复制 assets 目录
+    function copyDir(src, dest) {
+      if (!fs.existsSync(dest)) {
+        fs.mkdirSync(dest, { recursive: true });
+      }
+      const entries = fs.readdirSync(src, { withFileTypes: true });
+      for (const entry of entries) {
+        const srcPath = path.join(src, entry.name);
+        const destPath = path.join(dest, entry.name);
+        if (entry.isDirectory()) {
+          copyDir(srcPath, destPath);
+        } else {
+          fs.copyFileSync(srcPath, destPath);
+        }
       }
     }
+    copyDir(srcAssets, docsAssets);
     console.log('✓ 已同步 assets 目录');
   }
 }
