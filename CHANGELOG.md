@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.46](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.45...0.3.46) (2026-05-09)
+
+
+### Documentation
+
+* 恢复 README badge 颜色为默认值 ( closes [#185](https://github.com/kuddy-ai/wp-themes-kmax/issues/185) ) ([#186](https://github.com/kuddy-ai/wp-themes-kmax/issues/186)) ([6fdb41e](https://github.com/kuddy-ai/wp-themes-kmax/commit/6fdb41e48211c8236faf616c2fd59f9c45b726f6))
+
 ## [0.3.45](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.44...0.3.45) (2026-05-09)
 
 
