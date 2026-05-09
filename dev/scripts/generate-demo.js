@@ -243,6 +243,11 @@ function ensureStyleLink(html) {
   // 移除 WordPress 注册的主题样式链接
   html = html.replace(/<link rel="stylesheet" id="kmax-style-css"[^>]*>/gi, '');
 
+  // 添加 favicon link
+  if (!html.includes('favicon.ico')) {
+    html = html.replace('</head>', '<link rel="icon" href="favicon.ico">\n</head>');
+  }
+
   // 检查是否已有 style.css 链接
   if (!html.includes('href="style.css"')) {
     html = html.replace('</head>', '<link rel="stylesheet" href="style.css">\n</head>');
@@ -284,6 +289,24 @@ function syncStyleCss() {
   if (fs.existsSync(srcStyle)) {
     fs.copyFileSync(srcStyle, docsStyle);
     console.log('✓ 已同步 style.css');
+  }
+}
+
+/**
+ * 生成 favicon.ico
+ */
+function generateFavicon() {
+  const srcLogo = path.join(SRC_DIR, 'assets/logo.png');
+  const docsFavicon = path.join(DOCS_DIR, 'favicon.ico');
+
+  if (fs.existsSync(srcLogo)) {
+    // 使用 ImageMagick 将 logo.png 转换为 favicon.ico
+    try {
+      execSync(`convert "${srcLogo}" -resize 32x32 "${docsFavicon}"`, { encoding: 'utf8' });
+      console.log('✓ 已生成 favicon.ico');
+    } catch (error) {
+      console.warn('⚠ 无法生成 favicon.ico (ImageMagick 未安装)');
+    }
   }
 }
 
@@ -330,6 +353,7 @@ function generateDemo() {
   // 同步静态资源
   syncStyleCss();
   syncAssets();
+  generateFavicon();
 
   for (const pageConfig of PAGES) {
     console.log(`📄 正在获取: ${pageConfig.name} (${pageConfig.url})`);
