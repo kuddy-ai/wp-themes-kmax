@@ -3,9 +3,9 @@
 [![Release](https://github.com/kuddy-ai/wp-themes-kmax/actions/workflows/release.yml/badge.svg)](https://github.com/kuddy-ai/wp-themes-kmax/actions/workflows/release.yml)
 [![codecov](https://codecov.io/gh/kuddy-ai/wp-themes-kmax/badge.svg?branch=main)](https://codecov.io/gh/kuddy-ai/wp-themes-kmax)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-blue.svg)](https://wordpress.org/)
-[![PHP](https://img.shields.io/badge/PHP-8.0%2B-purple.svg)](https://www.php.net/)
-[![Latest Release](https://img.shields.io/github/release/kuddy-ai/wp-themes-kmax?include_prereleases)](https://github.com/kuddy-ai/wp-themes-kmax/releases)
+[![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759B.svg)](https://wordpress.org/)
+[![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4.svg)](https://www.php.net/)
+[![Latest Release](https://img.shields.io/github/release/kuddy-ai/wp-themes-kmax?include_prereleases&label=release&color=blue)](https://github.com/kuddy-ai/wp-themes-kmax/releases)
 
 # K-MAX WordPress 主题
 

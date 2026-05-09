@@ -1,0 +1,10 @@
+name: "Custom CodeQL Configuration"
+
+# 排除 Demo 静态文件（docs 目录包含 WordPress 生成的压缩代码）
+paths-ignore:
+  - 'docs/**'
+  - '**/*.min.js'
+
+# 只关注安全相关查询
+queries:
+  - uses: security-and-quality
