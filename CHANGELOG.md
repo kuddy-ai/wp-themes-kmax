@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.44](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.43...0.3.44) (2026-05-09)
+
+
+### Bug Fixes
+
+* **demo:** 清除所有 127.0.0.1 链接并完善资源同步 ([#178](https://github.com/kuddy-ai/wp-themes-kmax/issues/178)) ([344d72d](https://github.com/kuddy-ai/wp-themes-kmax/commit/344d72d66d72b022e31da6d6bb308bbd8979b50b))
+
 ## [0.3.43](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.42...0.3.43) (2026-05-09)
 
 
