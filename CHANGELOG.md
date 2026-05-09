@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.45](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.44...0.3.45) (2026-05-09)
+
+
+### Bug Fixes
+
+* **demo:** 添加 favicon.ico 支持 ( closes [#182](https://github.com/kuddy-ai/wp-themes-kmax/issues/182) ) ([#183](https://github.com/kuddy-ai/wp-themes-kmax/issues/183)) ([38018ca](https://github.com/kuddy-ai/wp-themes-kmax/commit/38018ca9d4c9078cf2644ca048b8c60cf0e2f154))
+
 ## [0.3.44](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.43...0.3.44) (2026-05-09)
 
 
