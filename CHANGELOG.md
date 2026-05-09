@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.43](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.42...0.3.43) (2026-05-09)
+
+
+### Bug Fixes
+
+* **ci:** 配置 CodeQL 排除 docs 目录 ([#176](https://github.com/kuddy-ai/wp-themes-kmax/issues/176)) ([21dd862](https://github.com/kuddy-ai/wp-themes-kmax/commit/21dd862824d5e2ca383f1617ed5e51d7d5336687))
+
 ## [0.3.42](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.41...0.3.42) (2026-05-07)
 
 
