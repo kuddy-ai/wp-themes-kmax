@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.51](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.50...0.3.51) (2026-05-10)
+
+
+### Features
+
+* **user-system:** 新增前台用户系统（注册/登录/用户中心/资料/改密 + 后台访问限制） ([72d6a38](https://github.com/kuddy-ai/wp-themes-kmax/commit/72d6a38032f0b660bfd82166b662f5635cfc44cc))
+
 ## [0.3.50](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.49...0.3.50) (2026-05-10)
 
 
