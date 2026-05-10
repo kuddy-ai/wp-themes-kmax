@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.48](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.47...0.3.48) (2026-05-10)
+
+
+### Features
+
+* **views:** 支持 Post Views Counter 等插件的真实阅读量 ([64201e7](https://github.com/kuddy-ai/wp-themes-kmax/commit/64201e73d2f4fd8bef4be8fd43ed2278be639b94))
+* **views:** 支持 Post Views Counter 等插件的真实阅读量 ([453f839](https://github.com/kuddy-ai/wp-themes-kmax/commit/453f839e2d236ecffbb720b8728df4fdf9aa3257))
+
 ## [0.3.47](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.46...0.3.47) (2026-05-10)
 
 
