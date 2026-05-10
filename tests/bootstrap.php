@@ -54,6 +54,18 @@ if ( ! class_exists( 'WP_User' ) ) {
 	class WP_User {
 		public int $ID = 0;
 		public string $display_name = '';
+		public string $user_login = '';
+		public string $user_email = '';
+		public string $user_pass = '';
+		public string $user_registered = '';
+		public array $roles = array();
+	}
+}
+if ( ! class_exists( 'WP_Post' ) ) {
+	class WP_Post {
+		public int $ID = 0;
+		public string $post_content = '';
+		public string $post_status = 'publish';
 	}
 }
 
@@ -86,3 +98,8 @@ require_once __DIR__ . '/../src/inc/theme-setup.php';
 require_once __DIR__ . '/../src/inc/assets.php';
 require_once __DIR__ . '/../src/inc/block-patterns.php';
 require_once __DIR__ . '/../src/inc/login.php';
+require_once __DIR__ . '/../src/inc/user-system/helpers.php';
+require_once __DIR__ . '/../src/inc/user-system/auth.php';
+require_once __DIR__ . '/../src/inc/user-system/handlers.php';
+require_once __DIR__ . '/../src/inc/user-system/shortcodes.php';
+require_once __DIR__ . '/../src/inc/user-system/bootstrap.php';
