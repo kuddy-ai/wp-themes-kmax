@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.47](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.46...0.3.47) (2026-05-10)
+
+
+### Bug Fixes
+
+* **markdown:** 兼容 Markup Markdown 等 Markdown 渲染插件 ([2ee9eab](https://github.com/kuddy-ai/wp-themes-kmax/commit/2ee9eaba483b3b21473563dd0cd29916be3abe1a))
+* **markdown:** 兼容 Markup Markdown 等 Markdown 渲染插件 ([a3e7938](https://github.com/kuddy-ai/wp-themes-kmax/commit/a3e7938e9175a0a4213a2abc3581115e29384e75))
+
 ## [0.3.46](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.45...0.3.46) (2026-05-09)
 
 
