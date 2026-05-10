@@ -23,11 +23,11 @@ get_header(); ?>
 			$category        = ! empty( $categories ) ? $categories[0] : null;
 			$tags_result     = get_the_tags( $current_post_id );
 			$post_tags       = false !== $tags_result ? $tags_result : array();
-			$plain_content   = wp_strip_all_tags( get_the_content() );
-			$char_count      = kmax_get_char_count( $plain_content );
-			$reading_minutes = kmax_estimate_reading_minutes( $plain_content );
 			$content         = apply_filters( 'the_content', get_the_content() );
 			$content         = kmax_add_heading_ids( $content );
+			$plain_content   = wp_strip_all_tags( $content );
+			$char_count      = kmax_get_char_count( $plain_content );
+			$reading_minutes = kmax_estimate_reading_minutes( $plain_content );
 			$previous_post   = get_previous_post();
 			$next_post       = get_next_post();
 			?>

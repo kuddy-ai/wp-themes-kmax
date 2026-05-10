@@ -14,7 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$content   = get_the_content();
+// 通过 the_content 过滤器处理内容，确保 Markdown 插件（如 Markup Markdown）
+// 将 Markdown 语法转换为 HTML 后再提取标题，保证 TOC 在 Markdown 插件下同样生效.
+$content   = apply_filters( 'the_content', get_the_content() );
 $toc_items = array();
 
 // Extract h2/h3 headings.
