@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.49](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.48...0.3.49) (2026-05-10)
+
+
+### Features
+
+* **views:** 站点访问量支持真实数据与全站文章阅读量求和 ([#192](https://github.com/kuddy-ai/wp-themes-kmax/issues/192)) ([28a0021](https://github.com/kuddy-ai/wp-themes-kmax/commit/28a0021d9e706c751ad6cc58b1619e662359ae12))
+
 ## [0.3.48](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.47...0.3.48) (2026-05-10)
 
 
