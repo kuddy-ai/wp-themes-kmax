@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.50](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.49...0.3.50) (2026-05-10)
+
+
+### Features
+
+* **login:** 新增可定制的 KMAX 风格登录页 ([#194](https://github.com/kuddy-ai/wp-themes-kmax/issues/194)) ([72d670e](https://github.com/kuddy-ai/wp-themes-kmax/commit/72d670e82f45daabf9942161dd8669e6f3ca4b60))
+
 ## [0.3.49](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.48...0.3.49) (2026-05-10)
 
 
