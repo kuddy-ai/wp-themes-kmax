@@ -336,14 +336,136 @@ function kmax_get_sidebar_bio(): string {
 }
 
 /**
- * 获取访问量设置值.
+ * 获取站点访问量.
+ *
+ * 查找顺序：
+ *  1. Customizer 手填的 `visit_count`（最高优先级，允许任意字符串，如 "32.6k"）.
+ *  2. `kmax_site_views` 过滤器（返回整数或数字字符串即可接管）.
+ *  3. Post Views Counter 插件的站点总阅读量 `pvc_get_post_views( 'all' )`.
+ *  4. 已装 WP-PostViews 等使用常见 postmeta 的插件时，累加所有文章的真实阅读量.
+ *  5. Customizer 开启 `enable_demo_views` 时，基于文章数量生成演示占位值.
+ *  6. 否则返回空字符串，侧边栏模板会隐藏访问量卡片.
  *
  * @since 0.3.19
  *
- * @return string 访问量，未设置时返回空字符串.
+ * @return string 访问量展示字符串（如 '32.6k' 或 '12800'），未启用时返回空字符串.
  */
 function kmax_get_visit_count(): string {
-	return get_theme_mod( 'visit_count', '' );
+	// 1. 用户在 Customizer 里手填的值始终优先.
+	$manual = get_theme_mod( 'visit_count', '' );
+	if ( '' !== trim( (string) $manual ) ) {
+		return (string) $manual;
+	}
+
+	/**
+	 * 过滤站点总访问量.
+	 *
+	 * 返回非 null 的整数或数字字符串将覆盖主题内置检测，
+	 * 便于接入 WP-Statistics、Statify 等站点级统计插件.
+	 *
+	 * @since 0.4.0
+	 *
+	 * @param int|string|null $views 站点访问量，默认 null 表示未接管.
+	 */
+	$views = apply_filters( 'kmax_site_views', null );
+
+	// 2. Post Views Counter 原生支持站点级聚合查询.
+	if ( null === $views && function_exists( 'pvc_get_post_views' ) ) {
+		$aggregate = pvc_get_post_views( 'all' );
+		if ( is_numeric( $aggregate ) ) {
+			$views = (int) $aggregate;
+		}
+	}
+
+	// 3. 其它以 postmeta 记录阅读量的插件：对所有已发布文章求和（带缓存，避免每次请求重算）.
+	if ( null === $views ) {
+		$views = kmax_sum_post_views_from_meta();
+	}
+
+	// 4. 如果仍然没有真实数据，按主题设置决定是否给演示占位值.
+	if ( null === $views || $views <= 0 ) {
+		$enable_demo = (bool) get_theme_mod( 'enable_demo_views', true );
+		if ( ! $enable_demo ) {
+			return '';
+		}
+		$post_count = (int) wp_count_posts()->publish;
+		$views      = max( 0, $post_count ) * 876 + 12800;
+	}
+
+	$views = (int) $views;
+
+	return $views >= 1000 ? number_format_i18n( $views / 1000, 1 ) . 'k' : (string) $views;
+}
+
+/**
+ * 累加所有已发布文章的阅读量 postmeta，用于获取站点级总访问量.
+ *
+ * 遍历已发布文章，优先读取 Post Views Counter 的 `pvc_get_post_views()`，
+ * 其次回退到 `views`（WP-PostViews）、`post_views_count`、`page_views_count`、
+ * `_post_views` 等常见 meta key。结果缓存 15 分钟，避免每次加载侧边栏都扫库.
+ *
+ * @since 0.4.0
+ *
+ * @return int|null 所有文章阅读量之和；无任何阅读量数据时返回 null.
+ */
+function kmax_sum_post_views_from_meta(): ?int {
+	$cache_key = 'kmax_site_views_total';
+	$cached    = wp_cache_get( $cache_key, 'kmax' );
+	if ( false !== $cached ) {
+		return null === $cached ? null : (int) $cached;
+	}
+
+	$post_ids = get_posts(
+		array(
+			'post_type'        => 'post',
+			'post_status'      => 'publish',
+			'posts_per_page'   => 500, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Aggregating site-wide view counts; result is cached for 15 minutes.
+			'fields'           => 'ids',
+			'suppress_filters' => true,
+			'no_found_rows'    => true,
+		)
+	);
+
+	if ( empty( $post_ids ) ) {
+		wp_cache_set( $cache_key, null, 'kmax', 15 * MINUTE_IN_SECONDS );
+		return null;
+	}
+
+	$total         = 0;
+	$has_real_data = false;
+	$meta_keys     = array( 'views', 'post_views_count', 'page_views_count', '_post_views' );
+
+	foreach ( $post_ids as $post_id ) {
+		$views = null;
+
+		if ( function_exists( 'pvc_get_post_views' ) ) {
+			$value = pvc_get_post_views( (int) $post_id );
+			if ( is_numeric( $value ) ) {
+				$views = (int) $value;
+			}
+		}
+
+		if ( null === $views ) {
+			foreach ( $meta_keys as $meta_key ) {
+				$meta_value = get_post_meta( (int) $post_id, $meta_key, true );
+				if ( '' !== $meta_value && false !== $meta_value ) {
+					$views = (int) $meta_value;
+					break;
+				}
+			}
+		}
+
+		if ( null !== $views ) {
+			$has_real_data = true;
+			$total        += max( 0, $views );
+		}
+	}
+
+	$result = $has_real_data ? $total : null;
+
+	wp_cache_set( $cache_key, null === $result ? null : $result, 'kmax', 15 * MINUTE_IN_SECONDS );
+
+	return $result;
 }
 
 /**
@@ -383,4 +505,17 @@ function kmax_clear_page_link_cache( int $post_id ): void {
 // Register hook only in non-testing environment (Brain\Monkey needs Patchwork to run first).
 if ( ! defined( 'KMAX_TESTING' ) || ! KMAX_TESTING ) {
 	add_action( 'save_post_page', 'kmax_clear_page_link_cache' );
+	add_action( 'save_post', 'kmax_clear_site_views_cache' );
+	add_action( 'deleted_post', 'kmax_clear_site_views_cache' );
+}
+
+/**
+ * 清除站点访问量缓存.
+ *
+ * 文章发布、更新或删除后立即让缓存失效，避免访问量长时间不变.
+ *
+ * @since 0.4.0
+ */
+function kmax_clear_site_views_cache(): void {
+	wp_cache_delete( 'kmax_site_views_total', 'kmax' );
 }

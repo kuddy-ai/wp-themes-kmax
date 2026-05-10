@@ -256,15 +256,112 @@ class HelpersTest extends TestCase
 
     // kmax_get_visit_count
 
-    public function test_get_visit_count_returns_custom_value(): void
+    public function test_get_visit_count_returns_manual_value(): void
     {
-        Functions\when('get_theme_mod')->justReturn('12800');
-        $this->assertSame('12800', kmax_get_visit_count());
+        Functions\when('get_theme_mod')->alias(function ($key, $default = null) {
+            return 'visit_count' === $key ? '32.6k' : $default;
+        });
+        $this->assertSame('32.6k', kmax_get_visit_count());
     }
 
-    public function test_get_visit_count_returns_empty_string_when_unset(): void
+    public function test_get_visit_count_respects_kmax_site_views_filter(): void
     {
-        Functions\when('get_theme_mod')->justReturn('');
+        Functions\when('get_theme_mod')->alias(function ($key, $default = null) {
+            return 'enable_demo_views' === $key ? true : '';
+        });
+        Functions\when('apply_filters')->alias(function ($hook, $value) {
+            return 'kmax_site_views' === $hook ? 54321 : $value;
+        });
+        Functions\when('wp_cache_get')->justReturn(false);
+        Functions\when('wp_cache_set')->justReturn(true);
+        Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
+            return number_format($num, $decimals);
+        });
+        $this->assertSame('54.3k', kmax_get_visit_count());
+    }
+
+    public function test_get_visit_count_sums_real_views_from_postmeta(): void
+    {
+        Functions\when('get_theme_mod')->alias(function ($key, $default = null) {
+            return 'enable_demo_views' === $key ? true : '';
+        });
+        Functions\when('apply_filters')->justReturn(null);
+        Functions\when('wp_cache_get')->justReturn(false);
+        Functions\when('wp_cache_set')->justReturn(true);
+        Functions\when('get_posts')->justReturn([101, 102, 103]);
+        Functions\when('get_post_meta')->alias(function ($post_id, $meta_key, $single) {
+            if ('views' !== $meta_key) {
+                return '';
+            }
+            return (string) match ($post_id) {
+                101 => 800,
+                102 => 1500,
+                103 => 4700,
+                default => 0,
+            };
+        });
+        Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
+            return number_format($num, $decimals);
+        });
+
+        $this->assertSame('7.0k', kmax_get_visit_count());
+    }
+
+    public function test_get_visit_count_returns_demo_placeholder_when_no_real_data(): void
+    {
+        Functions\when('get_theme_mod')->alias(function ($key, $default = null) {
+            if ('visit_count' === $key) {
+                return '';
+            }
+            return 'enable_demo_views' === $key ? true : $default;
+        });
+        Functions\when('apply_filters')->justReturn(null);
+        Functions\when('wp_cache_get')->justReturn(false);
+        Functions\when('wp_cache_set')->justReturn(true);
+        Functions\when('get_posts')->justReturn([]);
+        Functions\when('wp_count_posts')->justReturn((object) ['publish' => 10]);
+        Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
+            return number_format($num, $decimals);
+        });
+
+        // 10 * 876 + 12800 = 21560 -> 21.6k
+        $this->assertSame('21.6k', kmax_get_visit_count());
+    }
+
+    public function test_get_visit_count_returns_empty_when_demo_disabled(): void
+    {
+        Functions\when('get_theme_mod')->alias(function ($key, $default = null) {
+            if ('visit_count' === $key) {
+                return '';
+            }
+            return 'enable_demo_views' === $key ? false : $default;
+        });
+        Functions\when('apply_filters')->justReturn(null);
+        Functions\when('wp_cache_get')->justReturn(false);
+        Functions\when('wp_cache_set')->justReturn(true);
+        Functions\when('get_posts')->justReturn([]);
+        Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
+            return number_format($num, $decimals);
+        });
+
         $this->assertSame('', kmax_get_visit_count());
+    }
+
+    public function test_get_visit_count_uses_cached_total(): void
+    {
+        Functions\when('get_theme_mod')->alias(function ($key, $default = null) {
+            return 'enable_demo_views' === $key ? true : '';
+        });
+        Functions\when('apply_filters')->justReturn(null);
+        // Simulate a cached total from a previous request.
+        Functions\when('wp_cache_get')->justReturn(9876);
+        Functions\when('get_posts')->alias(function () {
+            throw new \LogicException('get_posts should not be called when cache hits');
+        });
+        Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
+            return number_format($num, $decimals);
+        });
+
+        $this->assertSame('9.9k', kmax_get_visit_count());
     }
 }
