@@ -232,7 +232,7 @@ function kmax_customize_register( $wp_customize ): void {
 			'label'       => __( '访问量', 'kmax' ),
 			'section'     => 'kmax_social',
 			'type'        => 'text',
-			'description' => __( '显示在侧边栏统计卡片中的访问量（如 "32.6k"）。留空则不显示。', 'kmax' ),
+			'description' => __( '在侧边栏统计卡片中手动显示一个访问量（如 "32.6k"）。留空时主题会自动从 Post Views Counter、WP-PostViews 等阅读量插件聚合站点总访问量；两者都没有时会在 Demo 环境下显示占位值。', 'kmax' ),
 		)
 	);
 
