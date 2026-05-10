@@ -154,7 +154,14 @@ function kmax_thumb_word( int $post_id = 0 ): string {
 }
 
 /**
- * 获取模拟的文章阅读计数.
+ * 获取文章阅读计数.
+ *
+ * 查找顺序：
+ *  1. `kmax_post_views` 过滤器（供第三方插件或自定义代码直接返回数值，null 表示未接管）.
+ *  2. Post Views Counter 插件的 `pvc_get_post_views()` 模板函数.
+ *  3. WP-PostViews 插件的 `views` postmeta.
+ *  4. 其它常见阅读量 meta key（`post_views_count`、`page_views_count`、`_post_views`）.
+ *  5. 如果主题设置 `enable_demo_views` 打开（默认），回退到演示用随机占位值；关闭后返回 '0'.
  *
  * @param int $post_id 文章 ID，默认为当前文章.
  *
@@ -163,9 +170,47 @@ function kmax_thumb_word( int $post_id = 0 ): string {
  * @return string 阅读计数字符串（如 '620' 或 '1.2k'）.
  */
 function kmax_reading_count( int $post_id = 0 ): string {
-	$seed = absint( 0 !== $post_id ? $post_id : get_the_ID() );
-	$num  = 620 + ( $seed * 37 ) % 900;
-	return $num >= 1000 ? number_format_i18n( $num / 1000, 1 ) . 'k' : (string) $num;
+	$post_id = absint( 0 !== $post_id ? $post_id : (int) get_the_ID() );
+
+	/**
+	 * 过滤文章阅读计数.
+	 *
+	 * 返回非 null 的整数值将覆盖主题内置检测，便于接入自定义计数来源.
+	 *
+	 * @since 0.4.0
+	 *
+	 * @param int|null $views   阅读计数，默认 null 表示未接管.
+	 * @param int      $post_id 文章 ID.
+	 */
+	$views = apply_filters( 'kmax_post_views', null, $post_id );
+
+	if ( null === $views && function_exists( 'pvc_get_post_views' ) ) {
+		$views = (int) pvc_get_post_views( $post_id );
+	}
+
+	if ( null === $views ) {
+		$meta_keys = array( 'views', 'post_views_count', 'page_views_count', '_post_views' );
+		foreach ( $meta_keys as $meta_key ) {
+			$meta_value = get_post_meta( $post_id, $meta_key, true );
+			if ( '' !== $meta_value && false !== $meta_value ) {
+				$views = (int) $meta_value;
+				break;
+			}
+		}
+	}
+
+	if ( null === $views ) {
+		$enable_demo = (bool) get_theme_mod( 'enable_demo_views', true );
+		if ( $enable_demo ) {
+			$views = 620 + ( $post_id * 37 ) % 900;
+		} else {
+			$views = 0;
+		}
+	}
+
+	$views = max( 0, (int) $views );
+
+	return $views >= 1000 ? number_format_i18n( $views / 1000, 1 ) . 'k' : (string) $views;
 }
 
 /**

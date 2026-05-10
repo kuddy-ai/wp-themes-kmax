@@ -111,6 +111,9 @@ class HelpersTest extends TestCase
     {
         Functions\when('absint')->alias('abs');
         Functions\when('get_the_ID')->justReturn($post_id);
+        Functions\when('apply_filters')->justReturn(null);
+        Functions\when('get_post_meta')->justReturn('');
+        Functions\when('get_theme_mod')->justReturn(true);
         Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
             return number_format($num, $decimals);
         });
@@ -127,6 +130,75 @@ class HelpersTest extends TestCase
             // seed = 20: num = 620 + 740 = 1360 -> 1.4k.
             [20, '1.4k'],
         ];
+    }
+
+    public function test_reading_count_respects_kmax_post_views_filter(): void
+    {
+        Functions\when('absint')->alias('abs');
+        Functions\when('get_the_ID')->justReturn(0);
+        Functions\when('apply_filters')->alias(function ($hook, $value, $post_id) {
+            return 'kmax_post_views' === $hook ? 4321 : $value;
+        });
+        Functions\when('get_post_meta')->justReturn('');
+        Functions\when('get_theme_mod')->justReturn(true);
+        Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
+            return number_format($num, $decimals);
+        });
+        $this->assertSame('4.3k', kmax_reading_count(5));
+    }
+
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
+    public function test_reading_count_uses_post_views_counter_plugin(): void
+    {
+        if (! function_exists('pvc_get_post_views')) {
+            function pvc_get_post_views($post_id) {
+                return 2048;
+            }
+        }
+
+        Functions\when('absint')->alias('abs');
+        Functions\when('get_the_ID')->justReturn(0);
+        Functions\when('apply_filters')->justReturn(null);
+        Functions\when('get_post_meta')->justReturn('');
+        Functions\when('get_theme_mod')->justReturn(true);
+        Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
+            return number_format($num, $decimals);
+        });
+
+        $this->assertSame('2.0k', kmax_reading_count(10));
+    }
+
+    public function test_reading_count_uses_postmeta_when_plugin_stores_views(): void
+    {
+        Functions\when('absint')->alias('abs');
+        Functions\when('get_the_ID')->justReturn(0);
+        Functions\when('apply_filters')->justReturn(null);
+        Functions\when('get_post_meta')->alias(function ($post_id, $meta_key, $single) {
+            return 'views' === $meta_key ? '888' : '';
+        });
+        Functions\when('get_theme_mod')->justReturn(true);
+        Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
+            return number_format($num, $decimals);
+        });
+
+        $this->assertSame('888', kmax_reading_count(11));
+    }
+
+    public function test_reading_count_returns_zero_when_demo_disabled(): void
+    {
+        Functions\when('absint')->alias('abs');
+        Functions\when('get_the_ID')->justReturn(0);
+        Functions\when('apply_filters')->justReturn(null);
+        Functions\when('get_post_meta')->justReturn('');
+        Functions\when('get_theme_mod')->justReturn(false);
+        Functions\when('number_format_i18n')->alias(function ($num, $decimals) {
+            return number_format($num, $decimals);
+        });
+
+        $this->assertSame('0', kmax_reading_count(42));
     }
 
     // kmax_get_brand_name
