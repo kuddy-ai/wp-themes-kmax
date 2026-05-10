@@ -54,6 +54,25 @@ function kmax_customize_register( $wp_customize ): void {
 		)
 	);
 
+	$wp_customize->add_setting(
+		'enable_demo_views',
+		array(
+			'default'           => true,
+			'transport'         => 'refresh',
+			'sanitize_callback' => 'kmax_sanitize_checkbox',
+		)
+	);
+
+	$wp_customize->add_control(
+		'enable_demo_views',
+		array(
+			'label'       => __( '显示占位阅读量', 'kmax' ),
+			'section'     => 'kmax_style',
+			'type'        => 'checkbox',
+			'description' => __( '未安装 Post Views Counter、WP-PostViews 等浏览量统计插件时，是否显示演示用的占位阅读量。关闭后阅读量将显示为 0。', 'kmax' ),
+		)
+	);
+
 	// Footer section.
 	$wp_customize->add_section(
 		'kmax_footer',
@@ -253,4 +272,17 @@ add_action( 'customize_register', 'kmax_customize_register' );
  */
 function kmax_sanitize_theme_style( string $value ): string {
 	return in_array( $value, array( 'default', 'style2' ), true ) ? $value : 'default';
+}
+
+/**
+ * 清洗复选框设置值。
+ *
+ * @param mixed $value 用户输入的值.
+ *
+ * @return bool 清洗后的布尔值.
+ *
+ * @since 0.4.0
+ */
+function kmax_sanitize_checkbox( $value ): bool {
+	return (bool) $value;
 }
