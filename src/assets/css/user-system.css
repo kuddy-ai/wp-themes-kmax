@@ -1,0 +1,306 @@
+/*
+ * KMAX Frontend User System Styles
+ *
+ * 复用主题 :root 变量（--bg / --cyan / --green / --line 等）；
+ * 该文件仅在用到 [kmax_user_*] shortcode 的页面加载，见 bootstrap.php.
+ *
+ * 类名前缀统一 .kmax-us-* 避免与主题其它组件冲突.
+ */
+
+.kmax-us-layout {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+}
+
+.kmax-us-main {
+	min-width: 0;
+}
+
+.kmax-us-card {
+	border: 1px solid rgba(42, 75, 108, 0.78);
+	border-radius: var(--radius, 8px);
+	background:
+		linear-gradient(180deg, rgba(11, 29, 48, 0.92), rgba(7, 19, 32, 0.92)),
+		var(--panel, rgba(9, 23, 38, 0.86));
+	box-shadow: var(--shadow, 0 18px 48px rgba(0, 0, 0, 0.36));
+	padding: 28px;
+	color: var(--soft, #b8c8d9);
+	max-width: 560px;
+}
+
+.kmax-us-layout .kmax-us-card {
+	max-width: none;
+}
+
+.kmax-us-title {
+	margin: 0 0 18px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--line, #20364e);
+	color: var(--text, #edf6ff);
+	font-size: 20px;
+	font-weight: 950;
+	line-height: 1.35;
+}
+
+.kmax-us-title:before {
+	content: "#";
+	margin-right: 8px;
+	color: var(--cyan, #13d7e6);
+	font-family: var(--mono, monospace);
+}
+
+/* ============ Nav ============ */
+
+.kmax-us-nav {
+	display: grid;
+	gap: 6px;
+	padding: 16px;
+	border: 1px solid rgba(42, 75, 108, 0.78);
+	border-radius: var(--radius, 8px);
+	background: var(--panel, rgba(9, 23, 38, 0.86));
+	box-shadow: var(--shadow, 0 18px 48px rgba(0, 0, 0, 0.36));
+	position: sticky;
+	top: 106px;
+}
+
+.kmax-us-nav-item {
+	display: block;
+	padding: 9px 12px;
+	border-radius: 5px;
+	color: var(--soft, #b8c8d9);
+	font-size: 14px;
+	font-weight: 800;
+	text-decoration: none;
+	transition: background 160ms ease, color 160ms ease, padding-left 160ms ease;
+}
+
+.kmax-us-nav-item:hover,
+.kmax-us-nav-item:focus-visible {
+	background: rgba(19, 215, 230, 0.08);
+	color: var(--cyan, #13d7e6);
+	padding-left: 16px;
+}
+
+.kmax-us-nav-item.is-active {
+	background: rgba(38, 225, 132, 0.12);
+	color: var(--green, #26e184);
+}
+
+.kmax-us-nav-logout {
+	margin-top: 6px;
+	padding-top: 14px;
+	border-top: 1px solid var(--line, #20364e);
+}
+
+.kmax-us-nav-logout:hover,
+.kmax-us-nav-logout:focus-visible {
+	background: rgba(239, 91, 85, 0.10);
+	color: var(--red, #ef5b55);
+}
+
+/* ============ Forms ============ */
+
+.kmax-us-form {
+	display: grid;
+	gap: 6px;
+}
+
+.kmax-us-label {
+	margin-top: 10px;
+	color: var(--text, #edf6ff);
+	font-size: 13px;
+	font-weight: 850;
+	letter-spacing: 0.2px;
+}
+
+.kmax-us-input {
+	width: 100%;
+	padding: 10px 13px;
+	border: 1px solid var(--line, #20364e);
+	border-radius: 6px;
+	background: rgba(7, 18, 31, 0.72);
+	color: var(--text, #edf6ff);
+	font-family: var(--font, inherit);
+	font-size: 15px;
+	line-height: 1.5;
+	box-sizing: border-box;
+	transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.kmax-us-input:focus {
+	outline: 0;
+	border-color: var(--cyan, #13d7e6);
+	background: rgba(7, 18, 31, 0.92);
+	box-shadow: 0 0 0 3px rgba(19, 215, 230, 0.18);
+}
+
+.kmax-us-textarea {
+	min-height: 96px;
+	resize: vertical;
+	font-family: var(--font, inherit);
+}
+
+.kmax-us-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	margin: 12px 0 6px;
+	color: var(--soft, #b8c8d9);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.kmax-us-check input[type="checkbox"] {
+	accent-color: var(--green, #26e184);
+}
+
+.kmax-us-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 42px;
+	margin-top: 18px;
+	padding: 10px 18px;
+	border: 0;
+	border-radius: 5px;
+	background: var(--green, #26e184);
+	color: #04101a;
+	font-family: var(--font, inherit);
+	font-size: 14px;
+	font-weight: 900;
+	letter-spacing: 0.3px;
+	line-height: 1.2;
+	text-shadow: none;
+	box-shadow: 0 4px 14px rgba(38, 225, 132, 0.18);
+	cursor: pointer;
+	transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.kmax-us-button:hover,
+.kmax-us-button:focus-visible {
+	background: #36f291;
+	box-shadow: 0 6px 18px rgba(38, 225, 132, 0.28);
+	transform: translateY(-1px);
+	outline: 0;
+}
+
+.kmax-us-button:focus-visible {
+	box-shadow: 0 0 0 3px rgba(38, 225, 132, 0.32);
+}
+
+/* ============ Aside / helpers ============ */
+
+.kmax-us-link {
+	color: var(--cyan, #13d7e6);
+	text-decoration: underline;
+	text-decoration-color: rgba(19, 215, 230, 0.4);
+	text-underline-offset: 3px;
+	transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.kmax-us-link:hover,
+.kmax-us-link:focus-visible {
+	color: var(--green, #26e184);
+	text-decoration-color: var(--green, #26e184);
+}
+
+.kmax-us-aside {
+	margin: 16px 0 0;
+	color: var(--muted, #7e91a7);
+	font-size: 13px;
+	text-align: center;
+}
+
+.kmax-us-hint {
+	margin: 8px 0 0;
+	color: var(--muted, #7e91a7);
+	font-size: 12px;
+}
+
+/* ============ Notice boxes ============ */
+
+.kmax-us-notice {
+	margin: 0 0 16px;
+	padding: 11px 14px;
+	border-radius: 6px;
+	border-left: 3px solid var(--cyan, #13d7e6);
+	background: rgba(19, 215, 230, 0.08);
+	color: var(--text, #edf6ff);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.kmax-us-notice--success {
+	border-left-color: var(--green, #26e184);
+	background: rgba(38, 225, 132, 0.10);
+}
+
+.kmax-us-notice--error {
+	border-left-color: var(--red, #ef5b55);
+	background: rgba(239, 91, 85, 0.12);
+}
+
+.kmax-us-notice--info {
+	border-left-color: var(--cyan, #13d7e6);
+	background: rgba(19, 215, 230, 0.08);
+}
+
+/* ============ User-center facts list ============ */
+
+.kmax-us-facts {
+	display: grid;
+	gap: 14px;
+	margin: 0;
+}
+
+.kmax-us-facts > div {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr);
+	gap: 14px;
+	align-items: baseline;
+}
+
+.kmax-us-facts dt {
+	color: var(--muted, #7e91a7);
+	font-size: 13px;
+}
+
+.kmax-us-facts dd {
+	margin: 0;
+	color: var(--text, #edf6ff);
+	font-size: 14px;
+	font-weight: 800;
+	word-break: break-word;
+}
+
+/* ============ Responsive ============ */
+
+@media (max-width: 800px) {
+	.kmax-us-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.kmax-us-nav {
+		position: static;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	.kmax-us-nav-item {
+		padding: 8px 12px;
+	}
+}
+
+@media (max-width: 480px) {
+	.kmax-us-card {
+		padding: 20px;
+	}
+
+	.kmax-us-facts > div {
+		grid-template-columns: 1fr;
+		gap: 2px;
+	}
+}
