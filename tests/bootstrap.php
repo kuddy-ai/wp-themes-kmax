@@ -84,3 +84,4 @@ require_once __DIR__ . '/../src/inc/customizer.php';
 require_once __DIR__ . '/../src/inc/theme-setup.php';
 require_once __DIR__ . '/../src/inc/assets.php';
 require_once __DIR__ . '/../src/inc/block-patterns.php';
+require_once __DIR__ . '/../src/inc/login.php';

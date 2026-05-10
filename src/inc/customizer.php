@@ -73,6 +73,76 @@ function kmax_customize_register( $wp_customize ): void {
 		)
 	);
 
+	// Login page section.
+	$wp_customize->add_section(
+		'kmax_login',
+		array(
+			'title'    => __( '登录页面', 'kmax' ),
+			'priority' => 32,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'login_enable',
+		array(
+			'default'           => true,
+			'transport'         => 'refresh',
+			'sanitize_callback' => 'kmax_sanitize_checkbox',
+		)
+	);
+
+	$wp_customize->add_control(
+		'login_enable',
+		array(
+			'label'       => __( '启用 KMAX 登录页样式', 'kmax' ),
+			'section'     => 'kmax_login',
+			'type'        => 'checkbox',
+			'description' => __( '使用 KMAX 主题风格美化 /wp-login.php 页面（深色背景、霓虹配色、品牌 Logo）。关闭后恢复 WordPress 默认登录页。', 'kmax' ),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'login_background_image',
+		array(
+			'default'           => '',
+			'transport'         => 'refresh',
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+
+	if ( class_exists( 'WP_Customize_Image_Control' ) ) {
+		$wp_customize->add_control(
+			new WP_Customize_Image_Control(
+				$wp_customize,
+				'login_background_image',
+				array(
+					'label'       => __( '登录页背景图', 'kmax' ),
+					'section'     => 'kmax_login',
+					'description' => __( '可选。上传一张图片作为登录页背景（建议宽度 ≥ 1920px）。留空时使用主题默认的深色渐晕网格。', 'kmax' ),
+				)
+			)
+		);
+	}
+
+	$wp_customize->add_setting(
+		'login_footer_text',
+		array(
+			'default'           => '',
+			'transport'         => 'refresh',
+			'sanitize_callback' => 'wp_kses_post',
+		)
+	);
+
+	$wp_customize->add_control(
+		'login_footer_text',
+		array(
+			'label'       => __( '登录页底部文案', 'kmax' ),
+			'section'     => 'kmax_login',
+			'type'        => 'textarea',
+			'description' => __( '显示在登录表单下方的自定义文案，支持基础 HTML（如 <a> 链接）。可用于放置备案号、版权声明或返回首页链接。留空则不显示。', 'kmax' ),
+		)
+	);
+
 	// Footer section.
 	$wp_customize->add_section(
 		'kmax_footer',
