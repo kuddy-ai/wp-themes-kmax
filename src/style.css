@@ -492,6 +492,308 @@ img { display: block; max-width: 100%; height: auto; }
 	--cover-wash: rgba(25, 183, 255, 0.12);
 }
 
+/* ── 技术语言专属配色 ── */
+
+/* PHP 紫色 */
+.tone-php {
+	--badge-color: #777bb4;
+	--badge-bg: rgba(119, 123, 180, 0.12);
+	--badge-border: rgba(119, 123, 180, 0.72);
+	--cover-grid: rgba(119, 123, 180, 0.08);
+	--cover-glow: rgba(119, 123, 180, 0.28);
+	--cover-wash: rgba(119, 123, 180, 0.11);
+}
+
+/* Python 蓝色 */
+.tone-python {
+	--badge-color: #3776ab;
+	--badge-bg: rgba(55, 118, 171, 0.12);
+	--badge-border: rgba(55, 118, 171, 0.72);
+	--cover-grid: rgba(55, 118, 171, 0.08);
+	--cover-glow: rgba(55, 118, 171, 0.28);
+	--cover-wash: rgba(55, 118, 171, 0.11);
+}
+
+/* JavaScript 金色 */
+.tone-javascript {
+	--badge-color: #f7df1e;
+	--badge-bg: rgba(247, 223, 30, 0.12);
+	--badge-border: rgba(247, 223, 30, 0.72);
+	--cover-grid: rgba(247, 223, 30, 0.08);
+	--cover-glow: rgba(247, 223, 30, 0.28);
+	--cover-wash: rgba(247, 223, 30, 0.11);
+}
+
+/* TypeScript 蓝色 */
+.tone-typescript {
+	--badge-color: #3178c6;
+	--badge-bg: rgba(49, 120, 198, 0.12);
+	--badge-border: rgba(49, 120, 198, 0.72);
+	--cover-grid: rgba(49, 120, 198, 0.08);
+	--cover-glow: rgba(49, 120, 198, 0.28);
+	--cover-wash: rgba(49, 120, 198, 0.11);
+}
+
+/* Vue 绿色 */
+.tone-vue {
+	--badge-color: #42b883;
+	--badge-bg: rgba(66, 184, 131, 0.12);
+	--badge-border: rgba(66, 184, 131, 0.72);
+	--cover-grid: rgba(66, 184, 131, 0.08);
+	--cover-glow: rgba(66, 184, 131, 0.28);
+	--cover-wash: rgba(66, 184, 131, 0.11);
+}
+
+/* React 青色 */
+.tone-react {
+	--badge-color: #61dafb;
+	--badge-bg: rgba(97, 218, 251, 0.12);
+	--badge-border: rgba(97, 218, 251, 0.72);
+	--cover-grid: rgba(97, 218, 251, 0.08);
+	--cover-glow: rgba(97, 218, 251, 0.28);
+	--cover-wash: rgba(97, 218, 251, 0.11);
+}
+
+/* Go 青色 */
+.tone-go {
+	--badge-color: #00add8;
+	--badge-bg: rgba(0, 173, 216, 0.12);
+	--badge-border: rgba(0, 173, 216, 0.72);
+	--cover-grid: rgba(0, 173, 216, 0.08);
+	--cover-glow: rgba(0, 173, 216, 0.28);
+	--cover-wash: rgba(0, 173, 216, 0.11);
+}
+
+/* Rust 橙色 */
+.tone-rust {
+	--badge-color: #dea584;
+	--badge-bg: rgba(222, 165, 132, 0.12);
+	--badge-border: rgba(222, 165, 132, 0.72);
+	--cover-grid: rgba(222, 165, 132, 0.08);
+	--cover-glow: rgba(222, 165, 132, 0.28);
+	--cover-wash: rgba(222, 165, 132, 0.11);
+}
+
+/* Java 橙色 */
+.tone-java {
+	--badge-color: #f89820;
+	--badge-bg: rgba(248, 152, 32, 0.12);
+	--badge-border: rgba(248, 152, 32, 0.72);
+	--cover-grid: rgba(248, 152, 32, 0.08);
+	--cover-glow: rgba(248, 152, 32, 0.28);
+	--cover-wash: rgba(248, 152, 32, 0.11);
+}
+
+/* Ruby 红色 */
+.tone-ruby {
+	--badge-color: #cc342d;
+	--badge-bg: rgba(204, 52, 45, 0.12);
+	--badge-border: rgba(204, 52, 45, 0.72);
+	--cover-grid: rgba(204, 52, 45, 0.08);
+	--cover-glow: rgba(204, 52, 45, 0.28);
+	--cover-wash: rgba(204, 52, 45, 0.11);
+}
+
+/* Swift 橙红色 */
+.tone-swift {
+	--badge-color: #f05138;
+	--badge-bg: rgba(240, 81, 56, 0.12);
+	--badge-border: rgba(240, 81, 56, 0.72);
+	--cover-grid: rgba(240, 81, 56, 0.08);
+	--cover-glow: rgba(240, 81, 56, 0.28);
+	--cover-wash: rgba(240, 81, 56, 0.11);
+}
+
+/* Kotlin 紫色 */
+.tone-kotlin {
+	--badge-color: #7f52ff;
+	--badge-bg: rgba(127, 82, 255, 0.12);
+	--badge-border: rgba(127, 82, 255, 0.72);
+	--cover-grid: rgba(127, 82, 255, 0.08);
+	--cover-glow: rgba(127, 82, 255, 0.28);
+	--cover-wash: rgba(127, 82, 255, 0.11);
+}
+
+/* MySQL 蓝色 */
+.tone-mysql {
+	--badge-color: #00758f;
+	--badge-bg: rgba(0, 117, 143, 0.12);
+	--badge-border: rgba(0, 117, 143, 0.72);
+	--cover-grid: rgba(0, 117, 143, 0.08);
+	--cover-glow: rgba(0, 117, 143, 0.28);
+	--cover-wash: rgba(0, 117, 143, 0.11);
+}
+
+/* PostgreSQL 蓝色 */
+.tone-postgresql {
+	--badge-color: #336791;
+	--badge-bg: rgba(51, 103, 145, 0.12);
+	--badge-border: rgba(51, 103, 145, 0.72);
+	--cover-grid: rgba(51, 103, 145, 0.08);
+	--cover-glow: rgba(51, 103, 145, 0.28);
+	--cover-wash: rgba(51, 103, 145, 0.11);
+}
+
+/* Redis 红色 */
+.tone-redis {
+	--badge-color: #dc382d;
+	--badge-bg: rgba(220, 56, 45, 0.12);
+	--badge-border: rgba(220, 56, 45, 0.72);
+	--cover-grid: rgba(220, 56, 45, 0.08);
+	--cover-glow: rgba(220, 56, 45, 0.28);
+	--cover-wash: rgba(220, 56, 45, 0.11);
+}
+
+/* MongoDB 绿色 */
+.tone-mongodb {
+	--badge-color: #47a248;
+	--badge-bg: rgba(71, 162, 72, 0.12);
+	--badge-border: rgba(71, 162, 72, 0.72);
+	--cover-grid: rgba(71, 162, 72, 0.08);
+	--cover-glow: rgba(71, 162, 72, 0.28);
+	--cover-wash: rgba(71, 162, 72, 0.11);
+}
+
+/* Docker 蓝色 */
+.tone-docker {
+	--badge-color: #2496ed;
+	--badge-bg: rgba(36, 150, 237, 0.12);
+	--badge-border: rgba(36, 150, 237, 0.72);
+	--cover-grid: rgba(36, 150, 237, 0.08);
+	--cover-glow: rgba(36, 150, 237, 0.28);
+	--cover-wash: rgba(36, 150, 237, 0.11);
+}
+
+/* Kubernetes 蓝色 */
+.tone-kubernetes {
+	--badge-color: #326ce5;
+	--badge-bg: rgba(50, 108, 229, 0.12);
+	--badge-border: rgba(50, 108, 229, 0.72);
+	--cover-grid: rgba(50, 108, 229, 0.08);
+	--cover-glow: rgba(50, 108, 229, 0.28);
+	--cover-wash: rgba(50, 108, 229, 0.11);
+}
+
+/* Nginx 绿色 */
+.tone-nginx {
+	--badge-color: #009639;
+	--badge-bg: rgba(0, 150, 57, 0.12);
+	--badge-border: rgba(0, 150, 57, 0.72);
+	--cover-grid: rgba(0, 150, 57, 0.08);
+	--cover-glow: rgba(0, 150, 57, 0.28);
+	--cover-wash: rgba(0, 150, 57, 0.11);
+}
+
+/* Linux 黄色 */
+.tone-linux {
+	--badge-color: #fcc624;
+	--badge-bg: rgba(252, 198, 36, 0.12);
+	--badge-border: rgba(252, 198, 36, 0.72);
+	--cover-grid: rgba(252, 198, 36, 0.08);
+	--cover-glow: rgba(252, 198, 36, 0.28);
+	--cover-wash: rgba(252, 198, 36, 0.11);
+}
+
+/* Ubuntu 橙色 */
+.tone-ubuntu {
+	--badge-color: #e95420;
+	--badge-bg: rgba(233, 84, 32, 0.12);
+	--badge-border: rgba(233, 84, 32, 0.72);
+	--cover-grid: rgba(233, 84, 32, 0.08);
+	--cover-glow: rgba(233, 84, 32, 0.28);
+	--cover-wash: rgba(233, 84, 32, 0.11);
+}
+
+/* AWS 橙色 */
+.tone-aws {
+	--badge-color: #ff9900;
+	--badge-bg: rgba(255, 153, 0, 0.12);
+	--badge-border: rgba(255, 153, 0, 0.72);
+	--cover-grid: rgba(255, 153, 0, 0.08);
+	--cover-glow: rgba(255, 153, 0, 0.28);
+	--cover-wash: rgba(255, 153, 0, 0.11);
+}
+
+/* Azure 蓝色 */
+.tone-azure {
+	--badge-color: #0078d4;
+	--badge-bg: rgba(0, 120, 212, 0.12);
+	--badge-border: rgba(0, 120, 212, 0.72);
+	--cover-grid: rgba(0, 120, 212, 0.08);
+	--cover-glow: rgba(0, 120, 212, 0.28);
+	--cover-wash: rgba(0, 120, 212, 0.11);
+}
+
+/* GCP 蓝红色 */
+.tone-gcp {
+	--badge-color: #4285f4;
+	--badge-bg: rgba(66, 133, 244, 0.12);
+	--badge-border: rgba(66, 133, 244, 0.72);
+	--cover-grid: rgba(66, 133, 244, 0.08);
+	--cover-glow: rgba(66, 133, 244, 0.28);
+	--cover-wash: rgba(66, 133, 244, 0.11);
+}
+
+/* Git 橙色 */
+.tone-git {
+	--badge-color: #f05032;
+	--badge-bg: rgba(240, 80, 50, 0.12);
+	--badge-border: rgba(240, 80, 50, 0.72);
+	--cover-grid: rgba(240, 80, 50, 0.08);
+	--cover-glow: rgba(240, 80, 50, 0.28);
+	--cover-wash: rgba(240, 80, 50, 0.11);
+}
+
+/* API 青色 */
+.tone-api {
+	--badge-color: #13d7e6;
+	--badge-bg: rgba(19, 215, 230, 0.12);
+	--badge-border: rgba(19, 215, 230, 0.72);
+	--cover-grid: rgba(19, 215, 230, 0.08);
+	--cover-glow: rgba(19, 215, 230, 0.28);
+	--cover-wash: rgba(19, 215, 230, 0.11);
+}
+
+/* GraphQL 粉色 */
+.tone-graphql {
+	--badge-color: #e535ab;
+	--badge-bg: rgba(229, 53, 171, 0.12);
+	--badge-border: rgba(229, 53, 171, 0.72);
+	--cover-grid: rgba(229, 53, 171, 0.08);
+	--cover-glow: rgba(229, 53, 171, 0.28);
+	--cover-wash: rgba(229, 53, 171, 0.11);
+}
+
+/* Shell 绿色 */
+.tone-shell {
+	--badge-color: #89e051;
+	--badge-bg: rgba(137, 224, 81, 0.12);
+	--badge-border: rgba(137, 224, 81, 0.72);
+	--cover-grid: rgba(137, 224, 81, 0.08);
+	--cover-glow: rgba(137, 224, 81, 0.28);
+	--cover-wash: rgba(137, 224, 81, 0.11);
+}
+
+/* 微信 绿色 */
+.tone-wechat {
+	--badge-color: #07c160;
+	--badge-bg: rgba(7, 193, 96, 0.12);
+	--badge-border: rgba(7, 193, 96, 0.72);
+	--cover-grid: rgba(7, 193, 96, 0.08);
+	--cover-glow: rgba(7, 193, 96, 0.28);
+	--cover-wash: rgba(7, 193, 96, 0.11);
+}
+
+/* 阿里巴巴 橙色 */
+.tone-alibaba {
+	--badge-color: #ff6a00;
+	--badge-bg: rgba(255, 106, 0, 0.12);
+	--badge-border: rgba(255, 106, 0, 0.72);
+	--cover-grid: rgba(255, 106, 0, 0.08);
+	--cover-glow: rgba(255, 106, 0, 0.28);
+	--cover-wash: rgba(255, 106, 0, 0.11);
+}
+
 .post-body {
 	min-width: 0;
 	padding: 8px 0;
@@ -2116,6 +2418,278 @@ body.theme-purple {
 	--cover-grid: rgba(0, 183, 255, 0.08);
 	--cover-glow: rgba(0, 183, 255, 0.30);
 	--cover-wash: rgba(0, 183, 255, 0.12);
+}
+
+/* ── 技术语言配色（紫色主题下偏紫色调） ── */
+
+.theme-purple .tone-php {
+	--badge-color: #bb5cff;
+	--badge-bg: rgba(187, 92, 255, 0.12);
+	--badge-border: rgba(187, 92, 255, 0.72);
+	--cover-grid: rgba(187, 92, 255, 0.08);
+	--cover-glow: rgba(187, 92, 255, 0.28);
+	--cover-wash: rgba(187, 92, 255, 0.11);
+}
+
+.theme-purple .tone-python {
+	--badge-color: #8b7cff;
+	--badge-bg: rgba(139, 124, 255, 0.12);
+	--badge-border: rgba(139, 124, 255, 0.72);
+	--cover-grid: rgba(139, 124, 255, 0.08);
+	--cover-glow: rgba(139, 124, 255, 0.28);
+	--cover-wash: rgba(139, 124, 255, 0.11);
+}
+
+.theme-purple .tone-javascript {
+	--badge-color: #b56cff;
+	--badge-bg: rgba(181, 108, 255, 0.12);
+	--badge-border: rgba(181, 108, 255, 0.72);
+	--cover-grid: rgba(181, 108, 255, 0.08);
+	--cover-glow: rgba(181, 108, 255, 0.28);
+	--cover-wash: rgba(181, 108, 255, 0.11);
+}
+
+.theme-purple .tone-typescript {
+	--badge-color: #7f8cff;
+	--badge-bg: rgba(127, 140, 255, 0.12);
+	--badge-border: rgba(127, 140, 255, 0.72);
+	--cover-grid: rgba(127, 140, 255, 0.08);
+	--cover-glow: rgba(127, 140, 255, 0.28);
+	--cover-wash: rgba(127, 140, 255, 0.11);
+}
+
+.theme-purple .tone-vue {
+	--badge-color: #00d8ff;
+	--badge-bg: rgba(0, 216, 255, 0.12);
+	--badge-border: rgba(0, 216, 255, 0.72);
+	--cover-grid: rgba(0, 216, 255, 0.08);
+	--cover-glow: rgba(0, 216, 255, 0.28);
+	--cover-wash: rgba(0, 216, 255, 0.11);
+}
+
+.theme-purple .tone-react {
+	--badge-color: #00d8ff;
+	--badge-bg: rgba(0, 216, 255, 0.12);
+	--badge-border: rgba(0, 216, 255, 0.72);
+	--cover-grid: rgba(0, 216, 255, 0.08);
+	--cover-glow: rgba(0, 216, 255, 0.28);
+	--cover-wash: rgba(0, 216, 255, 0.11);
+}
+
+.theme-purple .tone-go {
+	--badge-color: #00d8ff;
+	--badge-bg: rgba(0, 216, 255, 0.12);
+	--badge-border: rgba(0, 216, 255, 0.72);
+	--cover-grid: rgba(0, 216, 255, 0.08);
+	--cover-glow: rgba(0, 216, 255, 0.28);
+	--cover-wash: rgba(0, 216, 255, 0.11);
+}
+
+.theme-purple .tone-rust {
+	--badge-color: #b56cff;
+	--badge-bg: rgba(181, 108, 255, 0.12);
+	--badge-border: rgba(181, 108, 255, 0.72);
+	--cover-grid: rgba(181, 108, 255, 0.08);
+	--cover-glow: rgba(181, 108, 255, 0.28);
+	--cover-wash: rgba(181, 108, 255, 0.11);
+}
+
+.theme-purple .tone-java {
+	--badge-color: #b56cff;
+	--badge-bg: rgba(181, 108, 255, 0.12);
+	--badge-border: rgba(181, 108, 255, 0.72);
+	--cover-grid: rgba(181, 108, 255, 0.08);
+	--cover-glow: rgba(181, 108, 255, 0.28);
+	--cover-wash: rgba(181, 108, 255, 0.11);
+}
+
+.theme-purple .tone-ruby {
+	--badge-color: #ff6b9d;
+	--badge-bg: rgba(255, 107, 157, 0.12);
+	--badge-border: rgba(255, 107, 157, 0.72);
+	--cover-grid: rgba(255, 107, 157, 0.08);
+	--cover-glow: rgba(255, 107, 157, 0.28);
+	--cover-wash: rgba(255, 107, 157, 0.11);
+}
+
+.theme-purple .tone-swift {
+	--badge-color: #ff6b9d;
+	--badge-bg: rgba(255, 107, 157, 0.12);
+	--badge-border: rgba(255, 107, 157, 0.72);
+	--cover-grid: rgba(255, 107, 157, 0.08);
+	--cover-glow: rgba(255, 107, 157, 0.28);
+	--cover-wash: rgba(255, 107, 157, 0.11);
+}
+
+.theme-purple .tone-kotlin {
+	--badge-color: #bb5cff;
+	--badge-bg: rgba(187, 92, 255, 0.12);
+	--badge-border: rgba(187, 92, 255, 0.72);
+	--cover-grid: rgba(187, 92, 255, 0.08);
+	--cover-glow: rgba(187, 92, 255, 0.28);
+	--cover-wash: rgba(187, 92, 255, 0.11);
+}
+
+.theme-purple .tone-mysql {
+	--badge-color: #7f8cff;
+	--badge-bg: rgba(127, 140, 255, 0.12);
+	--badge-border: rgba(127, 140, 255, 0.72);
+	--cover-grid: rgba(127, 140, 255, 0.08);
+	--cover-glow: rgba(127, 140, 255, 0.28);
+	--cover-wash: rgba(127, 140, 255, 0.11);
+}
+
+.theme-purple .tone-postgresql {
+	--badge-color: #7f8cff;
+	--badge-bg: rgba(127, 140, 255, 0.12);
+	--badge-border: rgba(127, 140, 255, 0.72);
+	--cover-grid: rgba(127, 140, 255, 0.08);
+	--cover-glow: rgba(127, 140, 255, 0.28);
+	--cover-wash: rgba(127, 140, 255, 0.11);
+}
+
+.theme-purple .tone-redis {
+	--badge-color: #ff6b9d;
+	--badge-bg: rgba(255, 107, 157, 0.12);
+	--badge-border: rgba(255, 107, 157, 0.72);
+	--cover-grid: rgba(255, 107, 157, 0.08);
+	--cover-glow: rgba(255, 107, 157, 0.28);
+	--cover-wash: rgba(255, 107, 157, 0.11);
+}
+
+.theme-purple .tone-mongodb {
+	--badge-color: #8b7cff;
+	--badge-bg: rgba(139, 124, 255, 0.12);
+	--badge-border: rgba(139, 124, 255, 0.72);
+	--cover-grid: rgba(139, 124, 255, 0.08);
+	--cover-glow: rgba(139, 124, 255, 0.28);
+	--cover-wash: rgba(139, 124, 255, 0.11);
+}
+
+.theme-purple .tone-docker {
+	--badge-color: #00d8ff;
+	--badge-bg: rgba(0, 216, 255, 0.12);
+	--badge-border: rgba(0, 216, 255, 0.72);
+	--cover-grid: rgba(0, 216, 255, 0.08);
+	--cover-glow: rgba(0, 216, 255, 0.28);
+	--cover-wash: rgba(0, 216, 255, 0.11);
+}
+
+.theme-purple .tone-kubernetes {
+	--badge-color: #00d8ff;
+	--badge-bg: rgba(0, 216, 255, 0.12);
+	--badge-border: rgba(0, 216, 255, 0.72);
+	--cover-grid: rgba(0, 216, 255, 0.08);
+	--cover-glow: rgba(0, 216, 255, 0.28);
+	--cover-wash: rgba(0, 216, 255, 0.11);
+}
+
+.theme-purple .tone-nginx {
+	--badge-color: #00d8ff;
+	--badge-bg: rgba(0, 216, 255, 0.12);
+	--badge-border: rgba(0, 216, 255, 0.72);
+	--cover-grid: rgba(0, 216, 255, 0.08);
+	--cover-glow: rgba(0, 216, 255, 0.28);
+	--cover-wash: rgba(0, 216, 255, 0.11);
+}
+
+.theme-purple .tone-linux {
+	--badge-color: #b56cff;
+	--badge-bg: rgba(181, 108, 255, 0.12);
+	--badge-border: rgba(181, 108, 255, 0.72);
+	--cover-grid: rgba(181, 108, 255, 0.08);
+	--cover-glow: rgba(181, 108, 255, 0.28);
+	--cover-wash: rgba(181, 108, 255, 0.11);
+}
+
+.theme-purple .tone-ubuntu {
+	--badge-color: #b56cff;
+	--badge-bg: rgba(181, 108, 255, 0.12);
+	--badge-border: rgba(181, 108, 255, 0.72);
+	--cover-grid: rgba(181, 108, 255, 0.08);
+	--cover-glow: rgba(181, 108, 255, 0.28);
+	--cover-wash: rgba(181, 108, 255, 0.11);
+}
+
+.theme-purple .tone-aws {
+	--badge-color: #b56cff;
+	--badge-bg: rgba(181, 108, 255, 0.12);
+	--badge-border: rgba(181, 108, 255, 0.72);
+	--cover-grid: rgba(181, 108, 255, 0.08);
+	--cover-glow: rgba(181, 108, 255, 0.28);
+	--cover-wash: rgba(181, 108, 255, 0.11);
+}
+
+.theme-purple .tone-azure {
+	--badge-color: #00d8ff;
+	--badge-bg: rgba(0, 216, 255, 0.12);
+	--badge-border: rgba(0, 216, 255, 0.72);
+	--cover-grid: rgba(0, 216, 255, 0.08);
+	--cover-glow: rgba(0, 216, 255, 0.28);
+	--cover-wash: rgba(0, 216, 255, 0.11);
+}
+
+.theme-purple .tone-gcp {
+	--badge-color: #00d8ff;
+	--badge-bg: rgba(0, 216, 255, 0.12);
+	--badge-border: rgba(0, 216, 255, 0.72);
+	--cover-grid: rgba(0, 216, 255, 0.08);
+	--cover-glow: rgba(0, 216, 255, 0.28);
+	--cover-wash: rgba(0, 216, 255, 0.11);
+}
+
+.theme-purple .tone-git {
+	--badge-color: #ff6b9d;
+	--badge-bg: rgba(255, 107, 157, 0.12);
+	--badge-border: rgba(255, 107, 157, 0.72);
+	--cover-grid: rgba(255, 107, 157, 0.08);
+	--cover-glow: rgba(255, 107, 157, 0.28);
+	--cover-wash: rgba(255, 107, 157, 0.11);
+}
+
+.theme-purple .tone-api {
+	--badge-color: #00d8ff;
+	--badge-bg: rgba(0, 216, 255, 0.12);
+	--badge-border: rgba(0, 216, 255, 0.72);
+	--cover-grid: rgba(0, 216, 255, 0.08);
+	--cover-glow: rgba(0, 216, 255, 0.28);
+	--cover-wash: rgba(0, 216, 255, 0.11);
+}
+
+.theme-purple .tone-graphql {
+	--badge-color: #ff6b9d;
+	--badge-bg: rgba(255, 107, 157, 0.12);
+	--badge-border: rgba(255, 107, 157, 0.72);
+	--cover-grid: rgba(255, 107, 157, 0.08);
+	--cover-glow: rgba(255, 107, 157, 0.28);
+	--cover-wash: rgba(255, 107, 157, 0.11);
+}
+
+.theme-purple .tone-shell {
+	--badge-color: #8b7cff;
+	--badge-bg: rgba(139, 124, 255, 0.12);
+	--badge-border: rgba(139, 124, 255, 0.72);
+	--cover-grid: rgba(139, 124, 255, 0.08);
+	--cover-glow: rgba(139, 124, 255, 0.28);
+	--cover-wash: rgba(139, 124, 255, 0.11);
+}
+
+.theme-purple .tone-wechat {
+	--badge-color: #8b7cff;
+	--badge-bg: rgba(139, 124, 255, 0.12);
+	--badge-border: rgba(139, 124, 255, 0.72);
+	--cover-grid: rgba(139, 124, 255, 0.08);
+	--cover-glow: rgba(139, 124, 255, 0.28);
+	--cover-wash: rgba(139, 124, 255, 0.11);
+}
+
+.theme-purple .tone-alibaba {
+	--badge-color: #b56cff;
+	--badge-bg: rgba(181, 108, 255, 0.12);
+	--badge-border: rgba(181, 108, 255, 0.72);
+	--cover-grid: rgba(181, 108, 255, 0.08);
+	--cover-glow: rgba(181, 108, 255, 0.28);
+	--cover-wash: rgba(181, 108, 255, 0.11);
 }
 
 .theme-purple .read-more {

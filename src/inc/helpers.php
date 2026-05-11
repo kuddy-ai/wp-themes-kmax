@@ -108,49 +108,203 @@ function kmax_category_icon( string $name ): string {
 /**
  * 获取文章分类对应的色调名称.
  *
+ * 优先根据文章内容识别技术语言配色，其次使用分类配色.
+ *
  * @param int $post_id 文章 ID，默认为当前文章.
  *
  * @since 0.1.0
+ * @since 0.3.5 新增技术语言配色优先逻辑.
  *
  * @return string 色调名称.
  */
 function kmax_post_category_tone( int $post_id = 0 ): string {
+	// 优先使用技术语言配色.
+	$tech_tone = kmax_detect_technology_tone( $post_id );
+	if ( null !== $tech_tone ) {
+		return $tech_tone;
+	}
+
+	// 回退到分类配色.
 	return kmax_category_tone( kmax_category_label( $post_id ) );
 }
 
 /**
  * 获取文章缩略图的关键词文字.
  *
+ * 优先级：自定义字段 > 标签 > 标题 > 分类名称.
+ *
  * @param int $post_id 文章 ID，默认为当前文章.
  *
  * @since 0.1.0
+ * @since 0.3.5 新增标签优先提取逻辑.
  *
  * @return string 缩略图关键词.
  */
 function kmax_thumb_word( int $post_id = 0 ): string {
 	$actual_id = 0 !== $post_id ? $post_id : get_the_ID();
-	$keyword   = get_post_meta( $actual_id, '_kmax_cover_keyword', true );
+
+	// 1. 优先使用手动指定的封面关键词.
+	$keyword = get_post_meta( $actual_id, '_kmax_cover_keyword', true );
 	if ( is_string( $keyword ) && '' !== trim( $keyword ) ) {
 		return $keyword;
 	}
 
-	$text = get_the_title( $actual_id );
-	$map  = array(
-		'Django' => 'django',
-		'MySQL'  => 'MySQL',
-		'Redis'  => 'redis',
-		'Python' => 'Python',
-		'CentOS' => 'Linux',
-		'centOS' => 'Linux',
-		'PHP'    => 'PHP',
-		'微信'     => 'API',
-	);
-	foreach ( $map as $needle => $label ) {
-		if ( false !== stripos( $text, $needle ) ) {
-			return $label;
+	$tech_keywords = kmax_get_technology_keywords();
+
+	// 2. 从标签提取技术关键词（优先）.
+	$tags = get_the_tags( $actual_id );
+	if ( ! empty( $tags ) && ! is_wp_error( $tags ) ) {
+		foreach ( $tags as $tag ) {
+			foreach ( $tech_keywords as $needle => $data ) {
+				if ( false !== stripos( $tag->name, $needle ) ) {
+					return $data['label'];
+				}
+			}
+		}
+		// 标签中没有匹配的技术关键词，直接返回首个标签名称.
+		return $tags[0]->name;
+	}
+
+	// 3. 从标题提取技术关键词.
+	$title = get_the_title( $actual_id );
+	foreach ( $tech_keywords as $needle => $data ) {
+		if ( false !== stripos( $title, $needle ) ) {
+			return $data['label'];
 		}
 	}
-	return 'WEB';
+
+	// 4. 默认返回首个分类名称.
+	$categories = get_the_category( $actual_id );
+	if ( ! empty( $categories ) ) {
+		return $categories[0]->name;
+	}
+
+	return '技术';
+}
+
+/**
+ * 获取技术关键词映射表.
+ *
+ * 包含技术名称、封面文字标签和对应配色.
+ *
+ * @since 0.3.5
+ *
+ * @return array 技术关键词映射数组.
+ */
+function kmax_get_technology_keywords(): array {
+	return array(
+		// PHP 生态.
+		'PHP'       => array( 'label' => 'PHP', 'tone' => 'php' ),
+		'Laravel'   => array( 'label' => 'Laravel', 'tone' => 'php' ),
+		'Symfony'   => array( 'label' => 'Symfony', 'tone' => 'php' ),
+		'WordPress' => array( 'label' => 'WP', 'tone' => 'php' ),
+		'Drupal'    => array( 'label' => 'Drupal', 'tone' => 'php' ),
+		// Python 生态.
+		'Python'    => array( 'label' => 'Python', 'tone' => 'python' ),
+		'Django'    => array( 'label' => 'Django', 'tone' => 'python' ),
+		'Flask'     => array( 'label' => 'Flask', 'tone' => 'python' ),
+		'FastAPI'   => array( 'label' => 'FastAPI', 'tone' => 'python' ),
+		'PyTorch'   => array( 'label' => 'PyTorch', 'tone' => 'python' ),
+		// JavaScript 生态.
+		'JavaScript' => array( 'label' => 'JS', 'tone' => 'javascript' ),
+		'Node.js'   => array( 'label' => 'Node', 'tone' => 'javascript' ),
+		'Vue'       => array( 'label' => 'Vue', 'tone' => 'vue' ),
+		'React'     => array( 'label' => 'React', 'tone' => 'react' ),
+		'Angular'   => array( 'label' => 'Angular', 'tone' => 'javascript' ),
+		'Next.js'   => array( 'label' => 'Next', 'tone' => 'react' ),
+		// TypeScript.
+		'TypeScript' => array( 'label' => 'TS', 'tone' => 'typescript' ),
+		// Go.
+		'Go'        => array( 'label' => 'Go', 'tone' => 'go' ),
+		'Golang'    => array( 'label' => 'Go', 'tone' => 'go' ),
+		// Rust.
+		'Rust'      => array( 'label' => 'Rust', 'tone' => 'rust' ),
+		// Java.
+		'Java'      => array( 'label' => 'Java', 'tone' => 'java' ),
+		'Spring'    => array( 'label' => 'Spring', 'tone' => 'java' ),
+		// Ruby.
+		'Ruby'      => array( 'label' => 'Ruby', 'tone' => 'ruby' ),
+		'Rails'     => array( 'label' => 'Rails', 'tone' => 'ruby' ),
+		// Swift/Kotlin.
+		'Swift'     => array( 'label' => 'Swift', 'tone' => 'swift' ),
+		'Kotlin'    => array( 'label' => 'Kotlin', 'tone' => 'kotlin' ),
+		// 数据库.
+		'MySQL'     => array( 'label' => 'MySQL', 'tone' => 'mysql' ),
+		'PostgreSQL' => array( 'label' => 'PG', 'tone' => 'postgresql' ),
+		'Redis'     => array( 'label' => 'Redis', 'tone' => 'redis' ),
+		'MongoDB'   => array( 'label' => 'Mongo', 'tone' => 'mongodb' ),
+		'SQLite'    => array( 'label' => 'SQLite', 'tone' => 'mysql' ),
+		// 运维/容器.
+		'Docker'    => array( 'label' => 'Docker', 'tone' => 'docker' ),
+		'Kubernetes' => array( 'label' => 'K8s', 'tone' => 'kubernetes' ),
+		'Nginx'     => array( 'label' => 'Nginx', 'tone' => 'nginx' ),
+		'Linux'     => array( 'label' => 'Linux', 'tone' => 'linux' ),
+		'CentOS'    => array( 'label' => 'Linux', 'tone' => 'linux' ),
+		'Ubuntu'    => array( 'label' => 'Ubuntu', 'tone' => 'ubuntu' ),
+		// 云服务.
+		'AWS'       => array( 'label' => 'AWS', 'tone' => 'aws' ),
+		'Azure'     => array( 'label' => 'Azure', 'tone' => 'azure' ),
+		'GCP'       => array( 'label' => 'GCP', 'tone' => 'gcp' ),
+		// 其他.
+		'Git'       => array( 'label' => 'Git', 'tone' => 'git' ),
+		'API'       => array( 'label' => 'API', 'tone' => 'api' ),
+		'GraphQL'   => array( 'label' => 'GraphQL', 'tone' => 'graphql' ),
+		'SQL'       => array( 'label' => 'SQL', 'tone' => 'mysql' ),
+		'Shell'     => array( 'label' => 'Shell', 'tone' => 'shell' ),
+		'Bash'      => array( 'label' => 'Bash', 'tone' => 'shell' ),
+		'微信'      => array( 'label' => '微信', 'tone' => 'wechat' ),
+		'阿里'      => array( 'label' => '阿里', 'tone' => 'alibaba' ),
+	);
+}
+
+/**
+ * 从文章内容识别技术语言配色.
+ *
+ * 优先级：标签 > 标题 > 分类.
+ *
+ * @param int $post_id 文章 ID，默认为当前文章.
+ *
+ * @since 0.3.5
+ *
+ * @return string|null 技术配色名称，未识别时返回 null.
+ */
+function kmax_detect_technology_tone( int $post_id = 0 ): ?string {
+	$actual_id     = 0 !== $post_id ? $post_id : get_the_ID();
+	$tech_keywords = kmax_get_technology_keywords();
+
+	// 1. 从标签提取（优先）.
+	$tags = get_the_tags( $actual_id );
+	if ( ! empty( $tags ) && ! is_wp_error( $tags ) ) {
+		foreach ( $tags as $tag ) {
+			foreach ( $tech_keywords as $needle => $data ) {
+				if ( false !== stripos( $tag->name, $needle ) ) {
+					return $data['tone'];
+				}
+			}
+		}
+	}
+
+	// 2. 从标题提取.
+	$title = get_the_title( $actual_id );
+	foreach ( $tech_keywords as $needle => $data ) {
+		if ( false !== stripos( $title, $needle ) ) {
+			return $data['tone'];
+		}
+	}
+
+	// 3. 从分类提取.
+	$categories = get_the_category( $actual_id );
+	if ( ! empty( $categories ) ) {
+		foreach ( $categories as $cat ) {
+			foreach ( $tech_keywords as $needle => $data ) {
+				if ( false !== stripos( $cat->name, $needle ) ) {
+					return $data['tone'];
+				}
+			}
+		}
+	}
+
+	return null;
 }
 
 /**
