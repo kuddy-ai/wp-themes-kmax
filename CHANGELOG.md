@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.55](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.54...0.3.55) (2026-05-11)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump actions/cache from 4 to 5 ([#201](https://github.com/kuddy-ai/wp-themes-kmax/issues/201)) ([ce8dcd6](https://github.com/kuddy-ai/wp-themes-kmax/commit/ce8dcd671c3bebdd694ea2aa5c440f3e837769db))
+
 ## [0.3.54](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.53...0.3.54) (2026-05-11)
 
 
