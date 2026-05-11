@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.58](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.57...0.3.58) (2026-05-11)
+
+
+### Bug Fixes
+
+* **tests:** 添加 get_the_tags() mock 并更新测试用例 ( closes [#217](https://github.com/kuddy-ai/wp-themes-kmax/issues/217) ) ([#218](https://github.com/kuddy-ai/wp-themes-kmax/issues/218)) ([a4cb643](https://github.com/kuddy-ai/wp-themes-kmax/commit/a4cb643ac5677ca14f201094c32096118309473e))
+
 ## [0.3.57](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.56...0.3.57) (2026-05-11)
 
 
