@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.54](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.53...0.3.54) (2026-05-11)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump actions/setup-node from 4 to 6 ([#202](https://github.com/kuddy-ai/wp-themes-kmax/issues/202)) ([b4f44bf](https://github.com/kuddy-ai/wp-themes-kmax/commit/b4f44bfb2f331ce3bd62bd8d68880db44ba15cd9))
+
 ## [0.3.53](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.52...0.3.53) (2026-05-11)
 
 
