@@ -16,6 +16,8 @@ use PHPUnit\Framework\TestCase;
  * @covers kmax_page_link_by_template
  * @covers kmax_render_menu
  * @covers kmax_clear_page_link_cache
+ * @covers kmax_detect_technology_tone
+ * @covers kmax_get_technology_keywords
  */
 class HelpersWordPressTest extends TestCase
 {
@@ -66,7 +68,27 @@ class HelpersWordPressTest extends TestCase
         $category->name = '数据库';
         Functions\when('get_the_category')->justReturn([$category]);
         Functions\when('get_the_ID')->justReturn(1);
+        Functions\when('get_the_tags')->justReturn(false);
         $this->assertSame('orange', kmax_post_category_tone(1));
+    }
+
+    public function test_post_category_tone_returns_php_tone_from_tag(): void
+    {
+        $tag = new \stdClass();
+        $tag->name = 'PHP';
+        Functions\when('get_the_category')->justReturn([]);
+        Functions\when('get_the_ID')->justReturn(1);
+        Functions\when('get_the_tags')->justReturn([$tag]);
+        $this->assertSame('php', kmax_post_category_tone(1));
+    }
+
+    public function test_post_category_tone_returns_python_tone_from_title(): void
+    {
+        Functions\when('get_the_category')->justReturn([]);
+        Functions\when('get_the_ID')->justReturn(1);
+        Functions\when('get_the_tags')->justReturn(false);
+        Functions\when('get_the_title')->justReturn('Python 入门教程');
+        $this->assertSame('python', kmax_post_category_tone(1));
     }
 
     // kmax_thumb_word
@@ -74,7 +96,28 @@ class HelpersWordPressTest extends TestCase
     public function test_thumb_word_returns_cover_keyword_when_set(): void
     {
         Functions\when('get_post_meta')->justReturn('CustomWord');
+        Functions\when('get_the_ID')->justReturn(1);
         $this->assertSame('CustomWord', kmax_thumb_word(1));
+    }
+
+    public function test_thumb_word_returns_tag_name_when_tag_matches_keyword(): void
+    {
+        $tag = new \stdClass();
+        $tag->name = 'PHP';
+        Functions\when('get_post_meta')->justReturn('');
+        Functions\when('get_the_tags')->justReturn([$tag]);
+        Functions\when('get_the_ID')->justReturn(1);
+        $this->assertSame('PHP', kmax_thumb_word(1));
+    }
+
+    public function test_thumb_word_returns_first_tag_when_no_keyword_match(): void
+    {
+        $tag = new \stdClass();
+        $tag->name = '自定义标签';
+        Functions\when('get_post_meta')->justReturn('');
+        Functions\when('get_the_tags')->justReturn([$tag]);
+        Functions\when('get_the_ID')->justReturn(1);
+        $this->assertSame('自定义标签', kmax_thumb_word(1));
     }
 
     /**
@@ -83,41 +126,69 @@ class HelpersWordPressTest extends TestCase
     public function test_thumb_word_matches_keywords_in_title(string $title, string $expected): void
     {
         Functions\when('get_post_meta')->justReturn('');
+        Functions\when('get_the_tags')->justReturn(false);  // No tags.
         Functions\when('get_the_title')->justReturn($title);
         Functions\when('get_the_ID')->justReturn(1);
+        Functions\when('get_the_category')->justReturn([]);  // No categories.
         $this->assertSame($expected, kmax_thumb_word(1));
+    }
+
+    public function test_thumb_word_returns_category_when_no_tags_and_no_title_match(): void
+    {
+        $category = new \stdClass();
+        $category->name = '后端开发';
+        Functions\when('get_post_meta')->justReturn('');
+        Functions\when('get_the_tags')->justReturn(false);
+        Functions\when('get_the_title')->justReturn('Hello World');
+        Functions\when('get_the_ID')->justReturn(1);
+        Functions\when('get_the_category')->justReturn([$category]);
+        $this->assertSame('后端开发', kmax_thumb_word(1));
+    }
+
+    public function test_thumb_word_returns_technology_when_nothing_found(): void
+    {
+        Functions\when('get_post_meta')->justReturn('');
+        Functions\when('get_the_tags')->justReturn(false);
+        Functions\when('get_the_title')->justReturn('Hello World');
+        Functions\when('get_the_ID')->justReturn(1);
+        Functions\when('get_the_category')->justReturn([]);
+        $this->assertSame('技术', kmax_thumb_word(1));
     }
 
     public function test_thumb_word_returns_empty_when_meta_is_whitespace(): void
     {
         Functions\when('get_post_meta')->justReturn('   ');
+        Functions\when('get_the_tags')->justReturn(false);
         Functions\when('get_the_title')->justReturn('Some Title');
         Functions\when('get_the_ID')->justReturn(1);
+        Functions\when('get_the_category')->justReturn([]);
         // Whitespace keyword is trimmed and treated as empty, falls back to title.
-        $this->assertSame('WEB', kmax_thumb_word(1));
+        $this->assertSame('技术', kmax_thumb_word(1));
     }
 
     public function test_thumb_word_handles_non_string_meta(): void
     {
         Functions\when('get_post_meta')->justReturn(null);
+        Functions\when('get_the_tags')->justReturn(false);
         Functions\when('get_the_title')->justReturn('Some Title');
         Functions\when('get_the_ID')->justReturn(1);
+        Functions\when('get_the_category')->justReturn([]);
         // Non-string meta falls back to title keywords.
-        $this->assertSame('WEB', kmax_thumb_word(1));
+        $this->assertSame('技术', kmax_thumb_word(1));
     }
 
     public static function thumbWordProvider(): array
     {
         return [
-            ['Django 教程', 'django'],
+            ['Django 教程', 'Django'],
             ['MySQL 性能优化', 'MySQL'],
-            ['Redis 缓存策略', 'redis'],
+            ['Redis 缓存策略', 'Redis'],
             ['Python 入门', 'Python'],
             ['CentOS 7 部署', 'Linux'],
             ['centOS 安装指南', 'Linux'],
             ['PHP 8 新特性', 'PHP'],
-            ['微信支付接入', 'API'],
-            ['Hello World', 'WEB'],
+            ['微信支付接入', '微信'],
+            ['Hello World', '技术'],
         ];
     }
 
