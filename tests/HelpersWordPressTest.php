@@ -69,6 +69,7 @@ class HelpersWordPressTest extends TestCase
         Functions\when('get_the_category')->justReturn([$category]);
         Functions\when('get_the_ID')->justReturn(1);
         Functions\when('get_the_tags')->justReturn(false);
+        Functions\when('get_the_title')->justReturn('通用标题');
         $this->assertSame('orange', kmax_post_category_tone(1));
     }
 
