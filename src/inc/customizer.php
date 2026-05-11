@@ -54,6 +54,25 @@ function kmax_customize_register( $wp_customize ): void {
 		)
 	);
 
+	$wp_customize->add_setting(
+		'enable_lang_colors',
+		array(
+			'default'           => false,
+			'transport'         => 'refresh',
+			'sanitize_callback' => 'kmax_sanitize_checkbox',
+		)
+	);
+
+	$wp_customize->add_control(
+		'enable_lang_colors',
+		array(
+			'label'       => __( '代码语言配色', 'kmax' ),
+			'section'     => 'kmax_style',
+			'type'        => 'checkbox',
+			'description' => __( '根据代码块的语言类型自动应用对应的主题色（如 PHP 显示紫色、JavaScript 显示金色等）。', 'kmax' ),
+		)
+	);
+
 	// Footer section.
 	$wp_customize->add_section(
 		'kmax_footer',
@@ -253,4 +272,17 @@ add_action( 'customize_register', 'kmax_customize_register' );
  */
 function kmax_sanitize_theme_style( string $value ): string {
 	return in_array( $value, array( 'default', 'style2' ), true ) ? $value : 'default';
+}
+
+/**
+ * 清洗复选框设置值。
+ *
+ * @param mixed $value 用户输入的值.
+ *
+ * @return bool 清洗后的布尔值。
+ *
+ * @since 0.3.5
+ */
+function kmax_sanitize_checkbox( $value ): bool {
+	return (bool) $value;
 }

@@ -720,6 +720,301 @@ code, kbd, samp { font-family: var(--mono); }
 .code-cyan { color: var(--cyan); }
 .code-yellow { color: var(--yellow); }
 
+/* 语言配色方案 */
+.code-box[data-lang="php"] {
+	--lang-accent: #bb5cff;
+	--lang-glow: rgba(187, 92, 255, 0.16);
+}
+.code-box[data-lang="php"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="php"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="javascript"],
+.code-box[data-lang="js"] {
+	--lang-accent: #f7df1e;
+	--lang-glow: rgba(247, 223, 30, 0.16);
+}
+.code-box[data-lang="javascript"] .code-head .dot.green,
+.code-box[data-lang="js"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="javascript"] pre,
+.code-box[data-lang="js"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="python"],
+.code-box[data-lang="py"] {
+	--lang-accent: #3776ab;
+	--lang-glow: rgba(55, 118, 171, 0.16);
+}
+.code-box[data-lang="python"] .code-head .dot.green,
+.code-box[data-lang="py"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="python"] pre,
+.code-box[data-lang="py"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="go"],
+.code-box[data-lang="golang"] {
+	--lang-accent: #00add8;
+	--lang-glow: rgba(0, 173, 216, 0.16);
+}
+.code-box[data-lang="go"] .code-head .dot.green,
+.code-box[data-lang="golang"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="go"] pre,
+.code-box[data-lang="golang"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="rust"],
+.code-box[data-lang="rs"] {
+	--lang-accent: #dea584;
+	--lang-glow: rgba(222, 165, 132, 0.16);
+}
+.code-box[data-lang="rust"] .code-head .dot.green,
+.code-box[data-lang="rs"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="rust"] pre,
+.code-box[data-lang="rs"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="java"] {
+	--lang-accent: #b07219;
+	--lang-glow: rgba(176, 114, 25, 0.16);
+}
+.code-box[data-lang="java"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="java"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="ruby"],
+.code-box[data-lang="rb"] {
+	--lang-accent: #cc342d;
+	--lang-glow: rgba(204, 52, 45, 0.16);
+}
+.code-box[data-lang="ruby"] .code-head .dot.green,
+.code-box[data-lang="rb"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="ruby"] pre,
+.code-box[data-lang="rb"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="typescript"],
+.code-box[data-lang="ts"] {
+	--lang-accent: #3178c6;
+	--lang-glow: rgba(49, 120, 198, 0.16);
+}
+.code-box[data-lang="typescript"] .code-head .dot.green,
+.code-box[data-lang="ts"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="typescript"] pre,
+.code-box[data-lang="ts"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="css"],
+.code-box[data-lang="scss"],
+.code-box[data-lang="sass"] {
+	--lang-accent: #264de4;
+	--lang-glow: rgba(38, 77, 228, 0.16);
+}
+.code-box[data-lang="css"] .code-head .dot.green,
+.code-box[data-lang="scss"] .code-head .dot.green,
+.code-box[data-lang="sass"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="css"] pre,
+.code-box[data-lang="scss"] pre,
+.code-box[data-lang="sass"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="html"],
+.code-box[data-lang="markup"] {
+	--lang-accent: #e34c26;
+	--lang-glow: rgba(227, 76, 38, 0.16);
+}
+.code-box[data-lang="html"] .code-head .dot.green,
+.code-box[data-lang="markup"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="html"] pre,
+.code-box[data-lang="markup"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="sql"] {
+	--lang-accent: #ff6c37;
+	--lang-glow: rgba(255, 108, 55, 0.16);
+}
+.code-box[data-lang="sql"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="sql"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="shell"],
+.code-box[data-lang="bash"],
+.code-box[data-lang="sh"],
+.code-box[data-lang="zsh"] {
+	--lang-accent: #89e051;
+	--lang-glow: rgba(137, 224, 81, 0.16);
+}
+.code-box[data-lang="shell"] .code-head .dot.green,
+.code-box[data-lang="bash"] .code-head .dot.green,
+.code-box[data-lang="sh"] .code-head .dot.green,
+.code-box[data-lang="zsh"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="shell"] pre,
+.code-box[data-lang="bash"] pre,
+.code-box[data-lang="sh"] pre,
+.code-box[data-lang="zsh"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="docker"],
+.code-box[data-lang="dockerfile"] {
+	--lang-accent: #2496ed;
+	--lang-glow: rgba(36, 150, 237, 0.16);
+}
+.code-box[data-lang="docker"] .code-head .dot.green,
+.code-box[data-lang="dockerfile"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="docker"] pre,
+.code-box[data-lang="dockerfile"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="yaml"],
+.code-box[data-lang="yml"] {
+	--lang-accent: #cb171e;
+	--lang-glow: rgba(203, 23, 30, 0.16);
+}
+.code-box[data-lang="yaml"] .code-head .dot.green,
+.code-box[data-lang="yml"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="yaml"] pre,
+.code-box[data-lang="yml"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="json"] {
+	--lang-accent: #5a9f5a;
+	--lang-glow: rgba(90, 159, 90, 0.16);
+}
+.code-box[data-lang="json"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="json"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="markdown"],
+.code-box[data-lang="md"] {
+	--lang-accent: #083fa1;
+	--lang-glow: rgba(8, 63, 161, 0.16);
+}
+.code-box[data-lang="markdown"] .code-head .dot.green,
+.code-box[data-lang="md"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="markdown"] pre,
+.code-box[data-lang="md"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="vue"] {
+	--lang-accent: #42b883;
+	--lang-glow: rgba(66, 184, 131, 0.16);
+}
+.code-box[data-lang="vue"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="vue"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="react"],
+.code-box[data-lang="jsx"],
+.code-box[data-lang="tsx"] {
+	--lang-accent: #61dafb;
+	--lang-glow: rgba(97, 218, 251, 0.16);
+}
+.code-box[data-lang="react"] .code-head .dot.green,
+.code-box[data-lang="jsx"] .code-head .dot.green,
+.code-box[data-lang="tsx"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="react"] pre,
+.code-box[data-lang="jsx"] pre,
+.code-box[data-lang="tsx"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="swift"] {
+	--lang-accent: #f05138;
+	--lang-glow: rgba(240, 81, 56, 0.16);
+}
+.code-box[data-lang="swift"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="swift"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
+.code-box[data-lang="kotlin"],
+.code-box[data-lang="kt"] {
+	--lang-accent: #7f52ff;
+	--lang-glow: rgba(127, 82, 255, 0.16);
+}
+.code-box[data-lang="kotlin"] .code-head .dot.green,
+.code-box[data-lang="kt"] .code-head .dot.green {
+	background: var(--lang-accent);
+	box-shadow: 0 0 8px var(--lang-glow);
+}
+.code-box[data-lang="kotlin"] pre,
+.code-box[data-lang="kt"] pre {
+	border-left: 3px solid var(--lang-accent);
+}
+
 .cat-list,
 .rank-list {
 	display: grid;

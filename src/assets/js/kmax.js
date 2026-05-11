@@ -325,3 +325,62 @@
 		return false;
 	};
 })();
+
+/* ── Code block language detection ── */
+(function () {
+	function detectLanguage(codeBox) {
+		var code = codeBox.querySelector('code');
+		if (!code) {
+			return null;
+		}
+
+		// Check for language class (e.g., language-php, lang-php)
+		var classList = code.className || '';
+		var langMatch = classList.match(/(?:language-|lang-)(\w+)/i);
+		if (langMatch) {
+			return langMatch[1].toLowerCase();
+		}
+
+		// Check for data-lang attribute
+		if (code.hasAttribute('data-lang')) {
+			return code.getAttribute('data-lang').toLowerCase();
+		}
+
+		// Check parent pre element
+		var pre = codeBox.querySelector('pre');
+		if (pre) {
+			var preClass = pre.className || '';
+			var preMatch = preClass.match(/(?:language-|lang-)(\w+)/i);
+			if (preMatch) {
+				return preMatch[1].toLowerCase();
+			}
+		}
+
+		return null;
+	}
+
+	function applyLanguageColors() {
+		var codeBoxes = document.querySelectorAll('.code-box');
+		codeBoxes.forEach(function (box) {
+			var lang = detectLanguage(box);
+			if (lang) {
+				box.setAttribute('data-lang', lang);
+			}
+		});
+	}
+
+	// Check if language colors are enabled
+	var isLangColorsEnabled = document.body.classList.contains('lang-colors-enabled');
+
+	function init() {
+		if (isLangColorsEnabled) {
+			applyLanguageColors();
+		}
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', init, { once: true });
+	} else {
+		init();
+	}
+})();

@@ -247,3 +247,19 @@ function kmax_widgets_init(): void {
 	);
 }
 add_action( 'widgets_init', 'kmax_widgets_init' );
+
+/**
+ * 添加语言配色标记到 body_class.
+ *
+ * @since 0.3.5
+ *
+ * @param array $classes 现有的 body 类.
+ * @return array 修改后的 body 类.
+ */
+function kmax_lang_colors_body_class( array $classes ): array {
+	if ( get_theme_mod( 'enable_lang_colors', false ) ) {
+		$classes[] = 'lang-colors-enabled';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'kmax_lang_colors_body_class' );
