@@ -6,6 +6,7 @@
 ### Miscellaneous Chores
 
 * **deps:** bump actions/checkout from 4 to 6 ([#199](https://github.com/kuddy-ai/wp-themes-kmax/issues/199)) ([6b19d84](https://github.com/kuddy-ai/wp-themes-kmax/commit/6b19d8489bffdd3ea48c788b75b1315cd9c41c2e))
+* **deps:** bump googleapis/release-please-action from 4 to 5 ([#200](https://github.com/kuddy-ai/wp-themes-kmax/issues/200)) ([928f0fa](https://github.com/kuddy-ai/wp-themes-kmax/commit/928f0fa39536eef4bba6352a3a434b67fa759e69))
 
 ## [0.3.51](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.50...0.3.51) (2026-05-10)
 
