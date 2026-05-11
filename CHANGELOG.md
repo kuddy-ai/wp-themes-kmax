@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.57](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.56...0.3.57) (2026-05-11)
+
+
+### Features
+
+* **helpers:** 封面图智能配色与关键词提取优化 ( closes [#214](https://github.com/kuddy-ai/wp-themes-kmax/issues/214) ) ([#215](https://github.com/kuddy-ai/wp-themes-kmax/issues/215)) ([292f1d1](https://github.com/kuddy-ai/wp-themes-kmax/commit/292f1d1cb193a38aad947a2f90cc443365b6e934))
+
 ## [0.3.56](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.55...0.3.56) (2026-05-11)
 
 
