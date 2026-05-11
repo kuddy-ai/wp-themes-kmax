@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.56](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.55...0.3.56) (2026-05-11)
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @commitlint/config-conventional ([#204](https://github.com/kuddy-ai/wp-themes-kmax/issues/204)) ([d508d16](https://github.com/kuddy-ai/wp-themes-kmax/commit/d508d16f2d7738dc4eec1993c534d0c8f1e3e88e))
+
 ## [0.3.55](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.54...0.3.55) (2026-05-11)
 
 
