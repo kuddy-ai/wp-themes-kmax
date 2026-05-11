@@ -194,66 +194,210 @@ function kmax_thumb_word( int $post_id = 0 ): string {
 function kmax_get_technology_keywords(): array {
 	return array(
 		// PHP 生态.
-		'PHP'       => array( 'label' => 'PHP', 'tone' => 'php' ),
-		'Laravel'   => array( 'label' => 'Laravel', 'tone' => 'php' ),
-		'Symfony'   => array( 'label' => 'Symfony', 'tone' => 'php' ),
-		'WordPress' => array( 'label' => 'WP', 'tone' => 'php' ),
-		'Drupal'    => array( 'label' => 'Drupal', 'tone' => 'php' ),
+		'PHP'        => array(
+			'label' => 'PHP',
+			'tone'  => 'php',
+		),
+		'Laravel'    => array(
+			'label' => 'Laravel',
+			'tone'  => 'php',
+		),
+		'Symfony'    => array(
+			'label' => 'Symfony',
+			'tone'  => 'php',
+		),
+		'WordPress'  => array(
+			'label' => 'WP',
+			'tone'  => 'php',
+		),
+		'Drupal'     => array(
+			'label' => 'Drupal',
+			'tone'  => 'php',
+		),
 		// Python 生态.
-		'Python'    => array( 'label' => 'Python', 'tone' => 'python' ),
-		'Django'    => array( 'label' => 'Django', 'tone' => 'python' ),
-		'Flask'     => array( 'label' => 'Flask', 'tone' => 'python' ),
-		'FastAPI'   => array( 'label' => 'FastAPI', 'tone' => 'python' ),
-		'PyTorch'   => array( 'label' => 'PyTorch', 'tone' => 'python' ),
+		'Python'     => array(
+			'label' => 'Python',
+			'tone'  => 'python',
+		),
+		'Django'     => array(
+			'label' => 'Django',
+			'tone'  => 'python',
+		),
+		'Flask'      => array(
+			'label' => 'Flask',
+			'tone'  => 'python',
+		),
+		'FastAPI'    => array(
+			'label' => 'FastAPI',
+			'tone'  => 'python',
+		),
+		'PyTorch'    => array(
+			'label' => 'PyTorch',
+			'tone'  => 'python',
+		),
 		// JavaScript 生态.
-		'JavaScript' => array( 'label' => 'JS', 'tone' => 'javascript' ),
-		'Node.js'   => array( 'label' => 'Node', 'tone' => 'javascript' ),
-		'Vue'       => array( 'label' => 'Vue', 'tone' => 'vue' ),
-		'React'     => array( 'label' => 'React', 'tone' => 'react' ),
-		'Angular'   => array( 'label' => 'Angular', 'tone' => 'javascript' ),
-		'Next.js'   => array( 'label' => 'Next', 'tone' => 'react' ),
+		'JavaScript' => array(
+			'label' => 'JS',
+			'tone'  => 'javascript',
+		),
+		'Node.js'    => array(
+			'label' => 'Node',
+			'tone'  => 'javascript',
+		),
+		'Vue'        => array(
+			'label' => 'Vue',
+			'tone'  => 'vue',
+		),
+		'React'      => array(
+			'label' => 'React',
+			'tone'  => 'react',
+		),
+		'Angular'    => array(
+			'label' => 'Angular',
+			'tone'  => 'javascript',
+		),
+		'Next.js'    => array(
+			'label' => 'Next',
+			'tone'  => 'react',
+		),
 		// TypeScript.
-		'TypeScript' => array( 'label' => 'TS', 'tone' => 'typescript' ),
+		'TypeScript' => array(
+			'label' => 'TS',
+			'tone'  => 'typescript',
+		),
 		// Go.
-		'Go'        => array( 'label' => 'Go', 'tone' => 'go' ),
-		'Golang'    => array( 'label' => 'Go', 'tone' => 'go' ),
+		'Go'         => array(
+			'label' => 'Go',
+			'tone'  => 'go',
+		),
+		'Golang'     => array(
+			'label' => 'Go',
+			'tone'  => 'go',
+		),
 		// Rust.
-		'Rust'      => array( 'label' => 'Rust', 'tone' => 'rust' ),
+		'Rust'       => array(
+			'label' => 'Rust',
+			'tone'  => 'rust',
+		),
 		// Java.
-		'Java'      => array( 'label' => 'Java', 'tone' => 'java' ),
-		'Spring'    => array( 'label' => 'Spring', 'tone' => 'java' ),
+		'Java'       => array(
+			'label' => 'Java',
+			'tone'  => 'java',
+		),
+		'Spring'     => array(
+			'label' => 'Spring',
+			'tone'  => 'java',
+		),
 		// Ruby.
-		'Ruby'      => array( 'label' => 'Ruby', 'tone' => 'ruby' ),
-		'Rails'     => array( 'label' => 'Rails', 'tone' => 'ruby' ),
+		'Ruby'       => array(
+			'label' => 'Ruby',
+			'tone'  => 'ruby',
+		),
+		'Rails'      => array(
+			'label' => 'Rails',
+			'tone'  => 'ruby',
+		),
 		// Swift/Kotlin.
-		'Swift'     => array( 'label' => 'Swift', 'tone' => 'swift' ),
-		'Kotlin'    => array( 'label' => 'Kotlin', 'tone' => 'kotlin' ),
+		'Swift'      => array(
+			'label' => 'Swift',
+			'tone'  => 'swift',
+		),
+		'Kotlin'     => array(
+			'label' => 'Kotlin',
+			'tone'  => 'kotlin',
+		),
 		// 数据库.
-		'MySQL'     => array( 'label' => 'MySQL', 'tone' => 'mysql' ),
-		'PostgreSQL' => array( 'label' => 'PG', 'tone' => 'postgresql' ),
-		'Redis'     => array( 'label' => 'Redis', 'tone' => 'redis' ),
-		'MongoDB'   => array( 'label' => 'Mongo', 'tone' => 'mongodb' ),
-		'SQLite'    => array( 'label' => 'SQLite', 'tone' => 'mysql' ),
+		'MySQL'      => array(
+			'label' => 'MySQL',
+			'tone'  => 'mysql',
+		),
+		'PostgreSQL' => array(
+			'label' => 'PG',
+			'tone'  => 'postgresql',
+		),
+		'Redis'      => array(
+			'label' => 'Redis',
+			'tone'  => 'redis',
+		),
+		'MongoDB'    => array(
+			'label' => 'Mongo',
+			'tone'  => 'mongodb',
+		),
+		'SQLite'     => array(
+			'label' => 'SQLite',
+			'tone'  => 'mysql',
+		),
 		// 运维/容器.
-		'Docker'    => array( 'label' => 'Docker', 'tone' => 'docker' ),
-		'Kubernetes' => array( 'label' => 'K8s', 'tone' => 'kubernetes' ),
-		'Nginx'     => array( 'label' => 'Nginx', 'tone' => 'nginx' ),
-		'Linux'     => array( 'label' => 'Linux', 'tone' => 'linux' ),
-		'CentOS'    => array( 'label' => 'Linux', 'tone' => 'linux' ),
-		'Ubuntu'    => array( 'label' => 'Ubuntu', 'tone' => 'ubuntu' ),
+		'Docker'     => array(
+			'label' => 'Docker',
+			'tone'  => 'docker',
+		),
+		'Kubernetes' => array(
+			'label' => 'K8s',
+			'tone'  => 'kubernetes',
+		),
+		'Nginx'      => array(
+			'label' => 'Nginx',
+			'tone'  => 'nginx',
+		),
+		'Linux'      => array(
+			'label' => 'Linux',
+			'tone'  => 'linux',
+		),
+		'CentOS'     => array(
+			'label' => 'Linux',
+			'tone'  => 'linux',
+		),
+		'Ubuntu'     => array(
+			'label' => 'Ubuntu',
+			'tone'  => 'ubuntu',
+		),
 		// 云服务.
-		'AWS'       => array( 'label' => 'AWS', 'tone' => 'aws' ),
-		'Azure'     => array( 'label' => 'Azure', 'tone' => 'azure' ),
-		'GCP'       => array( 'label' => 'GCP', 'tone' => 'gcp' ),
+		'AWS'        => array(
+			'label' => 'AWS',
+			'tone'  => 'aws',
+		),
+		'Azure'      => array(
+			'label' => 'Azure',
+			'tone'  => 'azure',
+		),
+		'GCP'        => array(
+			'label' => 'GCP',
+			'tone'  => 'gcp',
+		),
 		// 其他.
-		'Git'       => array( 'label' => 'Git', 'tone' => 'git' ),
-		'API'       => array( 'label' => 'API', 'tone' => 'api' ),
-		'GraphQL'   => array( 'label' => 'GraphQL', 'tone' => 'graphql' ),
-		'SQL'       => array( 'label' => 'SQL', 'tone' => 'mysql' ),
-		'Shell'     => array( 'label' => 'Shell', 'tone' => 'shell' ),
-		'Bash'      => array( 'label' => 'Bash', 'tone' => 'shell' ),
-		'微信'      => array( 'label' => '微信', 'tone' => 'wechat' ),
-		'阿里'      => array( 'label' => '阿里', 'tone' => 'alibaba' ),
+		'Git'        => array(
+			'label' => 'Git',
+			'tone'  => 'git',
+		),
+		'API'        => array(
+			'label' => 'API',
+			'tone'  => 'api',
+		),
+		'GraphQL'    => array(
+			'label' => 'GraphQL',
+			'tone'  => 'graphql',
+		),
+		'SQL'        => array(
+			'label' => 'SQL',
+			'tone'  => 'mysql',
+		),
+		'Shell'      => array(
+			'label' => 'Shell',
+			'tone'  => 'shell',
+		),
+		'Bash'       => array(
+			'label' => 'Bash',
+			'tone'  => 'shell',
+		),
+		'微信'         => array(
+			'label' => '微信',
+			'tone'  => 'wechat',
+		),
+		'阿里'         => array(
+			'label' => '阿里',
+			'tone'  => 'alibaba',
+		),
 	);
 }
 
