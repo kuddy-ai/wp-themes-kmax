@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.53](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.52...0.3.53) (2026-05-11)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump codecov/codecov-action from 5 to 6 ([#203](https://github.com/kuddy-ai/wp-themes-kmax/issues/203)) ([67eb68e](https://github.com/kuddy-ai/wp-themes-kmax/commit/67eb68e054bab85aa330d68b42c9262e050944fc))
+
 ## [0.3.52](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.51...0.3.52) (2026-05-11)
 
 
