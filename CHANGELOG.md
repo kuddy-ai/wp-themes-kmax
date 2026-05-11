@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.52](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.51...0.3.52) (2026-05-11)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump actions/checkout from 4 to 6 ([#199](https://github.com/kuddy-ai/wp-themes-kmax/issues/199)) ([6b19d84](https://github.com/kuddy-ai/wp-themes-kmax/commit/6b19d8489bffdd3ea48c788b75b1315cd9c41c2e))
+
 ## [0.3.51](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.50...0.3.51) (2026-05-10)
 
 
