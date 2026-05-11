@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.59](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.58...0.3.59) (2026-05-11)
+
+
+### Bug Fixes
+
+* **test:** 修复 post_category_tone 测试缺失的 get_the_title 模拟 ([#220](https://github.com/kuddy-ai/wp-themes-kmax/issues/220)) ([f5b6364](https://github.com/kuddy-ai/wp-themes-kmax/commit/f5b63641f4afaa6be16a54ca4cf7383815ec5f62))
+
 ## [0.3.58](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.57...0.3.58) (2026-05-11)
 
 
