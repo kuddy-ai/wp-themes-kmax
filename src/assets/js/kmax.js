@@ -222,8 +222,101 @@
 	}
 
 	/**
+	 * 在指定字号下将文本拆成最多 maxLines 行.
+	 * 优先在自然断点（空格、连字符、CJK 边界）处换行，
+	 * 找不到合适断点时按视觉宽度硬切。
+	 * 超出 maxLines 时最后一行追加省略号。
+	 *
+	 * @param {string} text     原始文本.
+	 * @param {number} maxW     单行最大宽度(px).
+	 * @param {number} maxLines 最大行数.
+	 * @param {CanvasRenderingContext2D} ctx canvas 上下文.
+	 * @return {string[]} 拆行后的文本数组.
+	 */
+	function wrapText( text, maxW, maxLines, ctx ) {
+		if ( ctx.measureText( text ).width <= maxW ) {
+			return [ text ];
+		}
+
+		// 收集候选断点位置（空格、连字符、CJK 字符边界）.
+		var breakPoints = [];
+		for ( var i = 1; i < text.length; i++ ) {
+			var ch = text[ i ];
+			var prev = text[ i - 1 ];
+			// 空格后断行.
+			if ( prev === ' ' ) {
+				breakPoints.push( i );
+			}
+			// 连字符后断行.
+			else if ( prev === '-' || prev === '–' || prev === '—' ) {
+				breakPoints.push( i );
+			}
+			// CJK 字符前后均可断行（当前字符是 CJK 或前一个字符是 CJK）.
+			else if ( /[一-鿿㐀-䶿豈-﫿]/.test( ch ) ||
+			          /[一-鿿㐀-䶿豈-﫿]/.test( prev ) ) {
+				breakPoints.push( i );
+			}
+		}
+
+		var lines = [];
+		var start = 0;
+
+		for ( var lineIdx = 0; lineIdx < maxLines; lineIdx++ ) {
+			var remaining = text.substring( start );
+			if ( ctx.measureText( remaining ).width <= maxW ) {
+				lines.push( remaining );
+				return lines;
+			}
+
+			// 还有剩余行可用时，找最远的能放下的断点.
+			if ( lineIdx < maxLines - 1 ) {
+				var best = -1;
+				for ( var b = 0; b < breakPoints.length; b++ ) {
+					if ( breakPoints[ b ] <= start ) {
+						continue;
+					}
+					var candidate = text.substring( start, breakPoints[ b ] );
+					if ( ctx.measureText( candidate ).width <= maxW ) {
+						best = breakPoints[ b ];
+					} else {
+						break;
+					}
+				}
+
+				if ( best > start ) {
+					lines.push( text.substring( start, best ).replace( /\s+$/, '' ) );
+					start = best;
+					continue;
+				}
+
+				// 没有合适断点，按视觉宽度硬切.
+				var chunk = '';
+				for ( var c = start; c < text.length; c++ ) {
+					var test = chunk + text[ c ];
+					if ( ctx.measureText( test ).width > maxW && chunk !== '' ) {
+						break;
+					}
+					chunk = test;
+				}
+				lines.push( chunk );
+				start += chunk.length;
+			} else {
+				// 最后一行：截断并加省略号.
+				var last = remaining;
+				while ( ctx.measureText( last + '…' ).width > maxW && last.length > 1 ) {
+					last = last.slice( 0, -1 );
+				}
+				lines.push( last + '…' );
+				return lines;
+			}
+		}
+
+		return lines;
+	}
+
+	/**
 	 * 根据文本长度自适应封面图 fallback 字号.
-	 * 使用 canvas 测量文本宽度，确保文字不溢出容器。
+	 * 优先单行显示，放不下再缩字号，最后才换行。
 	 */
 	function fitThumbFallback( el ) {
 		var text = ( el.textContent || '' ).trim();
@@ -245,45 +338,44 @@
 
 		var minSize = 16;
 		var maxSize = 54;
-		var size = maxSize;
 		var canvas = document.createElement( 'canvas' );
 		var ctx = canvas.getContext( '2d' );
 
-		// 逐级缩小字号直到文本能放进可用区域(最多2行).
-		for ( ; size >= minSize; size -= 2 ) {
+		// 阶段1：尝试单行显示，从最大字号逐步缩小.
+		for ( var size = maxSize; size >= minSize; size -= 2 ) {
 			ctx.font = '950 ' + size + 'px system-ui, sans-serif';
-
-			// 粗略按字符断行，计算所需行数和最大行宽.
-			var lines = [];
-			var line = '';
-			var chars = text.split( '' );
-			for ( var i = 0; i < chars.length; i++ ) {
-				var test = line + chars[ i ];
-				if ( ctx.measureText( test ).width > maxW && line !== '' ) {
-					lines.push( line );
-					line = chars[ i ];
-				} else {
-					line = test;
-				}
+			if ( ctx.measureText( text ).width <= maxW ) {
+				el.style.fontSize = size + 'px';
+				el.style.webkitLineClamp = 'unset';
+				return;
 			}
-			if ( line ) {
-				lines.push( line );
-			}
+		}
 
+		// 阶段2：最小字号单行仍放不下，进入2行模式.
+		for ( var size2 = maxSize; size2 >= minSize; size2 -= 2 ) {
+			ctx.font = '950 ' + size2 + 'px system-ui, sans-serif';
+			var lineH = size2 * 1.2;
+			if ( lineH * 2 > maxH ) {
+				continue;
+			}
+			var lines = wrapText( text, maxW, 2, ctx );
 			var maxLineW = 0;
-			for ( var j = 0; j < lines.length; j++ ) {
-				var w = ctx.measureText( lines[ j ] ).width;
+			for ( var k = 0; k < lines.length; k++ ) {
+				var w = ctx.measureText( lines[ k ] ).width;
 				if ( w > maxLineW ) {
 					maxLineW = w;
 				}
 			}
-
 			if ( lines.length <= 2 && maxLineW <= maxW ) {
-				break;
+				el.style.fontSize = size2 + 'px';
+				el.style.webkitLineClamp = '2';
+				return;
 			}
 		}
 
-		el.style.fontSize = size + 'px';
+		// 阶段3：兜底，使用最小字号.
+		el.style.fontSize = minSize + 'px';
+		el.style.webkitLineClamp = '2';
 	}
 
 	function init() {
