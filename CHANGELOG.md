@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.68](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.67...0.3.68) (2026-05-17)
+
+
+### Bug Fixes
+
+* **ci:** 移除未使用的 execSync 导入 ([#257](https://github.com/kuddy-ai/wp-themes-kmax/issues/257)) ([1fa2a8c](https://github.com/kuddy-ai/wp-themes-kmax/commit/1fa2a8cffec4847a55a0f0fb9f9d11145e8845f4))
+
+
+### Documentation
+
+* 更新 PR 标题规范，避免 CHANGELOG 重复记录 ([#255](https://github.com/kuddy-ai/wp-themes-kmax/issues/255)) ([cd95649](https://github.com/kuddy-ai/wp-themes-kmax/commit/cd95649aa974d645d55c2522d56927c477f429d4))
+
 ## [0.3.67](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.66...0.3.67) (2026-05-17)
 
 
