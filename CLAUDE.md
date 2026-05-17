@@ -195,7 +195,7 @@ src/
 
 6. **合并 PR**
    ```
-   gh pr merge --squash --delete-branch
+   gh pr merge --rebase --delete-branch
    ```
 
 7. **同步 Main**
@@ -212,6 +212,7 @@ src/
 ## 开发注意事项
 
 - **⚠️ 绝对禁止直接推送或改写 `main` 分支** — 任何改动必须通过 PR 合并
+- **⚠️ 绝对禁止使用 `--no-verify`** — 遇到 hook 报错必须修复问题本身，不得跳过。遇到任何 error 都应停下来询问用户，不得自行绕过
 - 提交前确认 `.gitignore` 已排除构建产物（`dist/`、`node_modules/`）
 - `CHANGELOG.md` 保留在仓库根目录
 - `playwright` 作为 devDependency 存在，用于前端测试
