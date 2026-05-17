@@ -46,7 +46,6 @@ feat 分支 → PR → main（直接发布）
 - 类型和作用域用英文，摘要用中文
 - **一次 commit 只能关联一个 issue**，禁止 `(#12, #34)` 这样的多 issue 格式
 - **没有 issue 就不能 commit** — 每个不同方向的改动必须先创建对应 issue，再单独 commit
-- 禁止添加 `Co-Authored-By` 行
 - 示例：`fix(demo): 修复 URL 转换问题 (#42)`、`feat(customizer): 添加社交链接控件 (#56)`
 
 **⚠️ PR 标题规范：**
