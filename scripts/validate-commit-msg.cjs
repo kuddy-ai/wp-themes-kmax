@@ -4,7 +4,7 @@ const { execFileSync } = require("node:child_process");
 const { readFileSync } = require("node:fs");
 
 const COMMIT_RE =
-  /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]+\))?!?: .+\(#[1-9][0-9]*(,\s*#[1-9][0-9]*)*\)$/u;
+  /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]+\))?!?: .+\(#[1-9][0-9]*\)$/u;
 
 const AUTO_RELEASE_RE = /^chore(\([^)]+\))?: release \d+\.\d+\.\d+/u;
 
@@ -53,12 +53,14 @@ function validateSubject(subject, label) {
     `${label}: invalid commit subject`,
     `  ${subject}`,
     "",
-    "Commit subjects must be Conventional Commits and end with an issue reference:",
+    "Commit subjects must be Conventional Commits and end with exactly one issue reference:",
     "  <type>(<scope>): <中文描述> (#<issue-number>)",
     "",
     "Examples:",
     "  feat(协议): 实现 TCP 长连接与登录握手 (#12)",
     "  fix(前端): 修复登录加载状态 (#34)",
+    "",
+    "Each commit must reference exactly one issue. Do not use multiple issue numbers like (#12, #34).",
   ];
 }
 

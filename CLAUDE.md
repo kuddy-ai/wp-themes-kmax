@@ -40,12 +40,14 @@ feat 分支 → PR → main（直接发布）
 
 ## 提交规范
 
-- 格式：`type(scope): 中文摘要`
+- 格式：`type(scope): 中文摘要 (#issue编号)`
 - 类型：`feat` `fix` `perf` `docs` `refactor` `test` `chore`
 - scope：功能点或模块名称（如 `demo`、`customizer`、`footer`），**禁止使用 issue 编号**
 - 类型和作用域用英文，摘要用中文
+- **一次 commit 只能关联一个 issue**，禁止 `(#12, #34)` 这样的多 issue 格式
+- **没有 issue 就不能 commit** — 每个不同方向的改动必须先创建对应 issue，再单独 commit
 - 禁止添加 `Co-Authored-By` 行
-- 示例：`fix(demo): 修复 URL 转换问题`、`feat(customizer): 添加社交链接控件`
+- 示例：`fix(demo): 修复 URL 转换问题 (#42)`、`feat(customizer): 添加社交链接控件 (#56)`
 
 **⚠️ PR 标题规范：**
 - PR 标题使用纯描述，**不使用 conventional commits 格式**（不带 `feat/fix` 等前缀）
@@ -213,6 +215,7 @@ src/
 
 - **⚠️ 绝对禁止直接推送或改写 `main` 分支** — 任何改动必须通过 PR 合并
 - **⚠️ 绝对禁止使用 `--no-verify`** — 遇到 hook 报错必须修复问题本身，不得跳过。遇到任何 error 都应停下来询问用户，不得自行绕过
+- **⚠️ 没有 issue 就不能 commit** — 每个不同方向的改动必须先创建对应 issue，一次 commit 只能关联一个 issue
 - 提交前确认 `.gitignore` 已排除构建产物（`dist/`、`node_modules/`）
 - `CHANGELOG.md` 保留在仓库根目录
 - `playwright` 作为 devDependency 存在，用于前端测试
