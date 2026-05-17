@@ -959,7 +959,7 @@ function kmax_get_popular_posts(): WP_Query {
 	$posts_per_page = 5;
 
 	// 有缓存时直接返回.
-	if ( false !== $cached_ids && is_array( $cached_ids ) ) {
+	if ( false !== $cached_ids && is_array( $cached_ids ) && ! empty( $cached_ids ) ) {
 		return new WP_Query(
 			array(
 				'post_type'           => 'post',
@@ -993,6 +993,46 @@ function kmax_get_popular_posts(): WP_Query {
 			'no_found_rows'       => true,
 		)
 	);
+
+	// 无近期阅读量数据时回退到全站阅读量最高的文章.
+	if ( empty( $all_posts ) ) {
+		$all_posts = get_posts(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => $posts_per_page,
+				'ignore_sticky_posts' => true,
+				'meta_key'            => 'views', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_compare'        => 'EXISTS',
+				'orderby'             => 'meta_value_num',
+				'order'               => 'DESC',
+				'suppress_filters'    => true,
+				'no_found_rows'       => true,
+			)
+		);
+	}
+
+	// 全站无阅读量数据时回退到最近 1 个月最新发布的文章.
+	if ( empty( $all_posts ) ) {
+		$all_posts = get_posts(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => $posts_per_page,
+				'date_query'          => array(
+					array(
+						'after'     => gmdate( 'Y-m-d', strtotime( '-1 month' ) ),
+						'inclusive' => true,
+					),
+				),
+				'ignore_sticky_posts' => true,
+				'orderby'             => 'date',
+				'order'               => 'DESC',
+				'suppress_filters'    => true,
+				'no_found_rows'       => true,
+			)
+		);
+	}
 
 	// 缓存文章 ID，有效期 6 小时.
 	$post_ids = array_map( 'intval', wp_list_pluck( $all_posts, 'ID' ) );
