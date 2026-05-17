@@ -198,9 +198,12 @@ function kmax_auto_setup_archive_pages(): void {
 		);
 	}
 
-	$locations            = get_theme_mod( 'nav_menu_locations', array() );
-	$locations['primary'] = $menu_id;
-	set_theme_mod( 'nav_menu_locations', $locations );
+	// 只在 primary 位置没有绑定时才设置，避免覆盖用户已有的自定义菜单.
+	$locations = get_theme_mod( 'nav_menu_locations', array() );
+	if ( empty( $locations['primary'] ) ) {
+		$locations['primary'] = $menu_id;
+		set_theme_mod( 'nav_menu_locations', $locations );
+	}
 }
 add_action( 'after_switch_theme', 'kmax_auto_setup_archive_pages' );
 
