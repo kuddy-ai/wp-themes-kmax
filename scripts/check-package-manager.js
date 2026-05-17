@@ -4,8 +4,6 @@
  * Install guard: 阻止使用 npm/yarn，强制使用 pnpm.
  */
 
-const { execSync } = require("node:child_process");
-
 const allowedManager = "pnpm";
 const userAgent = process.env.npm_config_user_agent || "";
 
