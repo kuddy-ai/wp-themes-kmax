@@ -17,7 +17,9 @@ define('DAY_IN_SECONDS', 86400);
 if ( ! class_exists( 'WP_Query' ) ) {
 	class WP_Query {
 		public $posts = array();
+		public array $query_vars = array();
 		public function __construct( array $args = array() ) {
+			$this->query_vars = $args;
 			if ( isset( $GLOBALS['kmax_test_query_posts'] ) ) {
 				$this->posts = $GLOBALS['kmax_test_query_posts'];
 			}
