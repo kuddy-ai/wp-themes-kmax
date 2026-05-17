@@ -175,6 +175,9 @@ function kmax_build_ai_prompt_markdown( WP_Post $post ): string {
 /**
  * 将 HTML 内容转换为 Markdown.
  *
+ * 使用正则表达式进行简单转换，对嵌套标签（嵌套列表、复杂属性等）
+ * 可能产生不精确的结果。适用于文章正文等常见 HTML 结构。
+ *
  * @param string $html HTML 内容.
  * @return string Markdown 内容.
  */
@@ -219,7 +222,15 @@ function kmax_html_to_markdown( string $html ): string {
 	// 有序列表.
 	$html = preg_replace( '/<ol[^>]*>/si', "\n", $html );
 	$html = preg_replace( '/<\/ol>/si', "\n", $html );
-	$html = preg_replace( '/<li[^>]*>(.*?)<\/li>/si', "1. $1\n", $html );
+	$counter = 0;
+	$html    = preg_replace_callback(
+		'/<li[^>]*>(.*?)<\/li>/si',
+		function ( $matches ) use ( &$counter ) {
+			$counter++;
+			return $counter . '. ' . $matches[1] . "\n";
+		},
+		$html
+	);
 
 	// 无序列表.
 	$html = preg_replace( '/<ul[^>]*>/si', "\n", $html );
@@ -308,7 +319,7 @@ function kmax_build_llms_txt(): string {
 
 	foreach ( $posts as $post ) {
 		$permalink   = get_permalink( $post );
-		$prompt_link = trailingslashit( $permalink ) . 'prompt/';
+		$prompt_link = rtrim( $permalink, '/' ) . '/prompt/';
 		$excerpt     = has_excerpt( $post ) ? get_the_excerpt( $post ) : wp_trim_words( wp_strip_all_tags( $post->post_content ), 40, '...' );
 
 		$lines[] = '- [' . $post->post_title . '](' . $permalink . ')';
@@ -359,7 +370,7 @@ function kmax_ai_prompt_link_in_head(): void {
 	if ( is_singular( 'post' ) ) {
 		$post = get_queried_object();
 		if ( kmax_is_prompt_accessible( $post ) ) {
-			$prompt_url = trailingslashit( get_permalink( $post ) ) . 'prompt/';
+			$prompt_url = rtrim( get_permalink( $post ), '/' ) . '/prompt/';
 			echo '<link rel="alternate" type="text/markdown" title="AI Prompt" href="' . esc_url( $prompt_url ) . '">' . "\n";
 		}
 	}
@@ -373,9 +384,9 @@ function kmax_ai_prompt_http_header(): void {
 	if ( is_singular( 'post' ) ) {
 		$post = get_queried_object();
 		if ( kmax_is_prompt_accessible( $post ) ) {
-			$prompt_url = trailingslashit( get_permalink( $post ) ) . 'prompt/';
+			$prompt_url = rtrim( get_permalink( $post ), '/' ) . '/prompt/';
 			header( 'Link: <' . $prompt_url . '>; rel="alternate"; type="text/markdown"; title="AI Prompt"', false );
 		}
 	}
 }
-add_action( 'template_redirect', 'kmax_ai_prompt_http_header', 1 );
+add_action( 'template_redirect', 'kmax_ai_prompt_http_header', 10 );
