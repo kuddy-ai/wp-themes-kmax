@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.0](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.7...0.5.0) (2026-05-17)
+
+
+### Features
+
+* **sidebar:** 侧边栏代码片段与最近热文互换位置 ([#293](https://github.com/kuddy-ai/wp-themes-kmax/issues/293)) ([e5c2bd8](https://github.com/kuddy-ai/wp-themes-kmax/commit/e5c2bd8bcd60ced5c8cb69da84715d2dc300e1a5))
+* **theme-setup:** 隐藏 Wordfence 防火墙规则更新失败通知 ([#292](https://github.com/kuddy-ai/wp-themes-kmax/issues/292)) ([072a102](https://github.com/kuddy-ai/wp-themes-kmax/commit/072a10217030081983ca647aae8d31bc6ee1a98d))
+
+
+### Bug Fixes
+
+* **helpers:** 最近热文查询逻辑修复：空缓存和时间范围 ([#295](https://github.com/kuddy-ai/wp-themes-kmax/issues/295)) ([01d7021](https://github.com/kuddy-ai/wp-themes-kmax/commit/01d7021a50e3fdc5f986e2388bf62eda122c9856))
+* **style:** 作者头像改用圆角方形避免留白 ([#294](https://github.com/kuddy-ai/wp-themes-kmax/issues/294)) ([a9b7f90](https://github.com/kuddy-ai/wp-themes-kmax/commit/a9b7f90310fdb1e662627e0026b48519d9501fb2))
+
 ## [0.4.7](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.6...0.4.7) (2026-05-17)
 
 
