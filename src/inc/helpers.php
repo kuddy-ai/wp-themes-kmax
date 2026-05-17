@@ -414,8 +414,8 @@ function kmax_ensure_archive_page( string $template ) {
 		return false;
 	}
 
-	$info     = $template_map[ $template ];
-	$page_id  = wp_insert_post(
+	$info    = $template_map[ $template ];
+	$page_id = wp_insert_post(
 		array(
 			'post_title'   => $info['title'],
 			'post_name'    => $info['slug'],
