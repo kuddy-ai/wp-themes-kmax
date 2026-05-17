@@ -250,3 +250,30 @@ function kmax_widgets_init(): void {
 	);
 }
 add_action( 'widgets_init', 'kmax_widgets_init' );
+
+/**
+ * 隐藏 Wordfence 防火墙规则更新失败的后台通知
+ *
+ * @since 0.4.6
+ */
+function kmax_hide_wordfence_waf_notice() {
+	$screen = get_current_screen();
+	if ( ! $screen || 'toplevel_page_wordfence' !== $screen->id ) {
+		return;
+	}
+	echo '<script>
+	document.addEventListener("DOMContentLoaded", function() {
+		function hideWfNotice() {
+			document.querySelectorAll(".wf-notice, [class*=notice]").forEach(function(el) {
+				if (el.textContent.indexOf("最后一次规则更新不成功") !== -1 ||
+					el.textContent.indexOf("last rule update was unsuccessful") !== -1) {
+					el.style.display = "none";
+				}
+			});
+		}
+		hideWfNotice();
+		setTimeout(hideWfNotice, 3000);
+	});
+	</script>';
+}
+add_action( 'admin_footer', 'kmax_hide_wordfence_waf_notice' );
