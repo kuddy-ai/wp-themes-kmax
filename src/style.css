@@ -1869,6 +1869,7 @@ code, kbd, samp { font-family: var(--mono); }
 	height: 64px;
 	border: 1px solid rgba(19, 215, 230, 0.35);
 	border-radius: 50%;
+	object-fit: cover;
 }
 
 .kmax-default-avatar {

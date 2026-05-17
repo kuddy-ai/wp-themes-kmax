@@ -20,14 +20,7 @@ $categories     = kmax_category_counts();
 $post_count     = (int) ( wp_count_posts()->publish ?? 0 );
 $category_count = kmax_safe_term_count( 'category' );
 $tag_count      = kmax_safe_term_count( 'post_tag' );
-$popular        = new WP_Query(
-	array(
-		'posts_per_page'      => 5,
-		'ignore_sticky_posts' => true,
-		'orderby'             => 'date',
-		'order'               => 'DESC',
-	)
-);
+$popular        = kmax_get_popular_posts();
 $has_widgets    = is_active_sidebar( 'sidebar-1' );
 ?>
 <aside class="sidebar">

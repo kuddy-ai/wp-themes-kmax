@@ -60,20 +60,21 @@ add_action( 'after_switch_theme', 'kmax_ai_friendly_flush_rules' );
  * 拦截 template_redirect，处理 /prompt/ 和 /llms.txt 请求.
  */
 function kmax_ai_friendly_template_redirect(): void {
+	global $wp_query;
+
 	// /llms.txt
 	if ( get_query_var( 'kmax_llms_txt' ) ) {
 		kmax_serve_llms_txt();
 		exit;
 	}
 
-	// /prompt/
-	if ( get_query_var( 'prompt' ) && is_singular( 'post' ) ) {
+	// /prompt/ - 检查 query_vars 中是否设置了 prompt（值可能是空字符串）.
+	if ( isset( $wp_query->query_vars['prompt'] ) && is_singular( 'post' ) ) {
 		$post = get_queried_object();
 		if ( kmax_is_prompt_accessible( $post ) ) {
 			kmax_serve_ai_prompt( $post );
 			exit;
 		} else {
-			global $wp_query;
 			$wp_query->set_404();
 			status_header( 404 );
 		}
