@@ -57,23 +57,27 @@ $has_widgets    = is_active_sidebar( 'sidebar-1' );
 	</section>
 
 	<section class="widget-card widget-pad">
-		<h3 class="widget-title"><?php esc_html_e( '代码片段', 'kmax' ); ?></h3>
-		<div class="code-box">
-			<div class="code-head">
-				<span class="dot red"></span>
-				<span class="dot yellow"></span>
-				<span class="dot green"></span>
-			</div>
-			<?php // phpcs:disable Generic.WhiteSpace.DisallowSpaceIndent -- Python 示例代码使用 4 空格缩进. ?>
-			<pre><code><span class="code-cyan">def</span> <span class="code-yellow">hello_world</span>():
-    <span class="code-purple">message</span> = <span class="code-green">"Hello, <?php echo esc_html( kmax_get_brand_name() ); ?>!"</span>
-    <span class="code-cyan">for</span> <span class="code-purple">char</span> <span class="code-cyan">in</span> <span class="code-purple">message</span>:
-        <span class="code-cyan">print</span>(<span class="code-purple">char</span>, <span class="code-purple">end</span>=<span class="code-green">""</span>)
-
-<span class="code-cyan">if</span> <span class="code-purple">__name__</span> == <span class="code-green">"__main__"</span>:
-    <span class="code-yellow">hello_world</span>()</code></pre>
-			<?php // phpcs:enable Generic.WhiteSpace.DisallowSpaceIndent ?>
-		</div>
+		<h3 class="widget-title"><?php esc_html_e( '最近热文', 'kmax' ); ?></h3>
+		<ol class="rank-list">
+			<?php
+			$i = 1;
+			while ( $popular->have_posts() ) :
+				$popular->the_post();
+				?>
+				<li>
+					<a class="rank-link" href="<?php the_permalink(); ?>">
+						<span class="rank-num"><?php echo esc_html( $i++ ); ?></span>
+						<span class="rank-copy">
+							<span class="rank-title"><?php the_title(); ?></span>
+							<span class="rank-meta"><?php echo esc_html( kmax_reading_count() ); ?><?php esc_html_e( '阅读', 'kmax' ); ?></span>
+						</span>
+					</a>
+				</li>
+						<?php
+			endwhile;
+			wp_reset_postdata();
+			?>
+		</ol>
 	</section>
 
 	<section class="widget-card widget-pad">
@@ -110,27 +114,23 @@ $has_widgets    = is_active_sidebar( 'sidebar-1' );
 	</section>
 
 	<section class="widget-card widget-pad">
-		<h3 class="widget-title"><?php esc_html_e( '最近热文', 'kmax' ); ?></h3>
-		<ol class="rank-list">
-			<?php
-			$i = 1;
-			while ( $popular->have_posts() ) :
-				$popular->the_post();
-				?>
-				<li>
-					<a class="rank-link" href="<?php the_permalink(); ?>">
-						<span class="rank-num"><?php echo esc_html( $i++ ); ?></span>
-						<span class="rank-copy">
-							<span class="rank-title"><?php the_title(); ?></span>
-							<span class="rank-meta"><?php echo esc_html( kmax_reading_count() ); ?><?php esc_html_e( '阅读', 'kmax' ); ?></span>
-						</span>
-					</a>
-				</li>
-						<?php
-			endwhile;
-			wp_reset_postdata();
-			?>
-		</ol>
+		<h3 class="widget-title"><?php esc_html_e( '代码片段', 'kmax' ); ?></h3>
+		<div class="code-box">
+			<div class="code-head">
+				<span class="dot red"></span>
+				<span class="dot yellow"></span>
+				<span class="dot green"></span>
+			</div>
+			<?php // phpcs:disable Generic.WhiteSpace.DisallowSpaceIndent -- Python 示例代码使用 4 空格缩进. ?>
+			<pre><code><span class="code-cyan">def</span> <span class="code-yellow">hello_world</span>():
+    <span class="code-purple">message</span> = <span class="code-green">"Hello, <?php echo esc_html( kmax_get_brand_name() ); ?>!"</span>
+    <span class="code-cyan">for</span> <span class="code-purple">char</span> <span class="code-cyan">in</span> <span class="code-purple">message</span>:
+        <span class="code-cyan">print</span>(<span class="code-purple">char</span>, <span class="code-purple">end</span>=<span class="code-green">""</span>)
+
+<span class="code-cyan">if</span> <span class="code-purple">__name__</span> == <span class="code-green">"__main__"</span>:
+    <span class="code-yellow">hello_world</span>()</code></pre>
+			<?php // phpcs:enable Generic.WhiteSpace.DisallowSpaceIndent ?>
+		</div>
 	</section>
 
 	<?php
