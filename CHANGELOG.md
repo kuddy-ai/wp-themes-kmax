@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.1...0.5.2) (2026-05-17)
+
+
+### Documentation
+
+* **ci:** PR 与 Commit 关系规范，同一分支只建一个 PR ([#304](https://github.com/kuddy-ai/wp-themes-kmax/issues/304)) ([cc8502a](https://github.com/kuddy-ai/wp-themes-kmax/commit/cc8502a14facb4e5527afa61789603dbbef20ecb))
+
 ## [0.5.1](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.0...0.5.1) (2026-05-17)
 
 
