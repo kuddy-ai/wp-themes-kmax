@@ -97,7 +97,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			);
 		}
 		?>
-		 | <a href="https://github.com/kuddy-ai/wp-themes-kmax" target="_blank" rel="noopener">KMAX</a> v<?php echo esc_html( kmax_get_theme_version() ); ?>
+		| <a href="https://github.com/kuddy-ai/wp-themes-kmax" target="_blank" rel="noopener">KMAX</a> v<?php echo esc_html( kmax_get_theme_version() ); ?>
 	</div>
 </footer>
 <?php wp_footer(); ?>

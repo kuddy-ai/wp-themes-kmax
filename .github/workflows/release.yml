@@ -44,7 +44,7 @@ jobs:
             exit 0
           fi
 
-          gh pr merge "$pr_number" --squash --auto --delete-branch
+          gh pr merge "$pr_number" --rebase --auto --delete-branch
 
       # 3 打包 src/ 为 zip
       - name: Prepare theme zip
