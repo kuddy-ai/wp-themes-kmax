@@ -1,0 +1,10 @@
+# CI/CD 和供应链安全相关文件修改需要人工 review
+.github/workflows/    @kuddy
+.github/dependabot.yml @kuddy
+.github/release-please.json @kuddy
+package.json          @kuddy
+pnpm-lock.yaml        @kuddy
+composer.json         @kuddy
+composer.lock         @kuddy
+.npmrc                @kuddy
+SECURITY.md           @kuddy
