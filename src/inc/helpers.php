@@ -954,24 +954,7 @@ function kmax_get_theme_version(): string {
  * @return WP_Query 文章查询对象.
  */
 function kmax_get_popular_posts(): WP_Query {
-	$cache_key      = 'kmax_popular_posts';
-	$cached_ids     = get_transient( $cache_key );
 	$posts_per_page = 5;
-
-	// 有缓存时直接返回.
-	if ( false !== $cached_ids && is_array( $cached_ids ) && ! empty( $cached_ids ) ) {
-		return new WP_Query(
-			array(
-				'post_type'           => 'post',
-				'post_status'         => 'publish',
-				'posts_per_page'      => $posts_per_page,
-				'post__in'            => $cached_ids,
-				'orderby'             => 'post__in',
-				'ignore_sticky_posts' => true,
-				'no_found_rows'       => true,
-			)
-		);
-	}
 
 	// 查询最近 1 个月内创建的文章，按阅读量排序.
 	$all_posts = get_posts(
@@ -1034,9 +1017,7 @@ function kmax_get_popular_posts(): WP_Query {
 		);
 	}
 
-	// 缓存文章 ID，有效期 6 小时.
 	$post_ids = array_map( 'intval', wp_list_pluck( $all_posts, 'ID' ) );
-	set_transient( $cache_key, $post_ids, 6 * HOUR_IN_SECONDS );
 
 	return new WP_Query(
 		array(
@@ -1049,15 +1030,6 @@ function kmax_get_popular_posts(): WP_Query {
 			'no_found_rows'       => true,
 		)
 	);
-}
-
-/**
- * 清除最近热文缓存.
- *
- * @since 0.3.66
- */
-function kmax_clear_popular_posts_cache(): void {
-	delete_transient( 'kmax_popular_posts' );
 }
 
 /**
@@ -1082,8 +1054,6 @@ function kmax_clear_page_link_cache( int $post_id ): void {
 if ( ! defined( 'KMAX_TESTING' ) || ! KMAX_TESTING ) {
 	add_action( 'save_post_page', 'kmax_clear_page_link_cache' );
 	add_action( 'save_post', 'kmax_clear_site_views_cache' );
-	add_action( 'save_post', 'kmax_clear_popular_posts_cache' );
-	add_action( 'deleted_post', 'kmax_clear_popular_posts_cache' );
 	add_action( 'deleted_post', 'kmax_clear_site_views_cache' );
 }
 
