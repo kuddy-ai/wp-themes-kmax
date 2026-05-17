@@ -956,80 +956,65 @@ function kmax_get_theme_version(): string {
 function kmax_get_popular_posts(): WP_Query {
 	$posts_per_page = 5;
 
-	// 查询最近 1 个月内创建的文章，按阅读量排序.
-	$all_posts = get_posts(
+	// 查询最近 3 个月内创建的文章，按阅读量排序.
+	$query = new WP_Query(
 		array(
 			'post_type'           => 'post',
 			'post_status'         => 'publish',
 			'posts_per_page'      => $posts_per_page,
 			'date_query'          => array(
 				array(
-					'after'     => gmdate( 'Y-m-d', strtotime( '-1 month' ) ),
+					'after'     => gmdate( 'Y-m-d', strtotime( '-3 months' ) ),
 					'inclusive' => true,
 				),
 			),
-			'ignore_sticky_posts' => true,
-			'meta_key'            => 'views', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Sorting by views; cached for 6 hours.
+			'meta_key'            => 'views', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			'orderby'             => 'meta_value_num',
 			'order'               => 'DESC',
-			'suppress_filters'    => true,
+			'ignore_sticky_posts' => true,
 			'no_found_rows'       => true,
 		)
 	);
 
 	// 无近期阅读量数据时回退到全站阅读量最高的文章.
-	if ( empty( $all_posts ) ) {
-		$all_posts = get_posts(
+	if ( 0 === $query->found_posts ) {
+		$query = new WP_Query(
 			array(
 				'post_type'           => 'post',
 				'post_status'         => 'publish',
 				'posts_per_page'      => $posts_per_page,
-				'ignore_sticky_posts' => true,
 				'meta_key'            => 'views', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_compare'        => 'EXISTS',
 				'orderby'             => 'meta_value_num',
 				'order'               => 'DESC',
-				'suppress_filters'    => true,
+				'ignore_sticky_posts' => true,
 				'no_found_rows'       => true,
 			)
 		);
 	}
 
-	// 全站无阅读量数据时回退到最近 1 个月最新发布的文章.
-	if ( empty( $all_posts ) ) {
-		$all_posts = get_posts(
+	// 全站无阅读量数据时回退到最近 3 个月最新发布的文章.
+	if ( 0 === $query->found_posts ) {
+		$query = new WP_Query(
 			array(
 				'post_type'           => 'post',
 				'post_status'         => 'publish',
 				'posts_per_page'      => $posts_per_page,
 				'date_query'          => array(
 					array(
-						'after'     => gmdate( 'Y-m-d', strtotime( '-1 month' ) ),
+						'after'     => gmdate( 'Y-m-d', strtotime( '-3 months' ) ),
 						'inclusive' => true,
 					),
 				),
-				'ignore_sticky_posts' => true,
 				'orderby'             => 'date',
 				'order'               => 'DESC',
-				'suppress_filters'    => true,
+				'ignore_sticky_posts' => true,
 				'no_found_rows'       => true,
 			)
 		);
 	}
 
-	$post_ids = array_map( 'intval', wp_list_pluck( $all_posts, 'ID' ) );
-
-	return new WP_Query(
-		array(
-			'post_type'           => 'post',
-			'post_status'         => 'publish',
-			'posts_per_page'      => $posts_per_page,
-			'post__in'            => $post_ids,
-			'orderby'             => 'post__in',
-			'ignore_sticky_posts' => true,
-			'no_found_rows'       => true,
-		)
-	);
+	return $query;
 }
 
 /**
