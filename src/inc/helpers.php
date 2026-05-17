@@ -466,7 +466,12 @@ function kmax_page_link_by_template( string $template, string $fallback = '' ): 
 		$link = get_permalink( $query->posts[0] );
 	} else {
 		$created = kmax_ensure_archive_page( $template );
-		$link    = $created ? get_permalink( $created ) : ( '' !== $fallback ? $fallback : home_url( '/' ) );
+		if ( $created ) {
+			$link = get_permalink( $created );
+			wp_cache_delete( $cache_key, 'kmax' );
+		} else {
+			$link = '' !== $fallback ? $fallback : home_url( '/' );
+		}
 	}
 
 	wp_cache_set( $cache_key, $link, 'kmax', 12 * HOUR_IN_SECONDS );
