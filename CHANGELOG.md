@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.5](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.4...0.5.5) (2026-05-17)
+
+
+### Bug Fixes
+
+* **helpers:** 修复最近热文阅读量排序 ([#313](https://github.com/kuddy-ai/wp-themes-kmax/issues/313)) ([efe8681](https://github.com/kuddy-ai/wp-themes-kmax/commit/efe86811763ca1fb7e0e212971b10c8dce54646c))
+
 ## [0.5.4](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.3...0.5.4) (2026-05-17)
 
 
