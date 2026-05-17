@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.68...0.4.0) (2026-05-17)
+
+
+### Features
+
+* **share:** 添加文章分享按钮 ([e231e48](https://github.com/kuddy-ai/wp-themes-kmax/commit/e231e4805ccb779b9b3cb87a56ef506aeeb27a71))
+
 ## [0.3.68](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.67...0.3.68) (2026-05-17)
 
 
