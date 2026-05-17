@@ -397,15 +397,15 @@ function kmax_category_counts(): array {
 function kmax_ensure_archive_page( string $template ) {
 	$template_map = array(
 		'template-articles.php'   => array(
-			'title' => __( '全部文章', 'kmax' ),
+			'title' => '全部文章',
 			'slug'  => 'articles',
 		),
 		'template-categories.php' => array(
-			'title' => __( '全部分类', 'kmax' ),
+			'title' => '全部分类',
 			'slug'  => 'categories',
 		),
 		'template-tags.php'       => array(
-			'title' => __( '全部标签', 'kmax' ),
+			'title' => '全部标签',
 			'slug'  => 'tags',
 		),
 	);
