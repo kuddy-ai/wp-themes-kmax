@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.5](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.4...0.4.5) (2026-05-17)
+
+
+### Documentation
+
+* **ci:** 提交规范限制一次 commit 只能关联一个 issue ([#283](https://github.com/kuddy-ai/wp-themes-kmax/issues/283)) ([0544b17](https://github.com/kuddy-ai/wp-themes-kmax/commit/0544b179014d31b0b334a5804a1b30c27a231d9e))
+
 ## [0.4.4](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.3...0.4.4) (2026-05-17)
 
 
