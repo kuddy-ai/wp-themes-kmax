@@ -364,4 +364,36 @@ class HelpersTest extends TestCase
 
         $this->assertSame('9.9k', kmax_get_visit_count());
     }
+
+    // kmax_get_theme_version
+
+    public function test_get_theme_version_returns_version_string(): void
+    {
+        $theme = $this->createMock(\WP_Theme::class);
+        $theme->method('get')->with('Version')->willReturn('0.3.66');
+        Functions\when('wp_get_theme')->justReturn($theme);
+        $this->assertSame('0.3.66', kmax_get_theme_version());
+    }
+
+    // kmax_get_popular_posts
+
+    public function test_get_popular_posts_returns_cached_query(): void
+    {
+        Functions\when('get_transient')->justReturn(array(1, 2, 3));
+        $result = kmax_get_popular_posts();
+        $this->assertInstanceOf(\WP_Query::class, $result);
+    }
+
+    public function test_clear_popular_posts_cache_deletes_transient(): void
+    {
+        $deleted = false;
+        Functions\when('delete_transient')->alias(function ($key) use (&$deleted) {
+            if ('kmax_popular_posts' === $key) {
+                $deleted = true;
+            }
+            return true;
+        });
+        kmax_clear_popular_posts_cache();
+        $this->assertTrue($deleted);
+    }
 }

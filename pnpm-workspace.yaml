@@ -1,3 +1,5 @@
+allowBuilds:
+  esbuild: true
 # 依赖发布时间限制：7 天内发布的新包不允许安装
 # 降低刚发布的恶意包被立即安装的风险
 minimumReleaseAge: 10080

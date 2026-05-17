@@ -66,6 +66,18 @@ if ( ! class_exists( 'WP_Post' ) ) {
 		public int $ID = 0;
 		public string $post_content = '';
 		public string $post_status = 'publish';
+		public string $post_password = '';
+		public string $post_modified = '';
+		public string $post_title = '';
+		public string $post_type = 'post';
+		public string $post_excerpt = '';
+	}
+}
+if ( ! class_exists( 'WP_Theme' ) ) {
+	class WP_Theme {
+		public function get( $header ) {
+			return '';
+		}
 	}
 }
 
@@ -78,6 +90,8 @@ if ( ! function_exists( 'sanitize_key' ) ) {
 }
 
 // Stub WordPress hook functions - required at global scope for source file loading.
+// Only stub functions that are called during file loading (add_action, add_filter, etc.).
+// Functions called at runtime (get_permalink, get_post_meta, etc.) are mocked by Brain\Monkey.
 if ( ! function_exists( 'add_filter' ) ) {
 	function add_filter( $hook, $callback, $priority = 10, $accepted_args = 1 ) {}
 }
@@ -86,6 +100,12 @@ if ( ! function_exists( 'add_action' ) ) {
 }
 if ( ! function_exists( 'add_image_size' ) ) {
 	function add_image_size( $name, $width = 0, $height = 0, $crop = false ) {}
+}
+if ( ! function_exists( 'add_rewrite_endpoint' ) ) {
+	function add_rewrite_endpoint( $name, $places ) {}
+}
+if ( ! function_exists( 'add_rewrite_rule' ) ) {
+	function add_rewrite_rule( $regex, $redirect, $after = 'bottom' ) {}
 }
 
 // Load source files so test functions are available.
@@ -103,3 +123,4 @@ require_once __DIR__ . '/../src/inc/user-system/auth.php';
 require_once __DIR__ . '/../src/inc/user-system/handlers.php';
 require_once __DIR__ . '/../src/inc/user-system/shortcodes.php';
 require_once __DIR__ . '/../src/inc/user-system/bootstrap.php';
+require_once __DIR__ . '/../src/inc/ai-friendly.php';
