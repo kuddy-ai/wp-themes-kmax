@@ -64,7 +64,7 @@ $has_widgets    = is_active_sidebar( 'sidebar-1' );
 				<span class="dot yellow"></span>
 				<span class="dot green"></span>
 			</div>
-			<?php // phpcs:disable WordPress.WhiteSpace.DisallowInlineTabs -- Python 示例代码使用 4 空格缩进. ?>
+			<?php // phpcs:disable Generic.WhiteSpace.DisallowSpaceIndent -- Python 示例代码使用 4 空格缩进. ?>
 			<pre><code><span class="code-cyan">def</span> <span class="code-yellow">hello_world</span>():
     <span class="code-purple">message</span> = <span class="code-green">"Hello, <?php echo esc_html( kmax_get_brand_name() ); ?>!"</span>
     <span class="code-cyan">for</span> <span class="code-purple">char</span> <span class="code-cyan">in</span> <span class="code-purple">message</span>:
@@ -72,7 +72,7 @@ $has_widgets    = is_active_sidebar( 'sidebar-1' );
 
 <span class="code-cyan">if</span> <span class="code-purple">__name__</span> == <span class="code-green">"__main__"</span>:
     <span class="code-yellow">hello_world</span>()</code></pre>
-			<?php // phpcs:enable WordPress.WhiteSpace.DisallowInlineTabs ?>
+			<?php // phpcs:enable Generic.WhiteSpace.DisallowSpaceIndent ?>
 		</div>
 	</section>
 
