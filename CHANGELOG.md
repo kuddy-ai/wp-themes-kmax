@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.4](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.3...0.4.4) (2026-05-17)
+
+
+### Bug Fixes
+
+* **helpers:** 最近热文改用精确日期过滤近1个月文章 ([#280](https://github.com/kuddy-ai/wp-themes-kmax/issues/280)) ([bbf2144](https://github.com/kuddy-ai/wp-themes-kmax/commit/bbf21446c9d95b8a3030f1e9d43ba816f371cd29))
+
 ## [0.4.3](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.2...0.4.3) (2026-05-17)
 
 
