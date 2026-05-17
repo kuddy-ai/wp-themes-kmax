@@ -38,6 +38,10 @@
 如发现恶意依赖安装：
 
 1. 立即撤销所有 CI/CD secrets
-2. 检查最近的 commit 和 release
-3. 通知相关维护者
-4. 更新受影响的依赖
+2. 轮换受影响的 token：
+   - npm token: https://www.npmjs.com/settings/tokens
+   - PyPI token: https://pypi.org/manage/account/token/
+   - GitHub PAT: https://github.com/settings/tokens
+3. 检查最近的 commit 和 release
+4. 通知相关维护者
+5. 更新受影响的依赖
