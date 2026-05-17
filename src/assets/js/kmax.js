@@ -357,3 +357,97 @@
 		return false;
 	};
 })();
+
+/* ── Share buttons ── */
+(function () {
+	function closeWechatPopup() {
+		var overlay = document.querySelector( '.share-overlay' );
+		var tooltip = document.querySelector( '.share-tooltip' );
+		if (overlay) { overlay.remove(); }
+		if (tooltip) { tooltip.remove(); }
+	}
+
+	function showWechatPopup(url) {
+		closeWechatPopup();
+
+		var overlay = document.createElement( 'div' );
+		overlay.className = 'share-overlay';
+
+		var tooltip = document.createElement( 'div' );
+		tooltip.className = 'share-tooltip';
+
+		var canvas = document.createElement( 'canvas' );
+		var title  = document.createElement( 'p' );
+		title.textContent = '打开微信，扫描二维码分享';
+
+		var hint = document.createElement( 'p' );
+		hint.textContent = '点击空白处关闭';
+		hint.style.fontSize = '12px';
+		hint.style.color = 'var(--muted)';
+
+		tooltip.appendChild( canvas );
+		tooltip.appendChild( title );
+		tooltip.appendChild( hint );
+
+		document.body.appendChild( overlay );
+		document.body.appendChild( tooltip );
+
+		overlay.addEventListener( 'click', closeWechatPopup );
+		tooltip.addEventListener( 'click', function (e) { e.stopPropagation(); } );
+
+		if (typeof window.QRCode !== 'undefined') {
+			window.QRCode.toCanvas( canvas, url, { width: 180, margin: 2 }, function (error) {
+				if (error) {
+					title.textContent = '二维码生成失败，请手动复制链接';
+				}
+			} );
+		} else {
+			var img = document.createElement( 'img' );
+			img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent( url );
+			img.width  = 180;
+			img.height = 180;
+			img.alt    = '微信分享二维码';
+			tooltip.insertBefore( img, canvas );
+			canvas.remove();
+		}
+	}
+
+	document.addEventListener(
+		'click',
+		function (e) {
+			var btn = e.target.closest( '.share-btn' );
+			if ( ! btn) {
+				return;
+			}
+
+			var type = btn.getAttribute( 'data-type' );
+			var url  = btn.getAttribute( 'data-url' );
+
+			if ('copy' === type) {
+				e.preventDefault();
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText( url ).then(
+						function () {
+							btn.classList.add( 'copied' );
+							var label = btn.querySelector( 'span:last-child' );
+							if (label) {
+								var orig = label.textContent;
+								label.textContent = '已复制';
+								setTimeout(
+									function () {
+										btn.classList.remove( 'copied' );
+										label.textContent = orig;
+									},
+									2000
+								);
+							}
+						}
+					);
+				}
+			} else if ('wechat' === type) {
+				e.preventDefault();
+				showWechatPopup( url );
+			}
+		}
+	);
+})();

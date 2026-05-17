@@ -837,6 +837,101 @@ function kmax_get_icp_number(): string {
 }
 
 /**
+ * 获取文章分享链接.
+ *
+ * 返回各社交平台的分享 URL 和复制链接操作，供文章详情页渲染分享按钮。
+ *
+ * @param int $post_id 文章 ID，默认为当前文章.
+ *
+ * @since 0.4.0
+ *
+ * @return array 分享平台数组，每项包含 name、icon、url（或 type=copy）.
+ */
+function kmax_get_share_links( int $post_id = 0 ): array {
+	$actual_id = 0 !== $post_id ? $post_id : get_the_ID();
+	$permalink = rawurlencode( get_permalink( $actual_id ) );
+	$title     = rawurlencode( get_the_title( $actual_id ) );
+
+	return array(
+		array(
+			'name' => '微信',
+			'icon' => 'simple-icons:wechat',
+			'type' => 'wechat',
+		),
+		array(
+			'name' => '微博',
+			'icon' => 'simple-icons:sinaweibo',
+			'url'  => sprintf( 'https://service.weibo.com/share/share.php?url=%s&title=%s', $permalink, $title ),
+		),
+		array(
+			'name' => 'Twitter',
+			'icon' => 'simple-icons:x',
+			'url'  => sprintf( 'https://twitter.com/intent/tweet?url=%s&text=%s', $permalink, $title ),
+		),
+		array(
+			'name' => 'Telegram',
+			'icon' => 'simple-icons:telegram',
+			'url'  => sprintf( 'https://t.me/share/url?url=%s&text=%s', $permalink, $title ),
+		),
+		array(
+			'name' => '复制链接',
+			'icon' => 'solar:link-linear',
+			'type' => 'copy',
+		),
+	);
+}
+
+/**
+ * 渲染文章分享按钮.
+ *
+ * @param int $post_id 文章 ID，默认为当前文章.
+ *
+ * @since 0.4.0
+ */
+function kmax_render_share_buttons( int $post_id = 0 ): void {
+	$links = kmax_get_share_links( $post_id );
+	if ( empty( $links ) ) {
+		return;
+	}
+
+	$permalink = get_permalink( 0 !== $post_id ? $post_id : get_the_ID() );
+
+	echo '<div class="share-bar">';
+	echo '<span class="share-label">' . esc_html__( '分享：', 'kmax' ) . '</span>';
+	foreach ( $links as $link ) {
+		$is_copy   = isset( $link['type'] ) && 'copy' === $link['type'];
+		$is_wechat = isset( $link['type'] ) && 'wechat' === $link['type'];
+
+		if ( $is_copy ) {
+			printf(
+				'<button type="button" class="share-btn" data-type="copy" data-url="%s" aria-label="%s"><span class="iconify" data-icon="%s" aria-hidden="true"></span><span>%s</span></button>',
+				esc_url( $permalink ),
+				esc_attr( $link['name'] ),
+				esc_attr( $link['icon'] ),
+				esc_html( $link['name'] )
+			);
+		} elseif ( $is_wechat ) {
+			printf(
+				'<button type="button" class="share-btn" data-type="wechat" data-url="%s" aria-label="%s"><span class="iconify" data-icon="%s" aria-hidden="true"></span><span>%s</span></button>',
+				esc_url( $permalink ),
+				esc_attr( $link['name'] ),
+				esc_attr( $link['icon'] ),
+				esc_html( $link['name'] )
+			);
+		} else {
+			printf(
+				'<a class="share-btn" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s"><span class="iconify" data-icon="%s" aria-hidden="true"></span><span>%s</span></a>',
+				esc_url( $link['url'] ),
+				esc_attr( $link['name'] ),
+				esc_attr( $link['icon'] ),
+				esc_html( $link['name'] )
+			);
+		}
+	}
+	echo '</div>';
+}
+
+/**
  * 获取主题版本号.
  *
  * @since 0.3.66

@@ -1737,6 +1737,87 @@ code, kbd, samp { font-family: var(--mono); }
 	color: var(--cyan);
 }
 
+/* 分享按钮 */
+.share-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid var(--line);
+}
+
+.share-label {
+	font-size: 14px;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.share-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 14px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--panel-solid);
+	color: var(--soft);
+	font-size: 13px;
+	text-decoration: none;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.share-btn:hover {
+	border-color: var(--cyan);
+	color: var(--cyan);
+	background: rgba(19, 215, 230, 0.06);
+}
+
+.share-btn .iconify {
+	font-size: 16px;
+}
+
+.share-btn[data-type="copy"].copied {
+	border-color: var(--green);
+	color: var(--green);
+}
+
+.share-tooltip {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 9999;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	padding: 24px;
+	border-radius: var(--radius);
+	background: var(--panel-solid);
+	box-shadow: var(--shadow);
+	border: 1px solid var(--line);
+}
+
+.share-tooltip canvas {
+	width: 180px;
+	height: 180px;
+}
+
+.share-tooltip p {
+	margin: 0;
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.share-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 9998;
+	background: rgba(0, 0, 0, 0.6);
+}
+
 /* 文章分页样式 */
 .page-links {
 	margin-top: 24px;
@@ -2302,6 +2383,8 @@ code, kbd, samp { font-family: var(--mono); }
 	.single-post-nav-card.is-next {
 	text-align: left;
 	}
+	.share-bar { flex-wrap: wrap; gap: 8px; }
+	.share-btn { padding: 5px 10px; font-size: 12px; }
 	.single-sidebar { grid-template-columns: 1fr; }
 	.comments-area { padding: 20px; }
 	.comment-list .children { margin-left: 8px; padding-left: 12px; }

@@ -69,6 +69,7 @@ get_header(); ?>
 						<span><?php esc_html_e( '暂无标签', 'kmax' ); ?></span>
 					<?php endif; ?>
 				</div>
+				<?php kmax_render_share_buttons( $current_post_id ); ?>
 				<?php
 					wp_link_pages(
 						array(
