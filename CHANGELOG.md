@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.63](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.62...0.3.63) (2026-05-17)
+
+
+### Bug Fixes
+
+* **changelog:** 移除手动添加的 0.4.0 条目 ([#238](https://github.com/kuddy-ai/wp-themes-kmax/issues/238)) ([033a546](https://github.com/kuddy-ai/wp-themes-kmax/commit/033a546730a440a90d5551d6b147d1fce1971844))
+
 ## [0.3.62](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.61...0.3.62) (2026-05-17)
 
 
