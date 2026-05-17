@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.7](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.6...0.5.7) (2026-05-17)
+
+
+### Bug Fixes
+
+* **js:** 封面图短标题优先单行显示 ([#319](https://github.com/kuddy-ai/wp-themes-kmax/issues/319)) ([44023dc](https://github.com/kuddy-ai/wp-themes-kmax/commit/44023dc0e8b8964b2780adf05e031b9761abf7e4))
+
 ## [0.5.6](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.5...0.5.6) (2026-05-17)
 
 
