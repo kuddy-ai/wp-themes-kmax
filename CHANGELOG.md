@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.7](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.6...0.4.7) (2026-05-17)
+
+
+### Bug Fixes
+
+* **layout:** 标题跨列对齐，sidebar 与文章列表同行 ([#289](https://github.com/kuddy-ai/wp-themes-kmax/issues/289)) ([ec15ab3](https://github.com/kuddy-ai/wp-themes-kmax/commit/ec15ab3881f5954d0a32c91b08c3f9f1c8de7292))
+
 ## [0.4.6](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.5...0.4.6) (2026-05-17)
 
 
