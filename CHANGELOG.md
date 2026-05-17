@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.65](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.64...0.3.65) (2026-05-17)
+
+
+### Features
+
+* **ci:** 添加提交消息格式验证脚本 ([#243](https://github.com/kuddy-ai/wp-themes-kmax/issues/243)) ([c03304e](https://github.com/kuddy-ai/wp-themes-kmax/commit/c03304e7979c5563232eee66b439c2637b3fa6c8))
+* **sidebar:** Widget 追加显示而不替换默认内容 ([4b74db7](https://github.com/kuddy-ai/wp-themes-kmax/commit/4b74db7c9e99f169676b7437fbd1a1788fb4c7d4))
+
+
+### Bug Fixes
+
+* **hooks:** 集成提交消息验证脚本并修复 sidebar 末尾换行符 ([#243](https://github.com/kuddy-ai/wp-themes-kmax/issues/243)) ([006b035](https://github.com/kuddy-ai/wp-themes-kmax/commit/006b035f509a70d42e11ba0598b736a0cce456c2))
+* **theme-setup:** 防止自动创建菜单覆盖用户已有菜单绑定 ([4b02b70](https://github.com/kuddy-ai/wp-themes-kmax/commit/4b02b70fefbac031c01921bbb5bb8c33e4b32087))
+* **theme-setup:** 防止自动创建菜单覆盖用户已有菜单绑定 ([9c9cef1](https://github.com/kuddy-ai/wp-themes-kmax/commit/9c9cef1faebfaa9bd0e9d6febe93df315d23c7ec))
+
 ## [0.3.64](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.63...0.3.64) (2026-05-17)
 
 
