@@ -861,10 +861,7 @@ img { display: block; max-width: 100%; height: auto; }
 	display: grid;
 	align-content: start;
 	gap: 18px;
-	position: sticky;
-	top: 18px;
-	max-height: calc(100vh - 36px);
-	overflow-y: auto;
+	padding-top: 40px;
 }
 
 .widget-card {
@@ -2356,7 +2353,7 @@ code, kbd, samp { font-family: var(--mono); }
 	.main-nav a { padding: 10px 14px; }
 	.header-search { grid-template-columns: minmax(0, 1fr) 46px; }
 	.layout { grid-template-columns: 1fr; padding-top: 26px; }
-	.sidebar { position: static; max-height: none; overflow-y: visible; }
+	.sidebar { padding-top: 0; }
 	.post-card { grid-template-columns: 1fr; }
 	.post-card .thumb { height: clamp(190px, 42vw, 280px); }
 	.toc-widget { position: static; }
