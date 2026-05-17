@@ -217,7 +217,7 @@ function kmax_widgets_init(): void {
 		array(
 			'name'          => esc_html__( 'Sidebar', 'kmax' ),
 			'id'            => 'sidebar-1',
-			'description'   => esc_html__( 'Add widgets here to appear in your sidebar.', 'kmax' ),
+			'description'   => esc_html__( 'Widget 将追加在默认侧边栏内容之后，不会替换默认内容。', 'kmax' ),
 			'before_widget' => '<section class="widget-card widget-pad">',
 			'after_widget'  => '</section>',
 			'before_title'  => '<h3 class="widget-title">',
