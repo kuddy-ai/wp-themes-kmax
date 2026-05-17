@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.64](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.63...0.3.64) (2026-05-17)
+
+
+### Bug Fixes
+
+* **ci:** 将 Actions SHA pin 替换为版本标签，升级 pnpm/action-setup 到 v6 ([f761d49](https://github.com/kuddy-ai/wp-themes-kmax/commit/f761d49e16b1cf9bc8405c7b048abb47e36e626a))
+* **ci:** 将 Actions SHA pin 替换为版本标签，升级 pnpm/action-setup 到 v6 ([a6a3beb](https://github.com/kuddy-ai/wp-themes-kmax/commit/a6a3bebf859969756d1b1db93aaae22e9c5366ce))
+* **deps:** 重新生成 pnpm-lock.yaml 同步 package.json ([3f8ddc8](https://github.com/kuddy-ai/wp-themes-kmax/commit/3f8ddc8e1c60e41bd490c31d89558e56d16d78c9))
+
 ## [0.3.63](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.62...0.3.63) (2026-05-17)
 
 
