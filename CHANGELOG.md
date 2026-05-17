@@ -1,27 +1,5 @@
 # Changelog
 
-## [0.3.61](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.60...0.3.61) (2026-05-17)
-
-
-### Documentation
-
-* 补充 0.4.0 CHANGELOG 变更记录 ([#233](https://github.com/kuddy-ai/wp-themes-kmax/issues/233)) ([794da2c](https://github.com/kuddy-ai/wp-themes-kmax/commit/794da2ccff30de489ed5a3180612585e60224e31)), closes [#232](https://github.com/kuddy-ai/wp-themes-kmax/issues/232)
-
-## [0.4.0](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.60...0.4.0) (2026-05-17)
-
-
-### Features
-
-* **ai-friendly:** 新增文章 AI Prompt 页面与 llms.txt 支持 ([#226](https://github.com/kuddy-ai/wp-themes-kmax/issues/226)), closes [#223](https://github.com/kuddy-ai/wp-themes-kmax/issues/223) [#224](https://github.com/kuddy-ai/wp-themes-kmax/issues/224)
-
-### Bug Fixes
-
-* **sidebar:** 侧边栏按钮跳转问题，缺失页面时自动补建 ([#225](https://github.com/kuddy-ai/wp-themes-kmax/issues/225)), closes [#222](https://github.com/kuddy-ai/wp-themes-kmax/issues/222)
-
-### Security
-
-* 加强项目供应链安全，防范依赖投毒与密钥窃取攻击 ([#228](https://github.com/kuddy-ai/wp-themes-kmax/issues/228)), closes [#227](https://github.com/kuddy-ai/wp-themes-kmax/issues/227)
-
 ## [0.3.60](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.59...0.3.60) (2026-05-17)
 
 
