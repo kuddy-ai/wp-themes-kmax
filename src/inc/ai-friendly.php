@@ -181,11 +181,11 @@ function kmax_build_ai_prompt_markdown( WP_Post $post ): string {
 function kmax_html_to_markdown( string $html ): string {
 	$html = wp_kses_post( $html );
 
-	// 移除 script、style 标签
+	// 移除 script、style 标签.
 	$html = preg_replace( '@<script[^>]*?>.*?</script>@si', '', $html );
 	$html = preg_replace( '@<style[^>]*?>.*?</style>@si', '', $html );
 
-	// 代码块: <pre><code> → fenced code block
+	// 代码块: <pre><code> → fenced code block.
 	$html = preg_replace_callback(
 		'/<pre[^>]*><code[^>]*?(?:class="language-([^"]*)")?[^>]*>(.*?)<\/code><\/pre>/si',
 		function ( $matches ) {
@@ -197,7 +197,7 @@ function kmax_html_to_markdown( string $html ): string {
 		$html
 	);
 
-	// 标题
+	// 标题.
 	$html = preg_replace( '/<h1[^>]*>(.*?)<\/h1>/si', "\n# $1\n", $html );
 	$html = preg_replace( '/<h2[^>]*>(.*?)<\/h2>/si', "\n## $1\n", $html );
 	$html = preg_replace( '/<h3[^>]*>(.*?)<\/h3>/si', "\n### $1\n", $html );
@@ -205,37 +205,37 @@ function kmax_html_to_markdown( string $html ): string {
 	$html = preg_replace( '/<h5[^>]*>(.*?)<\/h5>/si', "\n##### $1\n", $html );
 	$html = preg_replace( '/<h6[^>]*>(.*?)<\/h6>/si', "\n###### $1\n", $html );
 
-	// 粗体/斜体
+	// 粗体/斜体.
 	$html = preg_replace( '/<(?:strong|b)[^>]*>(.*?)<\/(?:strong|b)>/si', '**$1**', $html );
 	$html = preg_replace( '/<(?:em|i)[^>]*>(.*?)<\/(?:em|i)>/si', '*$1*', $html );
 
-	// 链接
+	// 链接.
 	$html = preg_replace( '/<a[^>]+href="([^"]*)"[^>]*>(.*?)<\/a>/si', '[$2]($1)', $html );
 
-	// 图片
+	// 图片.
 	$html = preg_replace( '/<img[^>]+src="([^"]*)"[^>]*alt="([^"]*)"[^>]*\/?>/si', '![$2]($1)', $html );
 	$html = preg_replace( '/<img[^>]+src="([^"]*)"[^>]*\/?>/si', '![]($1)', $html );
 
-	// 有序列表
+	// 有序列表.
 	$html = preg_replace( '/<ol[^>]*>/si', "\n", $html );
 	$html = preg_replace( '/<\/ol>/si', "\n", $html );
 	$html = preg_replace( '/<li[^>]*>(.*?)<\/li>/si', "1. $1\n", $html );
 
-	// 无序列表
+	// 无序列表.
 	$html = preg_replace( '/<ul[^>]*>/si', "\n", $html );
 	$html = preg_replace( '/<\/ul>/si', "\n", $html );
 
-	// 引用
+	// 引用.
 	$html = preg_replace( '/<blockquote[^>]*>(.*?)<\/blockquote>/si', "\n> $1\n", $html );
 
-	// 段落和换行
+	// 段落和换行.
 	$html = preg_replace( '/<br\s*\/?>/si', "\n", $html );
 	$html = preg_replace( '/<p[^>]*>(.*?)<\/p>/si', "\n$1\n", $html );
 
-	// 移除剩余 HTML 标签
+	// 移除剩余 HTML 标签.
 	$html = wp_strip_all_tags( $html );
 
-	// 清理多余空行
+	// 清理多余空行.
 	$html = preg_replace( '/\n{3,}/', "\n\n", $html );
 
 	return trim( $html );
