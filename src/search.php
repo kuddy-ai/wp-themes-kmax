@@ -12,8 +12,8 @@
 
 get_header(); ?>
 <main id="main-content" class="wrap layout">
+	<h1 class="section-title">搜索：<?php echo esc_html( get_search_query() ); ?></h1>
 	<section>
-		<h1 class="section-title">搜索：<?php echo esc_html( get_search_query() ); ?></h1>
 		<?php if ( have_posts() ) : ?>
 			<div class="post-list">
 				<?php

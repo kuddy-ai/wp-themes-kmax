@@ -306,7 +306,8 @@ img { display: block; max-width: 100%; height: auto; }
 .layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 320px;
-	gap: 30px;
+	grid-template-rows: auto 1fr;
+	gap: 0 30px;
 	padding: 42px 0 48px;
 }
 
@@ -315,6 +316,7 @@ img { display: block; max-width: 100%; height: auto; }
 	align-items: center;
 	gap: 10px;
 	margin: 0 0 18px;
+	grid-column: 1 / -1;
 	color: var(--text);
 	font-size: 22px;
 	font-weight: 950;
@@ -861,7 +863,6 @@ img { display: block; max-width: 100%; height: auto; }
 	display: grid;
 	align-content: start;
 	gap: 18px;
-	padding-top: 40px;
 }
 
 .widget-card {
@@ -2353,7 +2354,6 @@ code, kbd, samp { font-family: var(--mono); }
 	.main-nav a { padding: 10px 14px; }
 	.header-search { grid-template-columns: minmax(0, 1fr) 46px; }
 	.layout { grid-template-columns: 1fr; padding-top: 26px; }
-	.sidebar { padding-top: 0; }
 	.post-card { grid-template-columns: 1fr; }
 	.post-card .thumb { height: clamp(190px, 42vw, 280px); }
 	.toc-widget { position: static; }
@@ -2437,7 +2437,7 @@ body.theme-purple {
 
 .theme-purple .layout {
 	grid-template-columns: minmax(0, 1fr) 390px;
-	gap: 26px;
+	gap: 0 26px;
 	padding-top: 36px;
 }
 
