@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.60](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.59...0.3.60) (2026-05-17)
+
+
+### Bug Fixes
+
+* **ci:** 修复 pnpm 版本冲突和 PHPCS 对齐问题 ([#230](https://github.com/kuddy-ai/wp-themes-kmax/issues/230)) ([6216ad6](https://github.com/kuddy-ai/wp-themes-kmax/commit/6216ad6510783b8dcb34e7b161c5dd3751498e82)), closes [#229](https://github.com/kuddy-ai/wp-themes-kmax/issues/229)
+
 ## [0.3.59](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.58...0.3.59) (2026-05-11)
 
 
