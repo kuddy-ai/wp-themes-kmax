@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.66](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.65...0.3.66) (2026-05-17)
+
+
+### Bug Fixes
+
+* **ci:** 修复 release-please 版本号更新策略 ([#245](https://github.com/kuddy-ai/wp-themes-kmax/issues/245)) ([e51a1d9](https://github.com/kuddy-ai/wp-themes-kmax/commit/e51a1d91c2d002ef5f48c5448d6cb75c2c3f91bf))
+* **ci:** 修复 release-please 版本号更新策略 ([#245](https://github.com/kuddy-ai/wp-themes-kmax/issues/245)) ([289b60e](https://github.com/kuddy-ai/wp-themes-kmax/commit/289b60eb7ddfb3a7bf9917c1fcf47c219e33763f))
+
 ## [0.3.65](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.64...0.3.65) (2026-05-17)
 
 
