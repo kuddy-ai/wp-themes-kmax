@@ -973,13 +973,18 @@ function kmax_get_popular_posts(): WP_Query {
 		);
 	}
 
-	// 查询最近 30 天内按阅读量排序的文章.
+	// 查询最近 1 个月内创建的文章，按阅读量排序.
 	$all_posts = get_posts(
 		array(
 			'post_type'           => 'post',
 			'post_status'         => 'publish',
 			'posts_per_page'      => $posts_per_page,
-			'date_query'          => array( 'after' => '30 days ago' ),
+			'date_query'          => array(
+				array(
+					'after'     => gmdate( 'Y-m-d', strtotime( '-1 month' ) ),
+					'inclusive' => true,
+				),
+			),
 			'ignore_sticky_posts' => true,
 			'meta_key'            => 'views', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Sorting by views; cached for 6 hours.
 			'orderby'             => 'meta_value_num',
