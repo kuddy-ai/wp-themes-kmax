@@ -469,6 +469,33 @@ function kmax_detect_technology_tone( int $post_id = 0 ): ?string {
  */
 function kmax_reading_count( int $post_id = 0 ): string {
 	$post_id = absint( 0 !== $post_id ? $post_id : (int) get_the_ID() );
+	$views   = kmax_get_post_views_value( $post_id );
+
+	if ( null === $views ) {
+		$enable_demo = (bool) get_theme_mod( 'enable_demo_views', true );
+		if ( $enable_demo ) {
+			$views = 620 + ( $post_id * 37 ) % 900;
+		} else {
+			$views = 0;
+		}
+	}
+
+	$views = max( 0, (int) $views );
+
+	return $views >= 1000 ? number_format_i18n( $views / 1000, 1 ) . 'k' : (string) $views;
+}
+
+/**
+ * 获取文章真实阅读计数数值.
+ *
+ * @param int $post_id 文章 ID.
+ *
+ * @since 0.5.4
+ *
+ * @return int|null 阅读计数；没有真实数据时返回 null.
+ */
+function kmax_get_post_views_value( int $post_id ): ?int {
+	$post_id = absint( $post_id );
 
 	/**
 	 * 过滤文章阅读计数.
@@ -497,18 +524,11 @@ function kmax_reading_count( int $post_id = 0 ): string {
 		}
 	}
 
-	if ( null === $views ) {
-		$enable_demo = (bool) get_theme_mod( 'enable_demo_views', true );
-		if ( $enable_demo ) {
-			$views = 620 + ( $post_id * 37 ) % 900;
-		} else {
-			$views = 0;
-		}
+	if ( null === $views || ! is_numeric( $views ) ) {
+		return null;
 	}
 
-	$views = max( 0, (int) $views );
-
-	return $views >= 1000 ? number_format_i18n( $views / 1000, 1 ) . 'k' : (string) $views;
+	return max( 0, (int) $views );
 }
 
 /**
@@ -946,8 +966,7 @@ function kmax_get_theme_version(): string {
 /**
  * 获取最近热文（按阅读量排序）.
  *
- * 优先获取最近 30 天内发布的文章，不足时补充历史文章。
- * 使用 transient 缓存查询结果，文章更新时自动刷新缓存。
+ * 仅获取最近 3 个月内发布的文章，并兼容主题支持的常见阅读量来源。
  *
  * @since 0.3.66
  *
@@ -955,66 +974,93 @@ function kmax_get_theme_version(): string {
  */
 function kmax_get_popular_posts(): WP_Query {
 	$posts_per_page = 5;
+	$date_query     = array(
+		array(
+			'after'     => gmdate( 'Y-m-d', strtotime( '-3 months' ) ),
+			'inclusive' => true,
+		),
+	);
 
-	// 查询最近 3 个月内创建的文章，按阅读量排序.
-	$query = new WP_Query(
+	$recent_post_ids = get_posts(
+		array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => -1, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Need all recent posts before sorting by multiple possible view sources.
+			'date_query'          => $date_query,
+			'orderby'             => 'date',
+			'order'               => 'DESC',
+			'fields'              => 'ids',
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+			'suppress_filters'    => true,
+		)
+	);
+
+	if ( empty( $recent_post_ids ) ) {
+		return new WP_Query(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => $posts_per_page,
+				'post__in'            => array( 0 ),
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+			)
+		);
+	}
+
+	$ranked_posts  = array();
+	$has_view_data = false;
+
+	foreach ( $recent_post_ids as $index => $post_id ) {
+		$views = kmax_get_post_views_value( (int) $post_id );
+
+		if ( null !== $views ) {
+			$has_view_data = true;
+		}
+
+		$ranked_posts[] = array(
+			'id'    => (int) $post_id,
+			'views' => null === $views ? 0 : $views,
+			'index' => $index,
+		);
+	}
+
+	if ( $has_view_data ) {
+		usort(
+			$ranked_posts,
+			static function ( array $a, array $b ): int {
+				if ( $a['views'] === $b['views'] ) {
+					return $a['index'] <=> $b['index'];
+				}
+
+				return $b['views'] <=> $a['views'];
+			}
+		);
+	}
+
+	$popular_post_ids = array_slice(
+		array_map(
+			static function ( array $post ): int {
+				return $post['id'];
+			},
+			$ranked_posts
+		),
+		0,
+		$posts_per_page
+	);
+
+	return new WP_Query(
 		array(
 			'post_type'           => 'post',
 			'post_status'         => 'publish',
 			'posts_per_page'      => $posts_per_page,
-			'date_query'          => array(
-				array(
-					'after'     => gmdate( 'Y-m-d', strtotime( '-3 months' ) ),
-					'inclusive' => true,
-				),
-			),
-			'meta_key'            => 'views', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-			'orderby'             => 'meta_value_num',
-			'order'               => 'DESC',
+			'post__in'            => $popular_post_ids,
+			'orderby'             => 'post__in',
 			'ignore_sticky_posts' => true,
 			'no_found_rows'       => true,
 		)
 	);
-
-	// 无近期阅读量数据时回退到全站阅读量最高的文章.
-	if ( 0 === $query->found_posts ) {
-		$query = new WP_Query(
-			array(
-				'post_type'           => 'post',
-				'post_status'         => 'publish',
-				'posts_per_page'      => $posts_per_page,
-				'meta_key'            => 'views', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'meta_compare'        => 'EXISTS',
-				'orderby'             => 'meta_value_num',
-				'order'               => 'DESC',
-				'ignore_sticky_posts' => true,
-				'no_found_rows'       => true,
-			)
-		);
-	}
-
-	// 全站无阅读量数据时回退到最近 3 个月最新发布的文章.
-	if ( 0 === $query->found_posts ) {
-		$query = new WP_Query(
-			array(
-				'post_type'           => 'post',
-				'post_status'         => 'publish',
-				'posts_per_page'      => $posts_per_page,
-				'date_query'          => array(
-					array(
-						'after'     => gmdate( 'Y-m-d', strtotime( '-3 months' ) ),
-						'inclusive' => true,
-					),
-				),
-				'orderby'             => 'date',
-				'order'               => 'DESC',
-				'ignore_sticky_posts' => true,
-				'no_found_rows'       => true,
-			)
-		);
-	}
-
-	return $query;
 }
 
 /**

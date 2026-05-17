@@ -377,23 +377,69 @@ class HelpersTest extends TestCase
 
     // kmax_get_popular_posts
 
-    public function test_get_popular_posts_returns_cached_query(): void
+    public function test_get_popular_posts_orders_recent_posts_by_supported_views(): void
     {
-        Functions\when('get_transient')->justReturn(array(1, 2, 3));
+        $get_posts_args = array();
+        Functions\when('get_posts')->alias(function ($args) use (&$get_posts_args) {
+            $get_posts_args = $args;
+            return array(10, 11, 12, 13, 14, 15);
+        });
+        Functions\when('absint')->alias('abs');
+        Functions\when('apply_filters')->justReturn(null);
+        Functions\when('get_post_meta')->alias(function ($post_id, $meta_key) {
+            $views = array(
+                10 => array('views' => '50'),
+                11 => array('post_views_count' => '300'),
+                12 => array('page_views_count' => '25'),
+                13 => array('_post_views' => '200'),
+            );
+
+            return $views[$post_id][$meta_key] ?? '';
+        });
+
         $result = kmax_get_popular_posts();
+
         $this->assertInstanceOf(\WP_Query::class, $result);
+        $this->assertSame(-1, $get_posts_args['posts_per_page']);
+        $this->assertSame('ids', $get_posts_args['fields']);
+        $this->assertSame('date', $get_posts_args['orderby']);
+        $this->assertSame('DESC', $get_posts_args['order']);
+        $this->assertSame('post__in', $result->query_vars['orderby']);
+        $this->assertSame(array(11, 13, 10, 12, 14), $result->query_vars['post__in']);
     }
 
-    public function test_clear_popular_posts_cache_deletes_transient(): void
+    public function test_get_popular_posts_falls_back_to_recent_posts_when_no_views_exist(): void
     {
-        $deleted = false;
-        Functions\when('delete_transient')->alias(function ($key) use (&$deleted) {
-            if ('kmax_popular_posts' === $key) {
-                $deleted = true;
-            }
-            return true;
+        Functions\when('get_posts')->justReturn(array(21, 22, 23, 24, 25, 26));
+        Functions\when('absint')->alias('abs');
+        Functions\when('apply_filters')->justReturn(null);
+        Functions\when('get_post_meta')->justReturn('');
+
+        $result = kmax_get_popular_posts();
+
+        $this->assertInstanceOf(\WP_Query::class, $result);
+        $this->assertSame(array(21, 22, 23, 24, 25), $result->query_vars['post__in']);
+        $this->assertSame('post__in', $result->query_vars['orderby']);
+    }
+
+    public function test_get_popular_posts_returns_empty_query_when_no_recent_posts_exist(): void
+    {
+        Functions\when('get_posts')->justReturn(array());
+
+        $result = kmax_get_popular_posts();
+
+        $this->assertInstanceOf(\WP_Query::class, $result);
+        $this->assertSame(array(0), $result->query_vars['post__in']);
+    }
+
+    public function test_get_post_views_value_reads_supported_sources(): void
+    {
+        Functions\when('absint')->alias('abs');
+        Functions\when('apply_filters')->justReturn(null);
+        Functions\when('get_post_meta')->alias(function ($post_id, $meta_key) {
+            return 42 === $post_id && 'post_views_count' === $meta_key ? '888' : '';
         });
-        kmax_clear_popular_posts_cache();
-        $this->assertTrue($deleted);
+
+        $this->assertSame(888, kmax_get_post_views_value(42));
     }
 }
