@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.0...0.5.1) (2026-05-17)
+
+
+### Bug Fixes
+
+* **helpers:** 移除最近热文缓存，改为实时查询 ([#295](https://github.com/kuddy-ai/wp-themes-kmax/issues/295)) ([06a3f3e](https://github.com/kuddy-ai/wp-themes-kmax/commit/06a3f3ee5d4ba46a344a7a7327f7403bf5f3bcc1))
+
 ## [0.5.0](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.7...0.5.0) (2026-05-17)
 
 
