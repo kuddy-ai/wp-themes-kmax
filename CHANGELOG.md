@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.6](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.5...0.4.6) (2026-05-17)
+
+
+### Documentation
+
+* **ci:** 移除 Co-Authored-By 禁令 ([#286](https://github.com/kuddy-ai/wp-themes-kmax/issues/286)) ([5807691](https://github.com/kuddy-ai/wp-themes-kmax/commit/5807691e5ebdbbb14f5bb286331aad54d2c610c4))
+
 ## [0.4.5](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.4...0.4.5) (2026-05-17)
 
 
