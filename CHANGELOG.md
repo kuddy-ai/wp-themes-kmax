@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.6](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.5...0.5.6) (2026-05-17)
+
+
+### Bug Fixes
+
+* **js:** 移除未使用的 lineH 变量 ([#316](https://github.com/kuddy-ai/wp-themes-kmax/issues/316)) ([c79f1e8](https://github.com/kuddy-ai/wp-themes-kmax/commit/c79f1e8a71023b35c79f3591898b584d5d5c71f0))
+* **style:** 修复文章卡片封面图文字溢出问题 ([#316](https://github.com/kuddy-ai/wp-themes-kmax/issues/316)) ([b53356d](https://github.com/kuddy-ai/wp-themes-kmax/commit/b53356d9508375509e166da229001af82c769417))
+
 ## [0.5.5](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.4...0.5.5) (2026-05-17)
 
 
