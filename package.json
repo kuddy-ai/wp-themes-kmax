@@ -1,7 +1,9 @@
 {
   "packageManager": "pnpm@11.1.2",
   "pnpm": {
-    "onlyBuiltDependencies": ["husky"]
+    "onlyBuiltDependencies": [
+      "husky"
+    ]
   },
   "devDependencies": {
     "@commitlint/cli": "21.0.0",
@@ -9,12 +11,15 @@
     "@eslint/js": "10.0.1",
     "eslint": "10.3.0",
     "husky": "9.1.7",
-    "playwright": "1.59.1"
+    "playwright": "1.59.1",
+    "vitest": "^2.1.9"
   },
   "scripts": {
     "prepare": "husky",
     "lint": "eslint src/assets/js/",
     "lint:fix": "eslint src/assets/js/ --fix",
-    "demo:generate": "node dev/scripts/generate-demo.js"
+    "demo:generate": "node dev/scripts/generate-demo.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
   }
 }
