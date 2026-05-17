@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.4](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.3...0.5.4) (2026-05-17)
+
+
+### Bug Fixes
+
+* **style:** 文章目录移除滚动条 ([#310](https://github.com/kuddy-ai/wp-themes-kmax/issues/310)) ([3d327a0](https://github.com/kuddy-ai/wp-themes-kmax/commit/3d327a0174db5ffa2e4da026a256369d9f2e66e5))
+
 ## [0.5.3](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.2...0.5.3) (2026-05-17)
 
 
