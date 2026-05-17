@@ -48,6 +48,9 @@ get_header(); ?>
 					<span class="meta-date"><span class="iconify" data-icon="solar:calendar-linear" aria-hidden="true"></span><?php esc_html_e( '发布', 'kmax' ); ?> <?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?></span>
 					<span class="meta-views"><span class="iconify" data-icon="solar:eye-linear" aria-hidden="true"></span><?php echo esc_html( kmax_reading_count( $current_post_id ) ); ?><?php esc_html_e( '阅读', 'kmax' ); ?></span>
 					<span class="meta-time"><span class="iconify" data-icon="solar:clock-circle-linear" aria-hidden="true"></span><?php esc_html_e( '约', 'kmax' ); ?> <?php echo esc_html( $reading_minutes ); ?><?php esc_html_e( '分钟阅读', 'kmax' ); ?></span>
+					<?php if ( kmax_is_prompt_accessible( $post ) ) : ?>
+						<span class="meta-ai"><a href="<?php echo esc_url( trailingslashit( get_permalink( $post ) ) . 'prompt/' ); ?>" title="<?php esc_attr_e( 'AI 友好版本', 'kmax' ); ?>">AI Prompt</a></span>
+					<?php endif; ?>
 				</div>
 				<h1 class="single-title"><?php the_title(); ?></h1>
 				<?php if ( has_excerpt() ) : ?>
