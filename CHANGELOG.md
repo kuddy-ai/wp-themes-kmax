@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.1...0.4.2) (2026-05-17)
+
+
+### Documentation
+
+* **ci:** 补充禁止绕过 hook 规范，修复 release 合并策略 ([#273](https://github.com/kuddy-ai/wp-themes-kmax/issues/273)) ([6f46e21](https://github.com/kuddy-ai/wp-themes-kmax/commit/6f46e21a95961e01037d9ce6a1b7e695d3fbecd4))
+
 ## [0.4.1](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.0...0.4.1) (2026-05-17)
 
 
