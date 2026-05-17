@@ -220,8 +220,8 @@ function kmax_html_to_markdown( string $html ): string {
 	$html = preg_replace( '/<img[^>]+src="([^"]*)"[^>]*\/?>/si', '![]($1)', $html );
 
 	// 有序列表.
-	$html = preg_replace( '/<ol[^>]*>/si', "\n", $html );
-	$html = preg_replace( '/<\/ol>/si', "\n", $html );
+	$html    = preg_replace( '/<ol[^>]*>/si', "\n", $html );
+	$html    = preg_replace( '/<\/ol>/si', "\n", $html );
 	$counter = 0;
 	$html    = preg_replace_callback(
 		'/<li[^>]*>(.*?)<\/li>/si',
