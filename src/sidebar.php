@@ -3,7 +3,7 @@
  * 侧边栏模板
  *
  * 显示博客统计、热门分类、标签云和最近热文。
- * 支持 Widget 区域，用户可在后台自定义。
+ * Widget 区域内容追加在默认内容之后，不会替换默认内容。
  *
  * @package KMAX
  * @since 0.1.0
@@ -15,17 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// 如果用户添加了 Widget，则显示 Widget 区域.
-if ( is_active_sidebar( 'sidebar-1' ) ) :
-	?>
-<aside class="sidebar">
-	<?php dynamic_sidebar( 'sidebar-1' ); ?>
-</aside>
-	<?php
-	return;
-endif;
-
-// 否则显示默认硬编码内容.
+// 获取侧边栏数据.
 $categories     = kmax_category_counts();
 $post_count     = (int) ( wp_count_posts()->publish ?? 0 );
 $category_count = kmax_safe_term_count( 'category' );
@@ -38,6 +28,7 @@ $popular        = new WP_Query(
 		'order'               => 'DESC',
 	)
 );
+$has_widgets    = is_active_sidebar( 'sidebar-1' );
 ?>
 <aside class="sidebar">
 	<section class="widget-card profile">
@@ -81,12 +72,12 @@ $popular        = new WP_Query(
 				<span class="dot green"></span>
 			</div>
 			<pre><code><span class="code-cyan">def</span> <span class="code-yellow">hello_world</span>():
-	message = <span class="code-green">"Hello, <?php echo esc_html( kmax_get_brand_name() ); ?>!"</span>
-	for char in message:
-		print(char, end=<span class="code-green">""</span>)
+		message = <span class="code-green">"Hello, <?php echo esc_html( kmax_get_brand_name() ); ?>!"</span>
+		for char in message:
+			print(char, end=<span class="code-green">""</span>)
 
-if __name__ == <span class="code-green">"__main__"</span>:
-	hello_world()</code></pre>
+	if __name__ == <span class="code-green">"__main__"</span>:
+		hello_world()</code></pre>
 		</div>
 	</section>
 
@@ -146,4 +137,11 @@ if __name__ == <span class="code-green">"__main__"</span>:
 			?>
 		</ol>
 	</section>
+
+	<?php
+	// 追加用户自定义 Widget（不替换默认内容）.
+	if ( $has_widgets ) :
+		dynamic_sidebar( 'sidebar-1' );
+	endif;
+	?>
 </aside>
