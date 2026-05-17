@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.3](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.2...0.4.3) (2026-05-17)
+
+
+### Bug Fixes
+
+* **layout:** 移除侧边栏独立滚动，修复顶部对齐 ([#276](https://github.com/kuddy-ai/wp-themes-kmax/issues/276)) ([#277](https://github.com/kuddy-ai/wp-themes-kmax/issues/277)) ([01377d5](https://github.com/kuddy-ai/wp-themes-kmax/commit/01377d56bfe95368eef88cd1248db39be29099c6))
+* **sidebar:** 修正 PHPCS ignore 名称为 Generic.WhiteSpace.DisallowSpaceIndent ([#276](https://github.com/kuddy-ai/wp-themes-kmax/issues/276)) ([2ff5485](https://github.com/kuddy-ai/wp-themes-kmax/commit/2ff5485afd7d55b623b94b02e494629d16624967))
+
 ## [0.4.2](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.1...0.4.2) (2026-05-17)
 
 
