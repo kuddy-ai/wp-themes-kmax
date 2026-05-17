@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.4.0...0.4.1) (2026-05-17)
+
+
+### Bug Fixes
+
+* **layout:** 侧边栏 sticky 定位、版本号对齐及多项修复 ([364b7b2](https://github.com/kuddy-ai/wp-themes-kmax/commit/364b7b2a5bbf1a03587296f810a2941fcba1dfd9))
+* **layout:** 侧边栏 sticky 定位及版本号对齐 ([2e131ad](https://github.com/kuddy-ai/wp-themes-kmax/commit/2e131ad39e6a72812a69137b044b065155e2e2a2))
+
 ## [0.4.0](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.68...0.4.0) (2026-05-17)
 
 
