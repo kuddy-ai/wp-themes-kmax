@@ -53,6 +53,12 @@ feat 分支 → PR → main（直接发布）
 - 例如：`修复代码片段格式问题` 而非 `fix(sidebar): 修复代码片段格式`
 - **原因：** GitHub merge commit 会将 PR 标题放入 commit body，release-please 会重复解析导致 CHANGELOG 重复记录
 
+**⚠️ PR 与 Commit 的关系（重要）：**
+- **同一分支多个 commit → 一个 PR**：当在一个分支上开发多个功能时，每个 issue 单独 commit，但只创建**一个 PR** 合入 main。这样 release-please 只触发一次版本号更新
+- **多个分支 → 多个 PR**：仅在一开始就规划好要分开合并的情况下使用（如不同人并行开发、功能需要独立发布等）
+- **禁止：同一分支的多个 commit 拆成多个 PR** — 这会导致每个 PR 合并都触发一次 release-please，版本号会疯狂刷新
+- **经验教训：** 2026-05-18 一次开发了 4 个功能，错误地创建了 4 个分支 + 4 个 PR，导致 release-please 连续触发，版本号快速递增
+
 ## Issue 规范
 
 - 每个 Issue 只做一件事
