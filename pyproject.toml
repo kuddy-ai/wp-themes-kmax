@@ -9,3 +9,6 @@ dependencies = [
 
 [tool.uv]
 managed = true
+
+# 依赖发布时间限制：7 天内发布的包不允许安装
+exclude-newer = "2026-05-10T00:00:00Z"
