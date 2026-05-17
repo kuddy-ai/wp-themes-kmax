@@ -221,9 +221,78 @@
 		img.addEventListener( 'load', applyTone, { once: true } );
 	}
 
+	/**
+	 * 根据文本长度自适应封面图 fallback 字号.
+	 * 使用 canvas 测量文本宽度，确保文字不溢出容器。
+	 */
+	function fitThumbFallback( el ) {
+		var text = ( el.textContent || '' ).trim();
+		if ( ! text ) {
+			return;
+		}
+
+		var parent = el.closest( '.thumb' );
+		if ( ! parent ) {
+			return;
+		}
+
+		// 可用区域 = 容器宽高 - padding(左右32px, 上下24px).
+		var maxW = parent.clientWidth - 32;
+		var maxH = parent.clientHeight - 24;
+		if ( maxW <= 0 || maxH <= 0 ) {
+			return;
+		}
+
+		var minSize = 16;
+		var maxSize = 54;
+		var size = maxSize;
+		var canvas = document.createElement( 'canvas' );
+		var ctx = canvas.getContext( '2d' );
+
+		// 逐级缩小字号直到文本能放进可用区域(最多2行).
+		for ( ; size >= minSize; size -= 2 ) {
+			ctx.font = '950 ' + size + 'px system-ui, sans-serif';
+
+			// 粗略按字符断行，计算所需行数和最大行宽.
+			var lineH = size * 1.2;
+			var lines = [];
+			var line = '';
+			var chars = text.split( '' );
+			for ( var i = 0; i < chars.length; i++ ) {
+				var test = line + chars[ i ];
+				if ( ctx.measureText( test ).width > maxW && line !== '' ) {
+					lines.push( line );
+					line = chars[ i ];
+				} else {
+					line = test;
+				}
+			}
+			if ( line ) {
+				lines.push( line );
+			}
+
+			var maxLineW = 0;
+			for ( var j = 0; j < lines.length; j++ ) {
+				var w = ctx.measureText( lines[ j ] ).width;
+				if ( w > maxLineW ) {
+					maxLineW = w;
+				}
+			}
+
+			if ( lines.length <= 2 && maxLineW <= maxW ) {
+				break;
+			}
+		}
+
+		el.style.fontSize = size + 'px';
+	}
+
 	function init() {
 		var thumbs = document.querySelectorAll( '.post-card .thumb' );
 		thumbs.forEach( updateThumb );
+
+		var fallbacks = document.querySelectorAll( '.thumb-fallback' );
+		fallbacks.forEach( fitThumbFallback );
 	}
 
 	if (document.readyState === 'loading') {
