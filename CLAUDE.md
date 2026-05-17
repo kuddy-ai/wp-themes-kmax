@@ -47,6 +47,11 @@ feat 分支 → PR → main（直接发布）
 - 禁止添加 `Co-Authored-By` 行
 - 示例：`fix(demo): 修复 URL 转换问题`、`feat(customizer): 添加社交链接控件`
 
+**⚠️ PR 标题规范：**
+- PR 标题使用纯描述，**不使用 conventional commits 格式**（不带 `feat/fix` 等前缀）
+- 例如：`修复代码片段格式问题` 而非 `fix(sidebar): 修复代码片段格式`
+- **原因：** GitHub merge commit 会将 PR 标题放入 commit body，release-please 会重复解析导致 CHANGELOG 重复记录
+
 ## Issue 规范
 
 - 每个 Issue 只做一件事
@@ -179,7 +184,8 @@ src/
 
 4. **创建 PR**
    ```
-   gh pr create --title "feat(issue-N): 描述" --body "..."
+   gh pr create --title "简洁描述问题" --body "..."
+   # 注意：PR 标题不使用 conventional commits 格式
    ```
 
 5. **退出 Worktree**
