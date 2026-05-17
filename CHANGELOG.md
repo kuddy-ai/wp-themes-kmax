@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.62](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.61...0.3.62) (2026-05-17)
+
+
+### Bug Fixes
+
+* **ci:** 升级 Node.js 版本到 22 以兼容 pnpm@11.1.2 ([#235](https://github.com/kuddy-ai/wp-themes-kmax/issues/235)) ([08e2e66](https://github.com/kuddy-ai/wp-themes-kmax/commit/08e2e6638ea8970ebec95175fec6dc742f05479a)), closes [#232](https://github.com/kuddy-ai/wp-themes-kmax/issues/232)
+
 ## [0.3.61](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.60...0.3.61) (2026-05-17)
 
 
