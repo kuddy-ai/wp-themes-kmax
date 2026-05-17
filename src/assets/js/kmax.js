@@ -254,7 +254,6 @@
 			ctx.font = '950 ' + size + 'px system-ui, sans-serif';
 
 			// 粗略按字符断行，计算所需行数和最大行宽.
-			var lineH = size * 1.2;
 			var lines = [];
 			var line = '';
 			var chars = text.split( '' );
