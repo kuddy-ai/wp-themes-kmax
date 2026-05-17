@@ -20,14 +20,7 @@ $categories     = kmax_category_counts();
 $post_count     = (int) ( wp_count_posts()->publish ?? 0 );
 $category_count = kmax_safe_term_count( 'category' );
 $tag_count      = kmax_safe_term_count( 'post_tag' );
-$popular        = new WP_Query(
-	array(
-		'posts_per_page'      => 5,
-		'ignore_sticky_posts' => true,
-		'orderby'             => 'date',
-		'order'               => 'DESC',
-	)
-);
+$popular        = kmax_get_popular_posts();
 $has_widgets    = is_active_sidebar( 'sidebar-1' );
 ?>
 <aside class="sidebar">
@@ -71,14 +64,13 @@ $has_widgets    = is_active_sidebar( 'sidebar-1' );
 				<span class="dot yellow"></span>
 				<span class="dot green"></span>
 			</div>
-			<pre><code><span class="code-cyan">def</span> <span class="code-yellow">hello_world</span>():
-		message = <span class="code-green">"Hello, <?php echo esc_html( kmax_get_brand_name() ); ?>!"</span>
-		for char in message:
-			print(char, end=<span class="code-green">""</span>)
+				<pre><code><span class="code-cyan">def</span> <span class="code-yellow">hello_world</span>():
+	<span class="code-purple">message</span> = <span class="code-green">"Hello, <?php echo esc_html( kmax_get_brand_name() ); ?>!"</span>
+	<span class="code-cyan">for</span> <span class="code-purple">char</span> <span class="code-cyan">in</span> <span class="code-purple">message</span>:
+		<span class="code-cyan">print</span>(<span class="code-purple">char</span>, <span class="code-purple">end</span>=<span class="code-green">""</span>)
 
-	if __name__ == <span class="code-green">"__main__"</span>:
-		hello_world()</code></pre>
-		</div>
+<span class="code-cyan">if</span> <span class="code-purple">__name__</span> == <span class="code-green">"__main__"</span>:
+	<span class="code-yellow">hello_world</span>()</code></pre>
 	</section>
 
 	<section class="widget-card widget-pad">
