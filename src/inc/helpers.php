@@ -386,6 +386,50 @@ function kmax_category_counts(): array {
 }
 
 /**
+ * 确保归档页面存在，缺失时自动创建.
+ *
+ * @param string $template 模板文件名.
+ *
+ * @return int|false 页面 ID 或 false.
+ *
+ * @since 0.3.46
+ */
+function kmax_ensure_archive_page( string $template ) {
+	$template_map = array(
+		'template-articles.php'   => array(
+			'title' => __( '全部文章', 'kmax' ),
+			'slug'  => 'articles',
+		),
+		'template-categories.php' => array(
+			'title' => __( '全部分类', 'kmax' ),
+			'slug'  => 'categories',
+		),
+		'template-tags.php'       => array(
+			'title' => __( '全部标签', 'kmax' ),
+			'slug'  => 'tags',
+		),
+	);
+
+	if ( ! isset( $template_map[ $template ] ) ) {
+		return false;
+	}
+
+	$info     = $template_map[ $template ];
+	$page_id  = wp_insert_post(
+		array(
+			'post_title'   => $info['title'],
+			'post_name'    => $info['slug'],
+			'post_content' => '',
+			'post_status'  => 'publish',
+			'post_type'    => 'page',
+			'meta_input'   => array( '_wp_page_template' => $template ),
+		)
+	);
+
+	return is_wp_error( $page_id ) ? false : $page_id;
+}
+
+/**
  * 根据模板文件名获取页面链接.
  *
  * @param string $template 模板文件名.
@@ -418,7 +462,12 @@ function kmax_page_link_by_template( string $template, string $fallback = '' ): 
 		)
 	);
 
-	$link = ! empty( $query->posts ) ? get_permalink( $query->posts[0] ) : ( '' !== $fallback ? $fallback : home_url( '/' ) );
+	if ( ! empty( $query->posts ) ) {
+		$link = get_permalink( $query->posts[0] );
+	} else {
+		$created = kmax_ensure_archive_page( $template );
+		$link    = $created ? get_permalink( $created ) : ( '' !== $fallback ? $fallback : home_url( '/' ) );
+	}
 
 	wp_cache_set( $cache_key, $link, 'kmax', 12 * HOUR_IN_SECONDS );
 
