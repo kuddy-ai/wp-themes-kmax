@@ -973,18 +973,13 @@ function kmax_get_popular_posts(): WP_Query {
 		);
 	}
 
-	// 无缓存时查询数据库.
-	$date_query = array(
-		'after' => '30 days ago',
-	);
-
-	// 先查询最近 30 天的文章.
-	$recent = get_posts(
+	// 查询最近 30 天内按阅读量排序的文章.
+	$all_posts = get_posts(
 		array(
 			'post_type'           => 'post',
 			'post_status'         => 'publish',
 			'posts_per_page'      => $posts_per_page,
-			'date_query'          => $date_query,
+			'date_query'          => array( 'after' => '30 days ago' ),
 			'ignore_sticky_posts' => true,
 			'meta_key'            => 'views', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Sorting by views; cached for 6 hours.
 			'orderby'             => 'meta_value_num',
@@ -993,29 +988,6 @@ function kmax_get_popular_posts(): WP_Query {
 			'no_found_rows'       => true,
 		)
 	);
-
-	// 如果最近 30 天不足 5 篇，补充历史文章.
-	if ( count( $recent ) < $posts_per_page ) {
-		$remaining       = $posts_per_page - count( $recent );
-		$recent_ids      = array_map( 'intval', wp_list_pluck( $recent, 'ID' ) );
-		$historical_args = array(
-			'post_type'           => 'post',
-			'post_status'         => 'publish',
-			'posts_per_page'      => $remaining,
-			'post__not_in'        => $recent_ids,
-			'ignore_sticky_posts' => true,
-			'meta_key'            => 'views', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Sorting by views; cached for 6 hours.
-			'orderby'             => 'meta_value_num',
-			'order'               => 'DESC',
-			'suppress_filters'    => true,
-			'no_found_rows'       => true,
-		);
-
-		$historical = get_posts( $historical_args );
-		$all_posts  = array_merge( $recent, $historical );
-	} else {
-		$all_posts = $recent;
-	}
 
 	// 缓存文章 ID，有效期 6 小时.
 	$post_ids = array_map( 'intval', wp_list_pluck( $all_posts, 'ID' ) );
