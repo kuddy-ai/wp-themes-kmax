@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.61](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.60...0.3.61) (2026-05-17)
+
+
+### Documentation
+
+* 补充 0.4.0 CHANGELOG 变更记录 ([#233](https://github.com/kuddy-ai/wp-themes-kmax/issues/233)) ([794da2c](https://github.com/kuddy-ai/wp-themes-kmax/commit/794da2ccff30de489ed5a3180612585e60224e31)), closes [#232](https://github.com/kuddy-ai/wp-themes-kmax/issues/232)
+
 ## [0.4.0](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.3.60...0.4.0) (2026-05-17)
 
 
