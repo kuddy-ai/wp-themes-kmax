@@ -3,7 +3,10 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "husky"
-    ]
+    ],
+    "overrides": {
+      "brace-expansion": ">=5.0.6"
+    }
   },
   "devDependencies": {
     "@commitlint/cli": "21.0.0",
