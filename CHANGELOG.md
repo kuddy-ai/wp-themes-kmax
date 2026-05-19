@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.6.0...0.6.1) (2026-05-19)
+
+
+### Miscellaneous Chores
+
+* **deps:** 升级 vitest 和 vite 修复安全漏洞 ([#327](https://github.com/kuddy-ai/wp-themes-kmax/issues/327)) ([6d4cd48](https://github.com/kuddy-ai/wp-themes-kmax/commit/6d4cd48aefcd37237bf6a107e4d1311af1732c4f))
+
 ## [0.6.0](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.7...0.6.0) (2026-05-19)
 
 
