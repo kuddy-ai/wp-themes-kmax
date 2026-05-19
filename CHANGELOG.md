@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.3](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.6.2...0.6.3) (2026-05-19)
+
+
+### Miscellaneous Chores
+
+* **deps:** 升级 idna 修复安全漏洞 ([#333](https://github.com/kuddy-ai/wp-themes-kmax/issues/333)) ([48a741e](https://github.com/kuddy-ai/wp-themes-kmax/commit/48a741e85ebaebe29bb911fd4486f92e855a3f3c))
+
 ## [0.6.2](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.6.1...0.6.2) (2026-05-19)
 
 
