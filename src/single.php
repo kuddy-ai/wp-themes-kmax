@@ -145,6 +145,32 @@ get_header(); ?>
 			</div>
 			<a class="author-home-link" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>"><?php esc_html_e( '查看作者主页', 'kmax' ); ?></a>
 		</section>
+		<?php
+		$popular = kmax_get_popular_posts();
+		if ( $popular->have_posts() ) :
+			?>
+			<section class="single-side-card hot-posts-card">
+				<h3><?php esc_html_e( '最近热文', 'kmax' ); ?></h3>
+				<ol class="rank-list">
+					<?php
+					$i = 1;
+					while ( $popular->have_posts() ) :
+						$popular->the_post();
+						?>
+						<li>
+							<a class="rank-link" href="<?php the_permalink(); ?>">
+								<span class="rank-num"><?php echo esc_html( $i++ ); ?></span>
+								<span class="rank-copy">
+									<span class="rank-title"><?php the_title(); ?></span>
+									<span class="rank-meta"><?php echo esc_html( kmax_reading_count() ); ?><?php esc_html_e( '阅读', 'kmax' ); ?></span>
+								</span>
+							</a>
+						</li>
+					<?php endwhile; ?>
+				</ol>
+			</section>
+			<?php wp_reset_postdata(); ?>
+		<?php endif; ?>
 		<?php if ( $related_posts->have_posts() ) : ?>
 			<section class="single-side-card related-card">
 				<h3><?php esc_html_e( '相关文章', 'kmax' ); ?></h3>
