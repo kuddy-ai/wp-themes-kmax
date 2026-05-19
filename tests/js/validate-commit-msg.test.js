@@ -39,11 +39,11 @@ describe("validate-commit-msg", () => {
     expect(code).toBe(0);
   });
 
-  it("accepts commit with multiple issue refs", () => {
+  it("rejects commit with multiple issue refs", () => {
     const code = runWithMessage(
       "fix(frontend): 修复多个问题 (#1, #2)"
     );
-    expect(code).toBe(0);
+    expect(code).toBe(1);
   });
 
   it("rejects commit without issue reference", () => {
