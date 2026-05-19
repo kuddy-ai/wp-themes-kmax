@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.6.1...0.6.2) (2026-05-19)
+
+
+### Miscellaneous Chores
+
+* **deps:** 修复 brace-expansion 安全漏洞 ([#330](https://github.com/kuddy-ai/wp-themes-kmax/issues/330)) ([91222c8](https://github.com/kuddy-ai/wp-themes-kmax/commit/91222c8457caff83b6e52b1e6a83c0f50ff5c887))
+
 ## [0.6.1](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.6.0...0.6.1) (2026-05-19)
 
 
