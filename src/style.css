@@ -2079,7 +2079,18 @@ code, kbd, samp { font-family: var(--mono); }
 }
 
 .related-thumb span {
-	font-size: 14px;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	max-width: calc(100% - 8px);
+	overflow: hidden;
+	overflow-wrap: break-word;
+	word-break: break-word;
+	text-align: center;
+	font-size: clamp(10px, 2.5vw, 14px);
+	font-weight: 950;
+	line-height: 1.25;
+	letter-spacing: -0.3px;
 }
 
 .related-item strong {
