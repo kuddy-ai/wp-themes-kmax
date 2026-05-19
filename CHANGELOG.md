@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.6.0](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.7...0.6.0) (2026-05-19)
+
+
+### Features
+
+* **404:** 添加最近文章列表帮助用户导航 ([#323](https://github.com/kuddy-ai/wp-themes-kmax/issues/323)) ([2bb912e](https://github.com/kuddy-ai/wp-themes-kmax/commit/2bb912e30eb77a29acfb01e6020e7407660c6779))
+* **single:** 文章页侧边栏添加最近热文模块 ([#324](https://github.com/kuddy-ai/wp-themes-kmax/issues/324)) ([aabcb7f](https://github.com/kuddy-ai/wp-themes-kmax/commit/aabcb7f100d4ed0c66f924e0b173965b4cf811eb))
+
+
+### Bug Fixes
+
+* **style:** 修复相关文章封面图文字溢出与换行问题 ([#322](https://github.com/kuddy-ai/wp-themes-kmax/issues/322)) ([3bafdd2](https://github.com/kuddy-ai/wp-themes-kmax/commit/3bafdd27a1210b7e104c9babfb5cd35d45dc6a45))
+
 ## [0.5.7](https://github.com/kuddy-ai/wp-themes-kmax/compare/0.5.6...0.5.7) (2026-05-17)
 
 
